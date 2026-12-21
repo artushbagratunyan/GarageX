@@ -4,8 +4,13 @@
 
 A digital garage for visual customization, verified vehicle specifications, maintenance and ownership costs.
 
+## Wave 3
+
+[My Garage](http://127.0.0.1:3000/garage) supports multiple private cars, an active selection, editable details, mileage and optional AM, RU or US plates. Start from a [catalog reference](docs/CATALOG.md) or upload a photo and review the transparent cutout. Registration offers both paths and a skip link. Return from Profile or the signed-in My Garage navigation.
+
+Upgrading from Wave 2? Keep the root `.env` and database, install the updated backend dependencies, migrate and run `import_catalog`. See [model installation, licensing and private storage](docs/GARAGE.md) before enabling automatic cutouts. Catalog and manual selection work without downloaded weights.
+
 ## Planned features
-- My Garage: make, model, year, engine, color, vehicle image and private license plate (AM, RU, US).
 - Customization Studio: preview paint, wheels and exterior changes on a vehicle image.
 - Technical database: manufacturer-verified oil, coolant, capacities and service intervals.
 - Maintenance and expenses: manual odometer updates, service history and reminders.
@@ -13,7 +18,7 @@ A digital garage for visual customization, verified vehicle specifications, main
 
 ## Wave 2
 
-The landing page includes a vehicle gallery, four feature previews and a live API indicator. Accounts now support registration, login with a username or email address, profile editing, password changes, recovery and logout. Vehicle editing, maintenance records and AI guidance are still on the roadmap.
+The landing page includes a vehicle gallery, four feature previews and a live API indicator. Accounts support registration, login with a username or email address, profile editing, password changes, recovery and logout.
 
 The frontend uses Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Lucide React. The API uses Django, Django REST Framework, PostgreSQL, django-environ, django-cors-headers and drf-spectacular.
 
@@ -52,6 +57,9 @@ In the first terminal start PostgreSQL, apply migrations and run the API.
 ```powershell
 backend\.venv\Scripts\python.exe scripts\windows_postgres.py start
 backend\.venv\Scripts\python.exe backend\manage.py migrate
+backend\.venv\Scripts\python.exe backend\manage.py import_catalog
+# Optional local YOLO11 weights for automatic background removal (AGPL-3.0)
+backend\.venv\Scripts\python.exe backend\manage.py install_garage_model
 backend\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
 ```
 
@@ -79,7 +87,7 @@ docker compose config --quiet
 docker compose up --build
 ```
 
-Compose starts PostgreSQL, migrates Django after the database is healthy and serves a standalone Next.js build. The page can load while the API starts. Rebuild after code or public configuration changes. Run `docker compose down` to stop the stack and retain the database volume. This setup uses Django's development server and is for local use.
+Compose starts PostgreSQL, migrates Django, imports the catalog, purges expired drafts and serves a standalone Next.js build. It mounts `backend/.models` read-only. See the [Compose model installer](docs/GARAGE.md) for a Docker-only setup. The page can load while the API starts. Rebuild after code or public configuration changes. Run `docker compose down` to stop the stack and retain the database volume. This setup uses Django's development server and is for local use.
 
 ### Configuration
 
@@ -125,7 +133,12 @@ Keep PostgreSQL running and stop the normal Django server on port 8000. Start th
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-browser.txt
-backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser
+backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser garage.browser
+# Optional Firefox pass
+backend\.venv\Scripts\python.exe -m playwright install firefox
+$env:GARAGEX_BROWSER = "firefox"
+backend\.venv\Scripts\python.exe backend\manage.py test garage.browser
+Remove-Item Env:GARAGEX_BROWSER
 ```
 
 The suite launches a headless browser and a Django live server backed by a separate test database. It uses the in-memory test mailbox. Do not run it concurrently with the backend unit tests, which share the same test database name.

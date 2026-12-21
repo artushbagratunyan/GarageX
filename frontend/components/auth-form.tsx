@@ -51,7 +51,7 @@ export default function AuthForm({ mode, reset, expired }: Props) {
       <form method="post" noValidate onInput={clear} onSubmit={submit(async (values) => {
         const result = await submitAuth<{detail?: string}>(mode, { ...values, ...reset });
         if (register || login) {
-          router.replace("/profile");
+          router.replace(register ? "/garage" : "/profile");
           return register ? "Account created." : "Logged in.";
         }
         return result.detail ?? "";

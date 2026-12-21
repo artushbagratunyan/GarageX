@@ -21,7 +21,7 @@ FRONTEND = "http://127.0.0.1:3000"
     SESSION_COOKIE_SECURE=False,
     CSRF_COOKIE_SECURE=False,
 )
-class BrowserTests(LiveServerTestCase):
+class BrowserBase(LiveServerTestCase):
     host = "127.0.0.1"
     port = 8000
 
@@ -29,7 +29,10 @@ class BrowserTests(LiveServerTestCase):
         super().setUp()
         cache.clear()
         runner = self.enterContext(sync_playwright())
-        browser = runner.chromium.launch(channel="chrome", headless=True)
+        if os.environ.get("GARAGEX_BROWSER") == "firefox":
+            browser = runner.firefox.launch(headless=True)
+        else:
+            browser = runner.chromium.launch(channel="chrome", headless=True)
         self.addCleanup(browser.close)
         self.page = browser.new_page(viewport={"width": 1440, "height": 960})
         # Allow time for the CSRF request and password validation on slower machines.
@@ -51,6 +54,8 @@ class BrowserTests(LiveServerTestCase):
     def click(self, name):
         self.page.get_by_role("button", name=name, exact=True).click()
 
+
+class BrowserTests(BrowserBase):
     def test_account_lifecycle(self):
         page = self.page
         original, changed, reset = (secrets.token_urlsafe(24) for _ in range(3))
@@ -72,6 +77,8 @@ class BrowserTests(LiveServerTestCase):
         page.locator('input[name="password"][type="text"]').wait_for()
         self.click("Hide password")
         self.click("Sign Up")
+        page.get_by_role("heading", name="Add your first car").wait_for()
+        page.get_by_role("link", name="Skip for now").click()
         page.wait_for_url(FRONTEND + "/profile")
         page.get_by_text(email, exact=True).wait_for()
         page.reload()

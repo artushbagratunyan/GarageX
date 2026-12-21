@@ -5,3 +5,5 @@
 .env*
 .git
 *.log
+.models
+*.onnx

@@ -29,8 +29,8 @@ export class AuthError extends Error {
   }
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(apiUrl("auth/" + path + "/"), {
+export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const response = await fetch(apiUrl(path + "/"), {
     cache: "no-store",
     credentials: "include",
     signal: AbortSignal.timeout(12000),
@@ -47,7 +47,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 }
 
 export function currentUser(signal: AbortSignal) {
-  return request<Profile>("me", {
+  return request<Profile>("auth/me", {
     signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
   });
 }
@@ -56,11 +56,17 @@ type AuthRoute = "register" | "login" | "logout" | "me" | "change-password"
   | "forgot-password" | "reset-password";
 
 export async function submitAuth<T>(path: AuthRoute, fields: Fields = {}) {
+  return write<T>("auth/" + path, fields, path === "me" ? "PATCH" : "POST");
+}
+
+export async function write<T>(path: string, fields: object = {}, method = "POST") {
   // Login rotates the CSRF secret. Get a fresh masked token before every write.
-  const { csrfToken } = await request<{ csrfToken: string }>("csrf");
+  const { csrfToken } = await request<{ csrfToken: string }>("auth/csrf");
+  const multipart = fields instanceof FormData;
   return request<T>(path, {
-    method: path === "me" ? "PATCH" : "POST",
-    headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
-    body: JSON.stringify(fields),
+    method,
+    headers: { ...(!multipart && { "Content-Type": "application/json" }), "X-CSRFToken": csrfToken },
+    body: multipart ? fields : JSON.stringify(fields),
+    signal: AbortSignal.timeout(path.startsWith("garage/photos") ? 120000 : 12000),
   });
 }

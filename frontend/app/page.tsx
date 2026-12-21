@@ -4,10 +4,11 @@ import {
   ArrowDown, ArrowUp, ArrowUpRight, CarFront, Gauge, Menu, Paintbrush, Wrench, X,
 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import ApiStatus from "../components/api-status";
 import VehicleGallery from "../components/vehicle-gallery";
-import { AccountNav } from "../components/session";
+import { AccountNav, useSession } from "../components/session";
 import Wordmark from "../components/wordmark";
 
 const features = [
@@ -17,7 +18,7 @@ const features = [
     nav: "My Garage",
     icon: CarFront,
     summary: "A private profile for every vehicle you own.",
-    detail: "Keep your car’s photo, color, model year and engine together. Plates will be private by default, with editable Armenian, Russian and US designs, including state-specific US plates.",
+    detail: "Log in to build your private garage. Choose a car from the catalog or upload your own photo, then add its details and optional plate.",
   },
   {
     id: "studio",
@@ -46,6 +47,8 @@ const features = [
 ];
 
 export default function Home() {
+  const session = useSession();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -58,6 +61,10 @@ export default function Home() {
 
   function openPreview(feature: (typeof features)[number]) {
     closeMenu();
+    if (feature.id === "garage" && session.user) {
+      router.push("/garage");
+      return;
+    }
     setPreview(feature);
     dialog.current?.showModal();
   }
@@ -92,12 +99,12 @@ export default function Home() {
           <nav id="navigation" aria-label="Main" data-open={menuOpen}>
             <a href="#overview" aria-current="page" onClick={closeMenu}>Overview</a>
             {features.map((feature) => (
-              <button key={feature.id} type="button" aria-haspopup="dialog"
+              <button key={feature.id} type="button" aria-haspopup={feature.id === "garage" && session.user ? undefined : "dialog"}
                 onClick={() => openPreview(feature)}>
                 {feature.nav}
               </button>
             ))}
-            <AccountNav />
+            <AccountNav {...session} />
           </nav>
         </div>
       </header>
@@ -131,7 +138,7 @@ export default function Home() {
               <span className="stripes" aria-hidden />Platform preview
             </h2>
             <span className="h-px flex-1 bg-white/12" />
-            <span className="coming-soon">Coming soon</span>
+            <span className="coming-soon">Garage available</span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 min-[74rem]:grid-cols-4">
             {features.map((feature) => (
@@ -150,7 +157,7 @@ export default function Home() {
                   <h3>
                     <button
                       type="button"
-                      aria-haspopup="dialog"
+                      aria-haspopup={feature.id === "garage" && session.user ? undefined : "dialog"}
                       className="flex w-full items-center justify-between gap-1 text-left after:absolute after:inset-0"
                       onClick={() => openPreview(feature)}
                     >
@@ -198,7 +205,7 @@ export default function Home() {
             <X size={20} aria-hidden />
           </button>
           <div className="p-6 sm:p-8">
-            <span className="coming-soon">Coming soon</span>
+            <span className="coming-soon">{preview.id === "garage" ? "Private garage" : "Coming soon"}</span>
             <h2 className="display mb-4 mt-2 text-4xl" id="preview-title">{preview.title}</h2>
             <p className="leading-relaxed text-zinc-300" id="preview-info">{preview.detail}</p>
           </div>

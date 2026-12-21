@@ -8,12 +8,12 @@ The Next.js App Router renders the landing page. The gallery and four descriptiv
 | --- | --- |
 | `config` | Settings, routes, health endpoint, schema and contract tests |
 | `accounts` | Existing user model, registration, database sessions, profile APIs, password changes and email recovery |
-| `vehicles` | Future market, variant and manufacturer-sourced specification records |
-| `garage` | Future owner-scoped vehicles, photos, private plates and manual odometer readings |
+| `vehicles` | Shared read-only model-year variants and catalog importer. Manufacturer-sourced service specifications are planned. |
+| `garage` | Owner-scoped vehicles, private photos and plates, odometer, active selection and local segmentation |
 | `customization` | Future 2D paint, wheel, exterior and plate previews |
 | `maintenance` | Future service history, reminders and expenses |
 
-REST Framework requires authentication by default. The health check and public account entry points explicitly allow anonymous requests. Future garage queries must also enforce ownership. Plates must start private, support editing and preserve US state-specific designs. A future AI Mechanic must ground its answers in verified sources and indicate uncertainty.
+REST Framework requires authentication by default. The health check and public account entry points explicitly allow anonymous requests. Garage queries enforce ownership. Plates are private and editable, with US state codes retained for future state-specific designs. A future AI Mechanic must ground its answers in verified sources and indicate uncertainty.
 
 ## Wave 2 account flow
 
@@ -22,6 +22,12 @@ Next.js renders the public landing page, account forms and an empty profile shel
 The database enforces uniqueness on the lowercase, trimmed email address. Empty addresses map to SQL NULL for the index so legacy users can still sign in by username. The migration checks for existing conflicts before adding the index. Registration also validates both identifiers and handles concurrent unique violations.
 
 Recovery uses Django's password reset token generator and a small in-process delivery pool. A database row lock serializes token verification and password updates. A successful reset changes the password hash, invalidating earlier links and sessions. An authenticated password change refreshes only the current session.
+
+## Wave 3 garage
+
+Next.js serves an empty shell until the session check succeeds. Django selects personal records by the authenticated user. A per-account row lock serializes vehicle mutations and a conditional unique constraint permits at most one active vehicle per account. Vehicle and photo changes commit together. A protected foreign key keeps shared variant data independent of each user's personal choices. Uploaded cars have manual identity fields. Plates are private text fields on the garage record. Formatting and visual designs remain future work.
+
+PostgreSQL stores normalized PNGs alongside owner IDs, avoiding a second public media server and orphaned files on transaction rollback. The browser requests previews with credentials and edits candidate masks locally. The API builds the final transparent PNG from private source pixels. The original and confirmed cutout remain available for later Studio work. See [garage operations](GARAGE.md).
 
 ## Planned domain model and branch policy
 
