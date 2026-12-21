@@ -57,5 +57,14 @@ jobs:
         run: |
           curl --fail --retry 5 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
           curl --fail http://127.0.0.1:8000/api/health/ | jq -e '. == {"status":"ok","service":"GarageX API"}'
+          curl --fail http://127.0.0.1:8000/api/auth/csrf/ | jq -e '.csrfToken | length > 0'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Test authentication in Chrome
+        run: |
+          docker compose stop backend
+          python -m pip install -r backend/requirements.txt -r backend/requirements-browser.txt
+          python backend/manage.py test accounts.browser
       - if: always()
         run: docker compose down --volumes

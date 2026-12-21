@@ -2,9 +2,8 @@
 
 import { RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
+import { apiUrl } from "../lib/api";
 
-const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000/api";
-const healthUrl = base.replace(/\/+$/, "") + "/health/";
 const labels = {
   checking: "Checking API",
   online: "API online",
@@ -22,7 +21,7 @@ export default function ApiStatus() {
     async function check() {
       const { signal } = controller;
       try {
-        const response = await fetch(healthUrl, {
+        const response = await fetch(apiUrl("health/"), {
           cache: "no-store",
           signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
         });

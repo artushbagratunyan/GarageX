@@ -11,9 +11,9 @@ A digital garage for visual customization, verified vehicle specifications, main
 - Maintenance and expenses: manual odometer updates, service history and reminders.
 - AI assistant: source-grounded guidance.
 
-## Wave 1
+## Wave 2
 
-The landing page includes a vehicle gallery, four feature previews and a live API indicator. The previews describe future work. Vehicle editing, authentication, maintenance records and AI guidance are still on the roadmap.
+The landing page includes a vehicle gallery, four feature previews and a live API indicator. Accounts now support registration, login with a username or email address, profile editing, password changes, recovery and logout. Vehicle editing, maintenance records and AI guidance are still on the roadmap.
 
 The frontend uses Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Lucide React. The API uses Django, Django REST Framework, PostgreSQL, django-environ, django-cors-headers and drf-spectacular.
 
@@ -24,8 +24,15 @@ Start commands in the repository root. Choose one setup below. Both use the same
 | Service | Address |
 | --- | --- |
 | Landing page | [http://127.0.0.1:3000](http://127.0.0.1:3000) |
+| Accounts | [Sign up](http://127.0.0.1:3000/register) · [Log in](http://127.0.0.1:3000/login) · [Profile](http://127.0.0.1:3000/profile) · [Forgot password](http://127.0.0.1:3000/forgot-password) |
 | API health | [http://127.0.0.1:8000/api/health/](http://127.0.0.1:8000/api/health/) |
 | Local PostgreSQL | `127.0.0.1:55432` |
+
+### Upgrading from Wave 1
+
+Keep your existing database and root `.env`. The new settings have defaults for native local development. Start the database and run `backend\.venv\Scripts\python.exe backend\manage.py migrate` on Windows, or rebuild with Compose for automatic migration. The first accounts migration stays in place.
+
+Migration `accounts.0002_unique_email_ci` preserves legacy users with blank email addresses. It stops before changing data if existing nonblank addresses conflict after trimming and lowercasing. Verify ownership and correct any conflicting addresses before rerunning the migration. New registrations require an email.
 
 ### Windows with native PostgreSQL
 
@@ -81,6 +88,14 @@ Compose starts PostgreSQL, migrates Django after the database is healthy and ser
 - `NEXT_PUBLIC_API_BASE_URL` must be reachable from the browser and include `/api`. Restart development or rebuild the production frontend after changing it. Keep the frontend's exact origin in `CORS_ALLOWED_ORIGINS` and the API host in `DJANGO_ALLOWED_HOSTS`.
 - Keep `DJANGO_DEBUG=true` confined to development. Never put secrets in public frontend settings or commit `.env`.
 
+### Sessions and recovery
+
+Use the same hostname for the frontend and API. The local browser client aligns `localhost` and `127.0.0.1` for the default port-based setup. Keep `FRONTEND_URL` set to the public frontend origin that should receive reset links. Its default is `http://127.0.0.1:3000`.
+
+To test recovery, register, log out and request a link from **Forgot password**. With debug enabled and no explicit mail backend, Django prints the message to its terminal. For Compose, view the backend terminal with `docker compose logs -f backend`. Keep that output private. Open the full link, including the fragment after `#`, and choose a new password. The reset page removes the secret from the address bar. Reopen the original email link if you reload the form. Links expire after 3,600 seconds by default.
+
+For SMTP, set `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`, `DEFAULT_FROM_EMAIL`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USE_TLS`, `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` in the backend environment. A blank backend with debug disabled selects SMTP. Use HTTPS with debug disabled. See [security](docs/SECURITY.md) for deployment considerations.
+
 ## Verification
 
 With the development database running, use PowerShell from the repository root.
@@ -100,6 +115,19 @@ Pop-Location
 
 Use `npm.cmd --prefix frontend run start -- --hostname 127.0.0.1` after a successful build to check the production frontend with the development server stopped. For a running Compose stack, use `docker compose exec backend python manage.py test` for backend tests.
 
+In OneDrive-backed Windows folders, a rebuild after `next start` can report `EPERM` under `frontend\.next\server\route-cache`. Stop the frontend first. If the error persists, move that generated cache folder to an unused location outside `frontend\.next` and rerun the build. The application recreates the cache.
+
 With both applications running, `Invoke-RestMethod http://127.0.0.1:8000/api/health/` should return `ok` and `GarageX API`. Open the landing page and look for **API online**. Stop Django and reload the page to see **API unavailable**. Restart Django and select **Retry API connection** to recover.
+
+### Browser tests on Windows
+
+Keep PostgreSQL running and stop the normal Django server on port 8000. Start the built frontend on port 3000 using the default API URL. From another PowerShell terminal run the following commands with Chrome installed.
+
+```powershell
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-browser.txt
+backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser
+```
+
+The suite launches a headless browser and a Django live server backed by a separate test database. It uses the in-memory test mailbox. Do not run it concurrently with the backend unit tests, which share the same test database name.
 
 See [roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [security](docs/SECURITY.md) and [landing page imagery](docs/ASSETS.md).
