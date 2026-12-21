@@ -8,3 +8,16 @@ __pycache__/
 *.py[cod]
 *.sqlite3
 coverage/
+.local/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+out/
+.coverage
+.pytest_cache/
+.ruff_cache/
+*.pem
+*.key
+.idea/
+.DS_Store
+Thumbs.db
