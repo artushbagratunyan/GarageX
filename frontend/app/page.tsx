@@ -7,6 +7,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import ApiStatus from "../components/api-status";
 import VehicleGallery from "../components/vehicle-gallery";
+import { AccountNav } from "../components/session";
+import Wordmark from "../components/wordmark";
 
 const features = [
   {
@@ -43,14 +45,6 @@ const features = [
   },
 ];
 
-function Wordmark() {
-  return (
-    <a className="wordmark" href="#overview" aria-label="GarageX home">
-      Garage<span>X</span>
-    </a>
-  );
-}
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -80,7 +74,7 @@ export default function Home() {
         }}
       >
         <div className="wrap flex h-full items-center justify-between">
-          <Wordmark />
+          <Wordmark home />
           <div className="order-last flex items-center gap-3">
             <ApiStatus />
             <button
@@ -103,6 +97,7 @@ export default function Home() {
                 {feature.nav}
               </button>
             ))}
+            <AccountNav />
           </nav>
         </div>
       </header>
@@ -173,7 +168,7 @@ export default function Home() {
 
       <footer>
         <div className="wrap flex flex-wrap items-center justify-between gap-y-4">
-          <Wordmark />
+          <Wordmark home />
           <small>© {new Date().getFullYear()} GarageX</small>
           <a href="#overview" className="flex items-center gap-2 hover:text-white">
             Back to top <ArrowUp size={15} aria-hidden />

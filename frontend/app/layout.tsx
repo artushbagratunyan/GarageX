@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
 import "./globals.css";
+import "./account.css";
 
 export const metadata: Metadata = {
   title: "GarageX — Your Car. Your Vision. Your Garage.",
