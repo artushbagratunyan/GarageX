@@ -1,0 +1,9 @@
+challenger-hellcat/studio.glb
+Dodge Challenger SRT Hellcat 2015 by preslav.petkov0606 (https://sketchfab.com/preslav.petkov0606)
+https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-2015-94208b77d32a4934afd88f52615fd4b8
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-113/94208b77d32a4934afd88f52615fd4b8.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry and retained floating point positions. Artist reference is the 2015 facelift body used here as a 2016 exterior reference.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 36156de02d4fa9dfe820cf07ae50f8695faacc368af84faa2c45eb57a5ef63db
+Studio SHA-256 0e36cf0c177d7120d930fdfcfe0b8477e29e9b554d354da575ce51fd59c65f53

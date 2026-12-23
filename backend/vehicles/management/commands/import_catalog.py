@@ -5,6 +5,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from vehicles.models import VehicleVariant
+from vehicles.registry import REFERENCES
 
 
 # US market, MY2022. See docs/CATALOG.md for evidence and image rights.
@@ -21,6 +22,10 @@ class Command(BaseCommand):
         # Preserve per-installation previews, sources and 3D manifests on re-import.
         specs = {key: value for key, value in values.items() if key not in ("image", "source")}
         variant, _ = VehicleVariant.objects.update_or_create(code=code, defaults=specs, create_defaults=values)
+        if not variant.image and not variant.source and values.get("image"):
+            variant.image = values["image"]
+            variant.source = values.get("source", "")
+            variant.save(update_fields=["image", "source"])
         variant.full_clean()
 
     @transaction.atomic
@@ -43,4 +48,6 @@ class Command(BaseCommand):
         with catalog.open(encoding="utf-8", newline="") as rows:
             for row in csv.DictReader(rows):
                 code = row.pop("code")
+                if reference := REFERENCES.get(code):
+                    row.update(image=reference["image"], source=reference["source"])
                 self.upsert(code, row)

@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from .models import VehicleVariant
-from .registry import asset_for
+from .registry import REFERENCES, asset_for
 
 IDENTITY = ("make", "model", "year", "generation", "engine", "fuel", "transmission")
 
@@ -28,9 +28,17 @@ class CatalogOptions(serializers.Serializer):
 class VariantSerializer(serializers.ModelSerializer):
     asset = serializers.SerializerMethodField()
 
+    image_credit = serializers.SerializerMethodField()
+
+    def get_image_credit(self, variant) -> dict | None:
+        reference = REFERENCES.get(variant.code)
+        if reference and variant.image == reference["image"]:
+            return {key: value for key, value in reference.items() if key != "image"}
+        return None
+
     def get_asset(self, variant) -> dict | None:
         return asset_for(variant)
 
     class Meta:
         model = VehicleVariant
-        fields = ("id", "code", *IDENTITY, "body_type", "trim", "drivetrain", "image", "source", "asset")
+        fields = ("id", "code", *IDENTITY, "body_type", "trim", "drivetrain", "image", "source", "asset", "image_credit")

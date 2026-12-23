@@ -99,14 +99,19 @@ class ImageStudio(GarageBrowserBase):
         self.register()
         page = self.page
         page.get_by_role("button", name="Choose from catalog").click()
-        # Synthetic side-view fixture from our own schematic, with transparent padding.
-        raw = page.locator(".profile-drawing").first.evaluate("""async svg => {
-            const image = new Image();
-            image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
-            await image.decode();
+        # An independent transparent side-view fixture also works with a fully photographed catalog.
+        raw = page.evaluate("""() => {
             const canvas = document.createElement('canvas');
             canvas.width = 1400; canvas.height = 900;
-            canvas.getContext('2d').drawImage(image,150,300,720,320);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#465675';
+            ctx.fill(new Path2D('M170 500 L200 460 L375 450 L466 364 L640 364 L730 450 L860 490 L860 545 L170 545 Z'));
+            ctx.fillStyle = '#131519';
+            for (const x of [310, 730]) {
+                ctx.beginPath();
+                ctx.arc(x, 535, 52, 0, 2*Math.PI);
+                ctx.fill();
+            }
             return canvas.toDataURL().split(',')[1];
         }""")
         api = self.live_server_url + "/api/"

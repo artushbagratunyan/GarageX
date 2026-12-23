@@ -1,0 +1,9 @@
+skyline-r34/studio.glb
+Nissan Skyline R34 GT-R by Lexyc16 (https://sketchfab.com/Lexyc16)
+https://sketchfab.com/3d-models/nissan-skyline-r34-gt-r-ff8fb2251dfa4bb9979e7022c5a6666c
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-126/ff8fb2251dfa4bb9979e7022c5a6666c.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Re-encoded embedded textures as WebP at their original dimensions.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 4436c0faad3892e6250856eff6b60dfbca7ee1e8b2e3b6336a6c4c2f6834a1b7
+Studio SHA-256 a45a8667b70c829777effc095a7b5b20eecf1d866dde8dd7a1993afd76b52195

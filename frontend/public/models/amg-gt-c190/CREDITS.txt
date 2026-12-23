@@ -1,0 +1,9 @@
+amg-gt-c190/studio.glb
+Mercedes Benz AMG GT by Yan Carvalho (https://sketchfab.com/carvalhoyan)
+https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-136/661dcab94455463784651a3ebc63cfb9.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Removed the studio plane and adjusted lens, glazing and tire factors.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 28efb2e0cd593d8b02103fd051a826b5eb35e0314baa3f4a5df8c58de561080b
+Studio SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7

@@ -69,8 +69,8 @@
 .catalog-card:is(:hover,:focus-visible) { border-color: var(--color-accent); }
 .catalog-thumb, .profile-art { display: grid; width: 100%; place-items: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #353b48, #0b0c10 90%); }
 .catalog-thumb { aspect-ratio: 2.15; }
-.catalog-thumb img, .catalog-thumb .profile-art { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-.profile-drawing { width: 90%; max-width: 620px; }
+.catalog-thumb img, .catalog-thumb .profile-art { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.profile-art svg { color: #888e9a; }
 .profile-art small { position: absolute; bottom: 6px; letter-spacing: .09em; text-transform: uppercase; font-size: 9px; color: #b7b9c2; }
 .g-preview .profile-art { border-radius: 12px; padding: 18px 0; }
 .catalog-badge { display: flex; align-items: center; gap: 5px; position: absolute; left: 12px; top: 12px; padding: 4px 9px; background: #c41025; border-radius: 4px; font-weight: 700; font-size: 12px; }

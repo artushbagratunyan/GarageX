@@ -30,13 +30,23 @@ class VariantForm(ModelForm):
 @admin.register(VehicleVariant)
 class VariantAdmin(admin.ModelAdmin):
     form = VariantForm
+    fieldsets = (
+        (None, {"fields": ("code", "make", "model", "year", "generation", "body_type", "trim",
+                            "drivetrain", "engine", "fuel", "transmission")}),
+        ("Reference image", {"fields": ("image", "source")}),
+        ("3D model", {
+            "fields": ("has_model", "asset_config"),
+            "description": 'Blank uses the reviewed catalog mapping. Enter {"available": false} to '
+                           'disable 3D or provide a complete, licensed manifest for this exact variant.',
+        }),
+    )
     list_display = ("make", "model", "generation", "year", "trim", "engine", "transmission", "has_model")
     list_filter = ("make", "body_type", "fuel", "year")
     search_fields = ("code", "make", "model", "generation", "trim", "engine")
 
     @admin.display(boolean=True, description="3D")
     def has_model(self, obj):
-        return bool(asset_for(obj))
+        return bool(obj and asset_for(obj))
 
     def get_readonly_fields(self, request, obj=None):
-        return ("code",) if obj else ()
+        return ("code", "has_model") if obj else ("has_model",)

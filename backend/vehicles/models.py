@@ -29,7 +29,7 @@ class VehicleVariant(models.Model):
     def clean(self):
         if self.asset_config is not None:
             try:
-                validate_asset(self.asset_config)
+                validate_asset(self.asset_config, self.code)
             except ValidationError as exc:
                 raise ValidationError({"asset_config": exc.messages}) from exc
 

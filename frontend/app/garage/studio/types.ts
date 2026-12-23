@@ -7,12 +7,16 @@ export type VehicleAsset = {
   path: string;
   scale: number;
   rotation: Vector;
+  position?: Vector;
+  ground?: "bounds" | "wheels";
   camera: Vector;
+  cameraPosition?: Vector;
+  cameraTarget?: Vector;
   original: Paint;
   groups: Record<string, Record<string, string[]>>;
-  attachments: Record<string, { node: string; position: Vector; rotation: Vector }>;
+  attachments: Record<string, { node: string; position: Vector; rotation: Vector; scale?: number }>;
   capabilities: string[];
   credit: { title: string; author: string; url: string; license: string; license_url: string };
 };
 
-export type ViewerAsset = Omit<VehicleAsset, "path" | "credit"> & { path: string | null };
+export type ViewerAsset = VehicleAsset;

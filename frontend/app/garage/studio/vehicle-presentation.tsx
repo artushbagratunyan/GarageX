@@ -7,14 +7,8 @@ import { Cutout } from "../photo";
 import { message, type Car } from "../vehicle";
 import CarColorPicker, { colorName } from "./car-color-picker";
 import { labels } from "./copy";
-import type { Paint, ViewerAsset } from "./types";
+import type { Paint } from "./types";
 import "./studio.css";
-
-const concept: ViewerAsset = {
-  id: "demo", path: null, scale: 1, rotation: [0, 0, 0], camera: [.92, .29, .76],
-  original: { color: "#C1121F", finish: "glossy" },
-  groups: { paint: { Panels: ["Enamel"] } }, attachments: {}, capabilities: ["paint"],
-};
 
 const Car3DViewer = dynamic(() => import("./car-3d-viewer"), {
   ssr: false,
@@ -32,8 +26,7 @@ export default function VehiclePresentation({ car, onSave }: {
   car: Car; onSave: (value: NonNullable<Car["customization"]>) => void;
 }) {
   const variant = car.variant;
-  const demo = !!variant && !variant.asset;
-  const asset = demo ? concept : variant?.asset;
+  const asset = variant?.asset;
   const [show3D, setShow3D] = useState(!!variant?.asset);
   const [canPaint, setCanPaint] = useState<boolean>();
   const [failure, setFailure] = useState("");
@@ -68,7 +61,7 @@ export default function VehiclePresentation({ car, onSave }: {
     setSaved(false);
   }
   async function save() {
-    if (demo || !draft || !asset || !canPaint) return;
+    if (!draft || !asset || !canPaint) return;
     setBusy(true);
     setError("");
     try {
@@ -84,11 +77,10 @@ export default function VehiclePresentation({ car, onSave }: {
   }
 
   return <div className="studio">
-    {demo && <p className="studio-note">{labels.unavailable} {labels.demoNote}</p>}
     <div className="studio-bar">
       <div role="group" aria-label={labels.view} className="studio-toggle">
         <button disabled={busy} aria-pressed={!viewing} onClick={() => switchView(false)}><ImageIcon />{labels.image}</button>
-        <button disabled={busy} aria-pressed={viewing} onClick={() => switchView(true)}><Box />{demo ? labels.demo : labels.model}</button>
+        <button disabled={busy} aria-pressed={viewing} onClick={() => switchView(true)}><Box />{labels.model}</button>
       </div>
       {viewing && canPaint && <div className="g-actions">
         <span className="paint-summary"><i style={{ backgroundColor: preview.color }} />
@@ -106,11 +98,11 @@ export default function VehiclePresentation({ car, onSave }: {
     {!viewing ? image : <>
       <div className={draft ? "studio-layout editing" : "studio-layout"}>
         <ViewerBoundary fail={fail}>
-          <Car3DViewer asset={asset} paint={draft ?? current} plate={demo ? undefined : car}
+          <Car3DViewer asset={asset} paint={draft ?? current} plate={car}
             onFailure={fail} onReady={setCanPaint} />
         </ViewerBoundary>
         {draft && canPaint && <CarColorPicker draft={draft} original={asset.original} livery={livery}
-          change={setDraft} save={demo ? undefined : save} busy={busy} error={error} cancel={leaveEditor} />}
+          change={setDraft} save={save} busy={busy} error={error} cancel={leaveEditor} />}
       </div>
       {saved && <p className="studio-saved" role="status">{labels.saved}</p>}
       {canPaint === false && <p>{labels.noPaint}</p>}

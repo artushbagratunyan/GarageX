@@ -9,6 +9,7 @@ export type Variant = Specs & {
   id: number; code: string; image: string; source: string;
   body_type: string; trim: string; drivetrain: string;
   asset: VehicleAsset | null;
+  image_credit?: { author: string; source: string; license: string; license_url: string } | null;
 };
 export type Car = Specs & Plate & {
   studio: Studio | null;

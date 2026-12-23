@@ -15,13 +15,18 @@ export function ModelCredit({ variant }: { variant: Variant }) {
 }
 
 export function CatalogImage({ variant, ...controls }: { variant: Variant } & PhotoControls) {
+  const credit = variant.image_credit;
   const starter = ["/catalog/gr86.webp", "/catalog/brz.webp"].includes(variant.image);
   return <figure className="g-preview">
     {variant.image ? <PhotoStage key={variant.id} src={variant.image} source={"catalog-" + variant.id}
       alt={nameOf(variant)} {...controls}/> : <div className="studio-stage gx-schematic">
         <Artwork variant={variant} alt={nameOf(variant)} />
       </div>}
-    {!variant.image ? <figcaption>{labels.noPhoto} No visible plate mount. Use a car photo for placement.</figcaption> : starter ? <figcaption>
+    {!variant.image ? <figcaption>{labels.noPhoto} No visible plate mount. Use a car photo for placement.</figcaption> : credit ? <figcaption>
+      {nameOf(variant)} · Exterior reference, equipment and model year may vary.{" "}
+      <a href={credit.source} target="_blank" rel="noreferrer">{credit.author}</a> · resized, WebP ·{" "}
+      <a href={credit.license_url} target="_blank" rel="noreferrer">{credit.license}</a>
+    </figcaption> : starter ? <figcaption>
       {nameOf(variant)} · Reference photo, finish and trim may vary.{" "}
       <a href={variant.source} target="_blank" rel="noreferrer">Mr.choppers</a> · resized ·{" "}
       <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>

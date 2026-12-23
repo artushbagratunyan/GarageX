@@ -121,6 +121,7 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
   src: string; source: string; alt: string; original?: string;
 }) {
   const reference = references[src];
+  const photograph = !reference && !original;
   const frame = studio?.source === source ? studio : defaults(source);
   const mask = useId().replace(/:/g,"");
   const stage = useRef<HTMLDivElement>(null);
@@ -143,7 +144,7 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
   const corners = reference && geometry ? reference.mount.map(([x,y]): Point=>[x/geometry.width,y/geometry.height]) : frame.corners;
   const contacts = geometry?.tires;
   return <>
-    <div className="studio-stage gx-stage" ref={stage}>
+    <div className={"studio-stage gx-stage" + (photograph ? " gx-photograph" : "")} ref={stage}>
       {failed ? <p className="gx-warning" role="alert">Couldn’t open this image. Open the original or retry.</p> : <>
         {!fit && <p className="gx-warning" role="status">Preparing studio…</p>}
         {fit && geometry && <>
@@ -168,7 +169,11 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
           <Image src={src} alt={alt} crossOrigin={original ? "use-credentials" : undefined} unoptimized loading="eager"
             width={1600} height={1000} style={{clipPath:reference ? "url(#"+mask+")" : undefined}}
             onError={()=>setFailed(true)} onLoad={event=>{
-              try { setGeometry(measureImage(event.currentTarget, reference)); }
+              try {
+                const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
+                setGeometry(photograph ? { width, height, bounds: [0, 0, width, height], tires: [] }
+                  : measureImage(event.currentTarget, reference));
+              }
               catch { setFailed(true); }
             }}/>
           {fit && plate?.plate_text && corners && convex(corners) && <Overlay plate={plate} size={fit} points={corners}/>}

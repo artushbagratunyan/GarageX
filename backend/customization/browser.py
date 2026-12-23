@@ -71,9 +71,14 @@ class StudioBrowser(StudioBrowserBase):
         self.changed(zoomed, reset)
         canvas.press("ArrowRight")
         self.changed(reset, self.frame())
-        self.click("Auto rotate")
-        self.changed(self.frame(), self.frame())
-        self.click("Auto rotate")
+        expect(page.get_by_role("button", name="Auto rotate")).to_have_count(0)
+        previous = self.frame()
+        for view in ("front", "rear", "left", "right", "quarter"):
+            page.get_by_label("Camera view").select_option(view)
+            next_frame = self.frame()
+            self.changed(previous, next_frame)
+            previous = next_frame
+        self.assertIsNone(ImageChops.difference(previous, self.frame()).getbbox())
         if page.evaluate("document.fullscreenEnabled"):
             self.click("Fullscreen")
             self.click("Exit fullscreen")
@@ -178,22 +183,18 @@ class StudioBrowser(StudioBrowserBase):
             cdp.send("Emulation.setTouchEmulationEnabled", {"enabled": False})
             cdp.detach()
 
-    def test_demo(self):
+    def test_unmapped_vehicle_never_loads_a_substitute(self):
         page = self.page
         self.click("Edit vehicle")
         page.get_by_role("combobox", name="Model", exact=True).select_option(label="M3")
+        self.requests.clear()
         self.click("Save vehicle")
         page.get_by_text("3D is unavailable", exact=False).wait_for()
-        self.requests.clear()
-        self.click("3D demo")
-        page.get_by_text("Demonstration model", exact=True).wait_for()
-        self.frame()
-        self.check_layout("catalog-demo")
-        self.click("Customize")
-        before = self.frame()
-        self.click("Royal Blue")
-        self.changed(before, self.frame())
-        self.assertEqual(page.get_by_role("button", name="Save customization").count(), 0)
+        expect(page.locator(".g-preview img")).to_have_attribute("src", "/catalog/bmw-m3-g80-2021-competition.webp")
+        self.check_layout("catalog-reference")
+        expect(page.locator(".studio-canvas")).to_have_count(0)
+        for label in ("3D demo", "Customize", "Save customization"):
+            expect(page.get_by_role("button", name=label)).to_have_count(0)
         self.assertFalse(self.requests)
         self.assertEqual(self.errors, [])
 

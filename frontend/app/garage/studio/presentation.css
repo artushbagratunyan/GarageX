@@ -19,7 +19,10 @@
 .gx-schematic { display:grid; place-items:center; }
 .gx-schematic .profile-art { background:none; padding:0 0 32px; }
 .gx-schematic small { bottom:18px; }
-.gx-schematic .profile-drawing { width:83%; max-width:950px; }
+.gx-stage.gx-photograph .gx-object {
+  -webkit-box-reflect: none; overflow: hidden; border-radius: 8px;
+  box-shadow: 0 10px 34px #0009, 0 0 0 1px #ffffff26;
+}
 .garage-page .gx-object img, .garage-page .gx-map img {
   display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; background:transparent;
 }

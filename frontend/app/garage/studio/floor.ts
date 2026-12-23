@@ -1,9 +1,9 @@
-import { PlaneGeometry, type Camera, type Scene, type ShaderMaterial } from "three";
+import { PlaneGeometry, type Camera, type Scene, type ShaderMaterial, type Vector3 } from "three";
 import { Reflector } from "three/addons/objects/Reflector.js";
 
 // A small, unmultisampled reflection pass. Blend only the vehicle over the studio floor.
-export function addReflection(scene: Scene, camera: Camera) {
-  const geometry = new PlaneGeometry(16, 16);
+export function addReflection(scene: Scene, camera: Camera, origin: Vector3, length: number) {
+  const geometry = new PlaneGeometry(length * 4, length * 4);
   const floor = new Reflector(geometry, {
     textureWidth: 384, textureHeight: 256, multisample: 0,
     shader: {
@@ -36,7 +36,8 @@ export function addReflection(scene: Scene, camera: Camera) {
   material.transparent = true;
   material.depthWrite = false;
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.015;
+  floor.position.copy(origin);
+  floor.position.y -= 0.001;
   // Keep the reflector out of the contact-shadow camera.
   floor.layers.set(1);
   camera.layers.enable(1);

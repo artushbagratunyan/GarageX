@@ -1,0 +1,256 @@
+[
+  {
+    "codes": ["bmw-m4-g82-2021-competition"],
+    "id": "bmw-m4-g82-competition",
+    "path": "/models/bmw-m4-g82/competition.glb",
+    "scale": 1,
+    "rotation": [0.0063, 0, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.106, 0.72],
+    "original": {"color": "#F5F5F5", "finish": "glossy"},
+    "groups": {
+      "paint": {"BodyUpper": ["Mesheszx1Mtl"], "BodyLower": ["Mesheszx1Mtl"], "AeroPanels": ["Meshesbody151Mtl"]},
+      "glass": {"Glass": ["Mesheswindows1Mtl"]},
+      "wheels": {"WheelRims": ["Meshesm8rim1Mtl"], "Tyres": ["Meshesm8rim0011Mtl"]},
+      "brakes": {"BrakeCalipers": ["Caliper1Mtl"]},
+      "graphics": {"FactoryLivery": ["Mesheslivery1Mtl"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.455, 2.403], "rotation": [-0.112, 0, 0]},
+      "plateRear": {"node": "root", "position": [0, 0.814, -2.266], "rotation": [0.24, 3.14159265, 0]}
+    },
+    "capabilities": ["paint", "m_performance"],
+    "credit": {
+      "title": "BMW M4 Competition M Package",
+      "author": "𝙎𝙍𝙏 𝙋𝙚𝙧𝙛𝙤𝙢𝙖𝙣𝙘𝙚™",
+      "url": "https://github.com/lukaizj/car-mod-saas/blob/main/public/models/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["mercedes-amg-gt-c190-2016"],
+    "path": "/models/amg-gt-c190/studio.glb",
+    "scale": 1,
+    "rotation": [0, 1.343, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.155, 0.94],
+    "cameraTarget": [0, 0.7, 0],
+    "original": {"color": "#85D7DE", "finish": "glossy"},
+    "groups": {
+      "paint": {"Paint1": ["Material_001"]},
+      "brakes": {"Brakes8": ["Material_012"]},
+      "wheels": {"Wheels10": ["Material_009"], "Wheels23": ["Material_023"]},
+      "glass": {"Glass31": ["Material"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0.019, 0.385, 2.399], "rotation": [0.02, 0, 0], "scale": 0.91},
+      "plateRear": {"node": "root", "position": [0.019, 0.441, -2.349], "rotation": [0.09, 3.14159265, 0], "scale": 0.87}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Mercedes Benz AMG GT",
+      "author": "Yan Carvalho",
+      "url": "https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["nissan-skyline-gt-r-r34-2000"],
+    "path": "/models/skyline-r34/studio.glb",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.145, 0.8],
+    "cameraTarget": [0, 0.7, 0],
+    "original": {"color": "#174BBD", "finish": "glossy"},
+    "groups": {
+      "paint": {"Paint0": ["Material_001"]},
+      "lights": {"Lights1": ["Material"], "Lights2": ["Material_009"]},
+      "glass": {"Glass4": ["Material_006"]},
+      "wheels": {"Wheels11": ["Material_010"], "Wheels12": ["Material_012"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.498, 2.409], "rotation": [0, 0, 0], "scale": 0.89},
+      "plateRear": {"node": "root", "position": [0, 0.526, -2.384], "rotation": [0, 3.14159265, 0], "scale": 0.85}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Nissan Skyline R34 GT-R",
+      "author": "Lexyc16",
+      "url": "https://sketchfab.com/3d-models/nissan-skyline-r34-gt-r-ff8fb2251dfa4bb9979e7022c5a6666c",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["lamborghini-huracan-2015-lp610-4"],
+    "path": "/models/huracan-lp610/studio.glb",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.16, 0.82],
+    "cameraTarget": [0, 0.65, 0],
+    "original": {"color": "#F5C518", "finish": "glossy"},
+    "groups": {
+      "wheels": {"Wheels0": ["wheel_blac"], "Wheels1": ["wheel_tire"], "Wheels2": ["wheel"], "Wheels3": ["wheel1"]},
+      "brakes": {"Brakes7": ["pads_1"], "Brakes8": ["main_calip"]},
+      "glass": {"Glass9": ["side_glass"], "Glass11": ["Lambo_Glas"]},
+      "lights": {"Lights14": ["headlight"], "Lights16": ["red_light"], "Lights22": ["lambo_red"]},
+      "paint": {
+        "Paint17": ["main_body"],
+        "Paint18": ["main_body"],
+        "Paint19": ["main_body"],
+        "Paint20": ["main_body"],
+        "Paint21": ["main_body"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.371, 2.406], "rotation": [0, 0, 0], "scale": 0.93},
+      "plateRear": {"node": "root", "position": [0, 0.647, -2.347], "rotation": [0.32, 3.14159265, 0], "scale": 0.89}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Lamborghini huracan",
+      "author": "jpo1703",
+      "url": "https://sketchfab.com/3d-models/lamborghini-huracan-b2f5c24c44fd417fb89286603af9b5a5",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["lamborghini-aventador-2012-lp700-4"],
+    "path": "/models/aventador-lp700/studio.glb",
+    "scale": 1,
+    "rotation": [-0.00375, -0.025, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.23, 0.95],
+    "cameraTarget": [0, 0.65, 0],
+    "original": {"color": "#F27D0C", "finish": "glossy"},
+    "groups": {
+      "paint": {
+        "Paint0": ["carpaint_BABY_BLUE"],
+        "Paint1": ["carpaint_BABY_BLUE"],
+        "Paint9": ["carpaint_BABY_BLUE"],
+        "Paint33": ["carpaint_BABY_BLUE"]
+      },
+      "glass": {"Glass7": ["Vitre"], "Glass15": ["vitre_001"], "Glass65": ["Vitre"], "Glass95": ["Vitre"]},
+      "wheels": {
+        "Wheels18": ["Pneu"],
+        "Wheels21": ["jante"],
+        "Wheels24": ["Pneu"],
+        "Wheels29": ["jante"],
+        "Wheels79": ["jante"],
+        "Wheels80": ["jante"],
+        "Wheels88": ["Pneu"],
+        "Wheels89": ["Pneu"]
+      },
+      "brakes": {"Brakes20": ["etrier"], "Brakes26": ["etrier"], "Brakes40": ["etrier"], "Brakes41": ["etrier"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [-0.027, 0.385, 2.405], "rotation": [0, 0, 0], "scale": 0.91},
+      "plateRear": {"node": "root", "position": [-0.027, 0.621, -2.263], "rotation": [0.2, 3.14159265, 0], "scale": 0.87}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "( FREE ) Lamborghini Aventador LP 700-4",
+      "author": "SDC PERFORMANCE™️",
+      "url": "https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["dodge-challenger-iii-hellcat-2016"],
+    "path": "/models/challenger-hellcat/studio.glb",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.17, 0.84],
+    "cameraTarget": [0, 0.7, 0],
+    "original": {"color": "#CF1928", "finish": "glossy"},
+    "groups": {
+      "brakes": {
+        "Brakes2": ["Material_032"],
+        "Brakes3": ["Material_032"],
+        "Brakes4": ["Material_032"],
+        "Brakes5": ["Material_032"]
+      },
+      "paint": {"Paint32": ["Body"], "Paint33": ["Body"], "Paint34": ["Body"], "Paint35": ["Body"], "Paint49": ["Body"]},
+      "glass": {"Glass36": ["Window"]},
+      "exhaust": {"Exhaust63": ["Exhaust"]},
+      "wheels": {
+        "Wheels66": ["Wheel"],
+        "Wheels67": ["Tire"],
+        "Wheels70": ["Wheel"],
+        "Wheels71": ["Tire"],
+        "Wheels74": ["Wheel"],
+        "Wheels75": ["Tire"],
+        "Wheels78": ["Wheel"],
+        "Wheels79": ["Tire"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.493, 2.405], "rotation": [0.17, 0, 0], "scale": 0.84},
+      "plateRear": {"node": "root", "position": [0, 0.486, -2.376], "rotation": [-0.2, 3.14159265, 0], "scale": 0.89}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Dodge Challenger SRT Hellcat 2015",
+      "author": "preslav.petkov0606",
+      "url": "https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-2015-94208b77d32a4934afd88f52615fd4b8",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["honda-civic-fk8-2018-320", "honda-civic-fk8-2018-306", "honda-civic-fk8-2019-320"],
+    "path": "/models/civic-type-r-fk8/studio.glb",
+    "scale": 1,
+    "rotation": [0, 1.57079633, 0],
+    "position": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [1, 0.16, 0.92],
+    "cameraTarget": [0, 0.7, 0],
+    "original": {"color": "#EEEEEF", "finish": "glossy"},
+    "groups": {
+      "paint": {"Paint0": ["Material_001"], "Paint1": ["Material_001"], "Paint2": ["Material_001"]},
+      "glass": {"Glass3": ["Material_002"]},
+      "lights": {"Lights9": ["Material_003"], "Lights11": ["Material_008"]},
+      "wheels": {
+        "Wheels14": ["tyre_belt"],
+        "Wheels16": ["tyre_belt"],
+        "Wheels15": ["tyre_side"],
+        "Wheels17": ["tyre_side"],
+        "Wheels18": ["Material"],
+        "Wheels19": ["Material_004"],
+        "Wheels20": ["Material"],
+        "Wheels21": ["Material_004"],
+        "Wheels22": ["Material"],
+        "Wheels23": ["Material_004"],
+        "Wheels24": ["Material"],
+        "Wheels25": ["Material_004"]
+      },
+      "exhaust": {"Exhaust26": ["exhaust_color"], "Exhaust27": ["PipeInner"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.46, 2.386], "rotation": [0, 0, 0], "scale": 0.95},
+      "plateRear": {"node": "root", "position": [0, 0.78, -2.244], "rotation": [0.27, 3.14159265, 0], "scale": 0.87}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Honda Civic Type-R",
+      "author": "shindedhirendra780",
+      "url": "https://sketchfab.com/3d-models/honda-civic-type-r-770a5c9b025449f59769d8cd27d915bb",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+]

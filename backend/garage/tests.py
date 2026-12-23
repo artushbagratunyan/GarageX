@@ -26,7 +26,8 @@ class GarageTests(APITestCase):
         for model in ("brz", "gr86"):
             for gearbox in ("manual", "automatic"):
                 self.assertIn(f"us-2022-{model}-{gearbox}", codes)
-        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 1)
+        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 9)
+        self.assertTrue(all(item["image"] for item in self.variants))
         detail = self.catalog + str(self.details["variant_id"]) + "/"
         self.assertEqual(self.client.get(detail).data, self.variants[0])
         self.assertEqual(self.write(detail, {"make": "Other"}, "patch").status_code, 405)

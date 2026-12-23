@@ -1,0 +1,9 @@
+civic-type-r-fk8/studio.glb
+Honda Civic Type-R by shindedhirendra780 (https://sketchfab.com/shindedhirendra780)
+https://sketchfab.com/3d-models/honda-civic-type-r-770a5c9b025449f59769d8cd27d915bb
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-071/770a5c9b025449f59769d8cd27d915bb.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry, replaced blank plate faces with dynamic mounts, adjusted glazing and lighting materials and rebuilt the center exhaust with three outlets.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 60138235dfa65d02f81697ca43a0fb0ccd6c1f671aac370c1d5e041b03bb9f8a
+Studio SHA-256 8537d22800aa5814404e142a97e625ce4fac348712721b7524560d536930a13f
