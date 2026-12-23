@@ -12,6 +12,11 @@ from customization.browser import StudioBrowserBase
 
 
 class PlateBrowser(StudioBrowserBase):
+    def prepare_asset(self):
+        # Set this before navigation so OrbitControls starts without damping.
+        # A fixed delay cannot guarantee the same orbit on software WebGL.
+        self.page.emulate_media(reduced_motion="reduce")
+
     def test_confirmed_plate(self):
         page = self.page
         self.frame()
