@@ -2,6 +2,7 @@ from django.core.management import call_command
 from rest_framework.test import APIClient, APITestCase
 
 from accounts.models import User
+from garage.models import GarageVehicle
 
 BASE = "/api/garage/vehicles/"
 
@@ -20,7 +21,12 @@ class GarageTests(APITestCase):
     def test_catalog_immutable_and_shared(self):
         call_command("import_catalog")
         self.assertEqual(self.client.get(self.catalog).data, self.variants)
-        self.assertEqual(len(self.variants), 4)
+        codes = {item["code"] for item in self.variants}
+        self.assertEqual(len(codes), 34)
+        for model in ("brz", "gr86"):
+            for gearbox in ("manual", "automatic"):
+                self.assertIn(f"us-2022-{model}-{gearbox}", codes)
+        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 1)
         detail = self.catalog + str(self.details["variant_id"]) + "/"
         self.assertEqual(self.client.get(detail).data, self.variants[0])
         self.assertEqual(self.write(detail, {"make": "Other"}, "patch").status_code, 405)
@@ -75,13 +81,38 @@ class GarageTests(APITestCase):
         self.write(second, method="delete")
         self.assertEqual(self.client.get(BASE).data, [])
 
+    def test_plate_format_legacy_and_private_studio(self):
+        url = self.add(plate_country="AM", plate_text="35 aa 555")
+        saved = self.client.get(url).data
+        self.assertEqual(saved["plate_text"], "35AA555")
+        self.assertNotIn("plate_text", saved["variant"])
+        for text in ("55ԱԱ555", "123", "aa35001", "12AB0000", "12AB-12", "１２AB123"):
+            self.assertEqual(self.write(url, {"plate_text": text}, "patch").status_code, 400)
+        self.assertEqual(self.client.get(url).data["plate_text"], "35AA555")
+        GarageVehicle.objects.filter(pk=saved["id"]).update(plate_text="legacy-plate")
+        legacy = self.write(url, {"plate_text": "legacy-plate", "color": "red"}, "patch")
+        self.assertEqual(legacy.data["plate_text"], "legacy-plate")
+        frame = {"source": f"catalog-{saved['variant']['id']}", "scale": 1.1, "x": -.3, "y": .1, "corners": None}
+        result = self.write(url, {"plate_text": "00om007", "studio": frame}, "patch")
+        self.assertEqual(result.data["plate_text"], "00OM007")
+        self.assertEqual(self.client.get(url).data["studio"], frame)
+        for invalid in ({"scale": False}, {"x": -2}, {"y": "NaN"}, {"scale": 4}, {"source": "wrong"},
+                        {"corners": [[0,0],[1,0],[1,1],[0,1]]}):
+            self.assertEqual(self.write(url, {"studio": frame | invalid}, "patch").status_code, 400)
+        self.client.force_login(self.b)
+        self.assertEqual(self.write(url, {"plate_text": "77OM077", "studio": frame}, "patch").status_code, 404)
+        self.client.force_login(self.a)
+        self.assertEqual(self.client.get(url).data["plate_text"], "00OM007")
+        changed = self.write(url, {"variant_id": self.variants[-1]["id"]}, "patch")
+        self.assertIsNone(changed.data["studio"])
+
     def test_optional_plates_and_mileage(self):
         url = self.add(odometer_km=0)
         for invalid in ({"odometer_km": -1}, {"odometer_km": 1.2}, {"plate_country": "FR"},
                         {"plate_country": "US", "plate_text": "001"}, {"plate_state": "NY"}):
             self.assertEqual(self.write(url, invalid, "patch").status_code, 400)
         for country in ("RU", "AM", "US", ""):
-            data = {"plate_country": country, "plate_text": "001" if country else "",
+            data = {"plate_country": country, "plate_text": "00AA001" if country == "AM" else "001" if country else "",
                     "plate_state": "NY" if country == "US" else ""}
             result = self.write(url, data, "patch")
             self.assertEqual(result.status_code, 200)

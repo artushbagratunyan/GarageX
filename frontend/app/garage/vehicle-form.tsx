@@ -2,8 +2,8 @@ import { useState } from "react";
 import { identity, type Car } from "./vehicle";
 import { Catalog } from "./catalog";
 import Photo, { discard } from "./photo";
-
-const states = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" ");
+import PlateEditor from "./studio/plate-editor";
+import type { Plate, Studio } from "./studio/plate";
 
 export default function VehicleForm({ car, save, busy, cancel, catalog }: {
   catalog: boolean;
@@ -12,7 +12,11 @@ export default function VehicleForm({ car, save, busy, cancel, catalog }: {
   busy: boolean;
   cancel: () => void;
 }) {
-  const [country, setCountry] = useState(car?.plate_country ?? "");
+  const [plate, setPlate] = useState<Plate>({
+    plate_country: car?.plate_country ?? "", plate_text: car?.plate_text ?? "", plate_state: car?.plate_state ?? "",
+  });
+  const [studio, setStudio] = useState<Studio | null>(car?.studio ?? null);
+  const controls = { studio, onFrame: setStudio };
   const [draft, setDraft] = useState("");
   const [ready, setReady] = useState(!!car?.photo);
   return (
@@ -20,15 +24,18 @@ export default function VehicleForm({ car, save, busy, cancel, catalog }: {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       if (catalog ? !data.has("variant_id") : !ready) return;
-      save({ plate_state: "", plate_text: "", ...Object.fromEntries(data),
+      if (event.currentTarget.querySelector(".gx-placement")) return;
+      const source = catalog ? "catalog-" + data.get("variant_id") : draft || car?.photo;
+      save({ ...Object.fromEntries(data), ...plate,
+        ...(studio && studio !== car?.studio && studio.source === source && {studio}),
         ...(draft && { photo_id: draft }), ...(!catalog && {year: data.get("year") || null}),
         odometer_km: data.get("odometer_km") || null });
     }}>
       <fieldset disabled={busy}>
-        {!catalog && <Photo saved={car?.photo} draft={draft} onDraft={setDraft} ready={ready} onReady={setReady} />}
+        {!catalog && <Photo saved={car?.photo} draft={draft} onDraft={setDraft} ready={ready} onReady={setReady} {...controls} />}
         <fieldset hidden={!catalog && !ready} disabled={!catalog && !ready}>
         <legend className="display">Vehicle details</legend>
-        {catalog ? <Catalog initial={car?.variant ?? undefined} /> : <>
+        {catalog ? <Catalog initial={car?.variant ?? undefined} {...controls} /> : <>
         <p>Enter the make and model. Leave unknown specifications blank.</p>
         <div className="g-fields">
           {identity.map(key => <label key={key}>{key.charAt(0).toUpperCase() + key.slice(1)}{["make", "model"].includes(key) ? " *" : ""}
@@ -44,16 +51,8 @@ export default function VehicleForm({ car, save, busy, cancel, catalog }: {
           <label>Color<input name="color" maxLength={50} defaultValue={car?.color} /></label>
           <label>Odometer (km)<input name="odometer_km" type="number" min="0" max="2147483647"
             defaultValue={car?.odometer_km ?? ""} /></label>
-          <label>Plate country<select name="plate_country" value={country} onChange={e => setCountry(e.target.value)}>
-            <option value="">No plate</option>
-            <option value="AM">Armenia</option><option value="RU">Russia</option><option value="US">United States</option>
-          </select></label>
-          {country === "US" && <label>US state<select name="plate_state" defaultValue={car?.plate_state} required>
-            <option value="">Choose a state</option>
-            {states.map(s => <option key={s}>{s}</option>)}
-          </select></label>}
-          {country && <label>Plate text<input name="plate_text" maxLength={24} required defaultValue={car?.plate_text} /></label>}
         </div>
+        <PlateEditor plate={plate} change={setPlate} original={car} />
         </fieldset>
         <div className="g-actions">
           {(catalog || ready) && <button type="submit" className="g-primary">{busy ? "Saving…" : "Save vehicle"}</button>}

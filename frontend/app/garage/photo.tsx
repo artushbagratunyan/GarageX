@@ -4,6 +4,7 @@ import { useState } from "react";
 import { apiUrl, write } from "../../lib/api";
 import { message } from "./vehicle";
 import MaskEditor from "./mask-editor";
+import PhotoStage, { type PhotoControls } from "./studio/photo-stage";
 
 type Candidate = { confidence: number; mask: string };
 const photos = "garage/photos";
@@ -13,16 +14,13 @@ export function discard(id: string) {
   void write(photos + "/" + id, {}, "DELETE").catch(() => { /* Expired drafts are purged server-side. */ });
 }
 
-export function Cutout({ id }: { id: string }) {
-  const [failed, setFailed] = useState(false);
-  return failed ? <p role="alert">Couldn’t open this cutout. Reload or reprocess the original.</p> :
-    <figure className="g-stage g-finished">
-      <Image src={asset(id, "cutout")} alt="Saved vehicle cutout" width={1600} height={1000}
-        crossOrigin="use-credentials" unoptimized onError={() => setFailed(true)} />
-    </figure>;
+export function Cutout({ id, ...controls }: { id: string } & PhotoControls) {
+  return <div className="g-finished">
+    <PhotoStage src={asset(id,"cutout")} source={id} alt="Saved vehicle cutout" original={asset(id,"original")} {...controls}/>
+  </div>;
 }
 
-export default function Photo({ saved, draft, onDraft, ready, onReady }: {
+export default function Photo({ saved, draft, onDraft, ready, onReady, ...controls }: PhotoControls & {
   saved?: string | null;
   draft: string;
   onDraft: (id: string) => void;
@@ -86,7 +84,15 @@ export default function Photo({ saved, draft, onDraft, ready, onReady }: {
 
   return <fieldset disabled={!!status} className="g-photo">
     <legend className="display">Car photo</legend>
-    <p>Use a clear side or three-quarter view. JPEG, PNG or WebP up to 12 MiB. Your photos stay private.</p>
+    <div className="gx-guide">
+      <svg viewBox="0 0 360 135" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+        <path d="M9 31V9H32M328 9H351V31M9 103V126H32M328 126H351V103" stroke="#e94050"/>
+        <path d="M32 95L34 66Q37 54 115 43L166 20Q223 12 263 24L308 39Q332 47 328 81L314 88C314 35 264 44 268 96L184 110C186 48 126 58 130 114L47 107Z"/>
+        <ellipse cx="158" cy="97" rx="20" ry="24"/><ellipse cx="292" cy="79" rx="15" ry="20"/>
+        <path d="M39 77L119 90L112 107L43 98ZM43 65L112 75L143 67M117 44L182 52L215 23L168 24ZM192 52L225 23L284 41ZM190 66L272 51M193 98L261 86"/>
+      </svg>
+      <p>Face the nose left. Capture the front and one side, keeping the roof, mirrors and wheels in frame. Your photo keeps its original angle. JPEG, PNG or WebP up to 12 MiB.</p>
+    </div>
     <label className="g-file"><Upload aria-hidden size={20} />{current ? "Replace photo" : "Choose a photo"}
       <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => {
         const file = e.currentTarget.files?.[0];
@@ -97,7 +103,7 @@ export default function Photo({ saved, draft, onDraft, ready, onReady }: {
     {status && <p role="status"><span className="g-spinner" />{status}</p>}
     {error && <p role="alert">{error}</p>}
     {current && ready && <>
-      <Cutout id={current} key={current + attempt} />
+      <Cutout id={current} key={current + attempt} {...controls} />
       <div className="g-actions">
         <button type="button" onClick={() => processPhoto()}>Reprocess original</button>
       </div>

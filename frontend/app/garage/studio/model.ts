@@ -1,0 +1,100 @@
+import {
+  Box3, Group, Material, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Texture, Vector3,
+  type Object3D,
+} from "three";
+import type { Finish, Paint, ViewerAsset } from "./types";
+
+const finishes: Record<Finish, { roughness: number; metalness: number; clearcoat: number; clearcoatRoughness: number }> = {
+  glossy: { roughness: 0.29, metalness: 0.19, clearcoat: 0.75, clearcoatRoughness: 0.16 },
+  metallic: { roughness: 0.32, metalness: 0.72, clearcoat: 0.56, clearcoatRoughness: 0.2 },
+  matte: { roughness: 0.81, metalness: 0.06, clearcoat: 0, clearcoatRoughness: 0.85 },
+};
+
+// Materials may be shared across differently named meshes in the source file.
+function paintCopy(source: MeshStandardMaterial) {
+  if (source instanceof MeshPhysicalMaterial) return source.clone();
+  const material = new MeshPhysicalMaterial();
+  MeshStandardMaterial.prototype.copy.call(material, source);
+  material.defines = { ...material.defines, PHYSICAL: "" };
+  return material;
+}
+
+export function prepareVehicle(source: Object3D, asset: ViewerAsset) {
+  const model = new Group();
+  const instance = source.clone(true);
+  const body = new Map<MeshStandardMaterial, MeshPhysicalMaterial>();
+  const targets = new Map(Object.entries(asset.groups.paint ?? {}));
+  const graphics = asset.groups.graphics ?? {};
+  const overlays = new Map<Mesh, MeshStandardMaterial>();
+  const missing = new Set([...targets].flatMap(([name, slots]) => slots.map(s => JSON.stringify([name, s]))));
+  instance.traverse(node => {
+    if (!(node instanceof Mesh)) return;
+    if (node.material instanceof MeshStandardMaterial && graphics[node.name]?.includes(node.material.name)) {
+      overlays.set(node, node.material);
+    }
+    const bind = (material: Material) => {
+      if (!(material instanceof MeshStandardMaterial) || !targets.get(node.name)?.includes(material.name)) return material;
+      missing.delete(JSON.stringify([node.name, material.name]));
+      if (!body.has(material)) body.set(material, paintCopy(material));
+      return body.get(material)!;
+    };
+    node.material = Array.isArray(node.material) ? node.material.map(bind) : bind(node.material);
+  });
+
+  model.add(instance);
+  model.rotation.set(...asset.rotation);
+  const bounds = new Box3().setFromObject(model, true);
+  const size = bounds.getSize(new Vector3());
+  const longest = Math.max(...size.toArray());
+  if (!Number.isFinite(longest) || longest <= 0 || bounds.isEmpty()) {
+    body.forEach(material => material.dispose());
+    throw new Error("Invalid model bounds");
+  }
+  const scale = 4.8 * asset.scale / longest;
+  const center = bounds.getCenter(new Vector3());
+  model.scale.setScalar(scale);
+  model.position.set(-center.x, -bounds.min.y, -center.z).multiplyScalar(scale);
+  model.updateMatrixWorld();
+  const canToggle = asset.capabilities.includes("m_performance");
+  const canPaint = asset.capabilities.includes("paint") && body.size > 0 && !missing.size
+    && (!canToggle || (overlays.size === 1 && Object.keys(graphics).length === 1));
+  const solid = body.values().next().value;
+
+  return {
+    model, size: size.multiplyScalar(scale), canPaint,
+    applyPaint(paint: Paint) {
+      if (!canPaint) return;
+      body.forEach(material => {
+        material.color.set(paint.color);
+        Object.assign(material, finishes[paint.finish]);
+      });
+      // Keep the UV-mapped surface in place. Never alter the GLB's texture or
+      // touch another mesh that happens to share its original material.
+      if (canToggle && solid) overlays.forEach((original, mesh) => {
+        mesh.material = paint.appearance === "m_performance" ? original : solid;
+      });
+    },
+    dispose() { body.forEach(material => material.dispose()); },
+  };
+}
+
+export type VehicleInstance = ReturnType<typeof prepareVehicle>;
+
+// Each GLTFLoader parse owns its resources. Only immutable HTTP responses are cached.
+export function releaseSource(source: Object3D) {
+  const resources = new Set<Material | Texture | Mesh["geometry"]>();
+  source.traverse(node => {
+    if (!(node instanceof Mesh)) return;
+    resources.add(node.geometry);
+    const materials: Material[] = Array.isArray(node.material) ? node.material : [node.material];
+    for (const material of materials) {
+      resources.add(material);
+      for (const field of Object.values(material)) if (field instanceof Texture) resources.add(field);
+    }
+  });
+  resources.forEach(resource => {
+    resource.dispose();
+    if (resource instanceof Texture && typeof ImageBitmap !== "undefined"
+        && resource.source.data instanceof ImageBitmap) resource.source.data.close();
+  });
+}

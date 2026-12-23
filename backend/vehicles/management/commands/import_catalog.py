@@ -1,3 +1,6 @@
+import csv
+from pathlib import Path
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
@@ -12,19 +15,32 @@ STARTER = (
 
 
 class Command(BaseCommand):
-    help = "Insert or refresh the GarageX starter variants by stable code."
+    help = "Insert or refresh the GarageX catalog by stable variant code."
+
+    def upsert(self, code, values):
+        # Preserve per-installation previews, sources and 3D manifests on re-import.
+        specs = {key: value for key, value in values.items() if key not in ("image", "source")}
+        variant, _ = VehicleVariant.objects.update_or_create(code=code, defaults=specs, create_defaults=values)
+        variant.full_clean()
 
     @transaction.atomic
     def handle(self, **options):
         for make, model, filename in STARTER:
             for gearbox in ("manual", "automatic"):
-                VehicleVariant.objects.update_or_create(
+                self.upsert(
                     code=f"us-2022-{model.lower()}-{gearbox}",
-                    defaults={
+                    values={
                         "make": make, "model": model, "year": 2022,
                         "generation": "Second generation", "engine": "2.4 L flat-four",
+                        "body_type": "Coupe", "drivetrain": "RWD",
                         "fuel": "Gasoline", "transmission": f"6-speed {gearbox}",
                         "image": f"/catalog/{model.lower()}.webp",
                         "source": "https://commons.wikimedia.org/wiki/File:" + filename,
                     },
                 )
+
+        catalog = Path(__file__).resolve().parents[2] / "variants.csv"
+        with catalog.open(encoding="utf-8", newline="") as rows:
+            for row in csv.DictReader(rows):
+                code = row.pop("code")
+                self.upsert(code, row)

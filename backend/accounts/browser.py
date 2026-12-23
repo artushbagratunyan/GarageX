@@ -9,7 +9,7 @@ from django.core.cache import cache
 from django.test import LiveServerTestCase, override_settings
 from playwright.sync_api import Error as BrowserError, sync_playwright
 
-FRONTEND = "http://127.0.0.1:3000"
+FRONTEND = "http://127.0.0.1:" + str(int(os.environ.get("GARAGEX_FRONTEND_PORT", "3000")))
 
 
 @override_settings(
@@ -23,7 +23,7 @@ FRONTEND = "http://127.0.0.1:3000"
 )
 class BrowserBase(LiveServerTestCase):
     host = "127.0.0.1"
-    port = 8000
+    port = int(os.environ.get("GARAGEX_TEST_PORT", "8000"))
 
     def setUp(self):
         super().setUp()

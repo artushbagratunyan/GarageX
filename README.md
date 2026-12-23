@@ -4,6 +4,18 @@
 
 A digital garage for visual customization, verified vehicle specifications, maintenance and ownership costs.
 
+## Wave 4
+
+In [My Garage](http://127.0.0.1:3000/garage), add the **2021 BMW M4 Competition** from the catalog. It opens in a stationary three-quarter view. Choose **Customize** to compare twelve paint swatches or a custom HEX color, select a glossy, metallic or matte finish and save to that garage vehicle. Use the image view at any time.
+
+Wave 4.5 adds **Edit plate → Confirm plate**, calibrated BMW front and rear plates, image framing and perspective placement on private cutouts. Run the database migrations before starting an upgraded checkout. See [framing and plate controls](docs/GARAGE.md#framing-and-plates) and [coverage by asset](docs/vehicle-assets.md#plate-mounts-and-image-coverage).
+
+Search the 34 catalog combinations across 17 brands by name, year, engine or `3D`. Alternatively select Brand → Model → Generation → Year → Engine and confirm any remaining choices. Only the M4 G82 has a matching 3D model. Other catalog vehicles offer an optional demonstration coupe with temporary paint. Existing photographs and private cutouts remain available. See the [Wave 4 guide](docs/wave-4-3d-vehicles.md), [catalog sources](docs/CATALOG.md) and [asset credit and installation instructions](docs/vehicle-assets.md).
+
+Authorized staff can manage variants and their local GLB or glTF manifests at [Django admin](http://127.0.0.1:8000/admin/). For a first local administrator, run `backend\.venv\Scripts\python.exe backend\manage.py createsuperuser` interactively. Administration is optional for normal garage use.
+
+To upgrade from Wave 3, keep your existing database and environment file. Run `npm.cmd --prefix frontend ci`, start the existing database and run the migration and catalog import commands below. Compose also runs both commands at startup. The GLB is served locally without additional downloads.
+
 ## Wave 3
 
 [My Garage](http://127.0.0.1:3000/garage) supports multiple private cars, an active selection, editable details, mileage and optional AM, RU or US plates. Start from a [catalog reference](docs/CATALOG.md) or upload a photo and review the transparent cutout. Registration offers both paths and a skip link. Return from Profile or the signed-in My Garage navigation.
@@ -11,7 +23,7 @@ A digital garage for visual customization, verified vehicle specifications, main
 Upgrading from Wave 2? Keep the root `.env` and database, install the updated backend dependencies, migrate and run `import_catalog`. See [model installation, licensing and private storage](docs/GARAGE.md) before enabling automatic cutouts. Catalog and manual selection work without downloaded weights.
 
 ## Planned features
-- Customization Studio: preview paint, wheels and exterior changes on a vehicle image.
+- Customization Studio will expand beyond the current 3D paint preview to wheels, exterior parts and image-based changes.
 - Technical database: manufacturer-verified oil, coolant, capacities and service intervals.
 - Maintenance and expenses: manual odometer updates, service history and reminders.
 - AI assistant: source-grounded guidance.
@@ -111,6 +123,7 @@ With the development database running, use PowerShell from the repository root.
 ```powershell
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run build
 Push-Location backend
 .\.venv\Scripts\python.exe manage.py check
@@ -133,7 +146,7 @@ Keep PostgreSQL running and stop the normal Django server on port 8000. Start th
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-browser.txt
-backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser garage.browser
+backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser garage.browser garage.studio_browser customization.browser customization.plate_browser
 # Optional Firefox pass
 backend\.venv\Scripts\python.exe -m playwright install firefox
 $env:GARAGEX_BROWSER = "firefox"

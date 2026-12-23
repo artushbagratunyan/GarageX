@@ -14,9 +14,12 @@ from . import segmentation
 from .test_photos import ASSETS, pair
 
 
-class GarageBrowser(BrowserBase):
-    def setUp(self):
+class GarageBrowserBase(BrowserBase):
+    def seed_catalog(self):
         call_command("import_catalog")
+
+    def setUp(self):
+        self.seed_catalog()
         super().setUp()
         self.page.set_default_timeout(60000)
         self.secret = secrets.token_urlsafe(24)
@@ -44,6 +47,8 @@ class GarageBrowser(BrowserBase):
     def heading(self, title):
         self.page.get_by_role("heading", name=title, exact=True).wait_for()
 
+
+class GarageBrowser(GarageBrowserBase):
     def test_onboarding_catalog_switch_reload_and_delete(self):
         page = self.page
         page.goto(FRONTEND + "/garage")
@@ -53,12 +58,25 @@ class GarageBrowser(BrowserBase):
         page.set_viewport_size({"width": 390, "height": 844})
         self.check_layout("phone")
         page.get_by_role("button", name="Choose from catalog").click()
-        make = page.get_by_role("combobox", name="Make", exact=True)
+        make = page.get_by_role("combobox", name="Brand", exact=True)
+        search = page.get_by_role("searchbox", name="Search catalog")
+        search.fill("missing variant")
+        page.get_by_text("No matching vehicles.").wait_for()
+        self.click("Clear search")
+        search.fill("civic 2018 306")
+        self.check_layout("catalog-search")
+        page.locator(".catalog-card").click()
+        self.assertEqual(make.input_value(), "vHonda")
+        engine = page.get_by_role("combobox", name="Engine", exact=True)
+        self.assertIn("306", engine.input_value())
+        page.get_by_role("combobox", name="Year", exact=True).select_option(label="2019")
+        self.assertIn("320", engine.input_value())
         transmission = page.get_by_role("combobox", name="Transmission", exact=True)
         make.select_option(label="Subaru")
         transmission.select_option(label="6-speed manual")
         page.get_by_alt_text("2022 Subaru BRZ").wait_for()
         make.select_option(label="Toyota")
+        page.get_by_role("combobox", name="Model", exact=True).select_option(label="GR86")
         self.assertEqual(transmission.input_value(), "")
         transmission.select_option(label="6-speed automatic")
         page.get_by_alt_text("2022 Toyota GR86").wait_for()

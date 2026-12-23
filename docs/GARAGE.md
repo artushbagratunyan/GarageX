@@ -2,7 +2,23 @@
 
 ## Setup
 
-Follow [Windows or Compose startup](../README.md) with the existing environment. Django migrations create the catalog, personal vehicle and private photo tables. Run `python manage.py import_catalog` from `backend` for the four [starter variants](CATALOG.md). Repeating the command preserves primary keys. No account migration or database reset is required.
+Follow [Windows or Compose startup](../README.md) with the existing environment. Run `python manage.py migrate` and `python manage.py import_catalog` from `backend`. The [catalog](CATALOG.md) includes the four starter variants. Repeating the import preserves primary keys, personal records and model assignments. No account migration or database reset is required.
+
+## Choosing and painting a catalog vehicle
+
+Use **Choose from catalog** to search for a model, engine or year. Select a card or narrow the filters in order. Single matches fill in automatically. Save the vehicle, then use **Active vehicle** to switch between your cars. **Edit vehicle** changes the variant or personal details.
+
+The 2021 BMW M4 Competition opens in 3D. Choose **Customize** and save a finish to the selected garage record. Other catalog rows have a separately labeled **3D demo** for temporary experiments. Uploaded cars retain their private cutouts. See the [studio guide](wave-4-3d-vehicles.md) for controls and asset limits.
+
+## Framing and plates
+
+Choose a country in either add flow or in **Edit vehicle**. Type or paste `35aa555` for an AM preview of **35 AA 555**. US plates require a state or DC. Use **Save vehicle** to commit the form. In the studio use **Edit plate** and **Confirm plate** to change only the plate while keeping the camera and paint. Choose **No plate** and confirm to clear it. Cancel discards the draft.
+
+For a new photo, use the guide to capture the front and near side together with the nose pointing left. Include the whole car and a visible bumper. After confirming the cutout, adjust scale and position. **Open original** opens the normalized source. A side photo keeps its original perspective. Upload another angle if the mount is hidden.
+
+1. Choose **Place plate**. Tap the center of the visible mount or choose **Start keyboard placement**.
+2. Increase **Placement zoom** and drag the numbered corners clockwise from top left. Focus a corner to use the arrow keys. Hold Shift for smaller steps. Keep the points on the car. GarageX checks the geometry and transparency. The owner identifies the correct mount.
+3. Use **Undo placement**, **Reset placement** or **Cancel placement** as needed. Choose **Apply placement**, then **Save vehicle**. Replacing the photo requires a fresh placement. Framing and plate rendering leave the underlying PNGs unchanged.
 
 ### Automatic cutouts
 

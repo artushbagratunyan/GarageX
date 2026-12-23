@@ -1,9 +1,18 @@
 import { AuthError } from "../../lib/api";
+import type { Paint, VehicleAsset } from "./studio/types";
+import type { Studio, Plate } from "./studio/plate";
 
 export const identity = ["make", "model", "year", "generation", "engine", "fuel", "transmission"] as const;
 export type Specs = Record<Exclude<typeof identity[number], "year">, string> & { year: number | null };
-export type Variant = Specs & { id: number; image: string; source: string };
-export type Car = Specs & {
+export const variantFields = ["make", "model", "generation", "year", "engine", "body_type", "trim", "fuel", "transmission", "drivetrain"] as const;
+export type Variant = Specs & {
+  id: number; code: string; image: string; source: string;
+  body_type: string; trim: string; drivetrain: string;
+  asset: VehicleAsset | null;
+};
+export type Car = Specs & Plate & {
+  studio: Studio | null;
+  customization: (Paint & { asset_id: string }) | null;
   variant: Variant | null;
   photo: string | null;
   id: number;
@@ -11,14 +20,11 @@ export type Car = Specs & {
   nickname: string;
   color: string;
   odometer_km: number | null;
-  plate_country: string;
-  plate_state: string;
-  plate_text: string;
 };
 
 export function nameOf(record: Specs & { variant?: Variant | null }) {
   const car = record.variant ?? record;
-  return [car.year, car.make, car.model].filter(Boolean).join(" ");
+  return [car.year, car.make, car.model, record.variant?.trim].filter(Boolean).join(" ");
 }
 
 export function message(error: unknown) {

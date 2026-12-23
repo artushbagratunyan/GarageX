@@ -10,9 +10,11 @@ import Wordmark from "../../components/wordmark";
 import { request, write } from "../../lib/api";
 import { message, nameOf, type Car } from "./vehicle";
 import VehicleForm from "./vehicle-form";
-import { CatalogImage } from "./catalog";
-import { Cutout } from "./photo";
+import VehiclePresentation from "./studio/vehicle-presentation";
+import { plateLabel } from "./studio/plate";
+import { PlatePanel } from "./studio/plate-editor";
 import "./garage.css";
+import "./studio/presentation.css";
 
 const carsPath = "garage/vehicles";
 type Mode = "view" | "add" | "edit" | "catalog" | "upload";
@@ -93,13 +95,18 @@ function Garage() {
         <section className="g-panel" key={car.id}>
           <h2 className="display">{car.nickname || nameOf(car)}</h2>
           {car.nickname && <p>{nameOf(car)}</p>}
-          {car.variant && <CatalogImage variant={car.variant} />}
-          {car.photo && <Cutout id={car.photo} key={car.photo} />}
+          <VehiclePresentation car={car} onSave={customization => {
+            setCars(list => list?.map(item => item.id === car.id ? { ...item, customization } : item));
+          }} />
+          <PlatePanel car={car} saved={plate => {
+            setCars(list => list?.map(item => item.id === car.id ? { ...item, ...plate } : item));
+          }}/>
           <dl className="g-fields">
             {Object.entries({
-              Generation: specs.generation, Engine: specs.engine, Fuel: specs.fuel, Transmission: specs.transmission,
+              Generation: specs.generation, Body: car.variant?.body_type, Trim: car.variant?.trim,
+              Engine: specs.engine, Fuel: specs.fuel, Transmission: specs.transmission, Drivetrain: car.variant?.drivetrain,
               Color: car.color, Odometer: car.odometer_km == null ? "" : car.odometer_km.toLocaleString("en-US") + " km",
-              Plate: [car.plate_country, car.plate_state, car.plate_text].filter(Boolean).join(" · "),
+              Plate: [car.plate_country, car.plate_state, plateLabel(car)].filter(Boolean).join(" · "),
             }).map(([key, value]) => value && <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
           </dl>
           <div className="g-actions">

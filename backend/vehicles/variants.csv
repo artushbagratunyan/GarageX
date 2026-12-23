@@ -1,0 +1,31 @@
+code,make,model,year,generation,body_type,trim,engine,transmission,drivetrain,image,fuel
+bmw-m4-g82-2021-competition,BMW,M4,2021,G82,Coupe,Competition,3.0 L inline-six,8-speed Steptronic,RWD,/models/bmw-m4-g82/preview.webp,Gasoline
+bmw-m3-g80-2021-competition,BMW,M3,2021,G80,Sedan,Competition,3.0 L inline-six,8-speed Steptronic,RWD,,Gasoline
+bmw-m5-f90-2018,BMW,M5,2018,F90,Sedan,,4.4 L V8,8-speed Steptronic,AWD,,Gasoline
+mercedes-amg-gt-c190-2016,Mercedes-Benz,AMG GT,2016,C190,Coupe,,4.0 L V8,7-speed DCT,RWD,,Gasoline
+mercedes-amg-c63-w205-2016,Mercedes-Benz,AMG C 63,2016,W205,Sedan,,4.0 L V8,7-speed MCT,RWD,,Gasoline
+mercedes-amg-e63-w213-2018,Mercedes-Benz,AMG E 63,2018,W213,Sedan,4MATIC+,4.0 L V8,9-speed MCT,AWD,,Gasoline
+audi-rs6-c8-2020,Audi,RS6 Avant,2020,C8,Wagon,,4.0 L TFSI V8 mild hybrid,8-speed Tiptronic,AWD,,Gasoline
+audi-rs7-c8-2020,Audi,RS7 Sportback,2020,C8,Liftback,,4.0 L TFSI V8 mild hybrid,8-speed Tiptronic,AWD,,Gasoline
+audi-r8-4s-2016,Audi,R8,2016,4S,Coupe,quattro,5.2 L FSI V10,7-speed S tronic,AWD,,Gasoline
+porsche-911-992-gt3-rs-2023,Porsche,911,2023,992,Coupe,GT3 RS,4.0 L flat-six,7-speed PDK,RWD,,Gasoline
+porsche-911-992-turbo-s-2021,Porsche,911,2021,992,Coupe,Turbo S,3.8 L flat-six,8-speed PDK,AWD,,Gasoline
+toyota-supra-a80-1995,Toyota,Supra,1995,A80 (Mk IV),Coupe,,3.0 L twin-turbo inline-six,6-speed manual,RWD,,Gasoline
+toyota-gr-supra-a90-2019,Toyota,GR Supra,2019,A90,Coupe,,3.0 L inline-six,8-speed automatic,RWD,,Gasoline
+toyota-camry-xv70-2018,Toyota,Camry,2018,XV70,Sedan,,2.5 L inline-four,8-speed automatic,FWD,,Gasoline
+nissan-gt-r-r35-2008,Nissan,GT-R,2008,R35,Coupe,,3.8 L V6,6-speed DCT,AWD,,Gasoline
+nissan-skyline-gt-r-r34-2000,Nissan,Skyline GT-R,2000,R34,Coupe,,2.6 L inline-six,6-speed manual,AWD,,Gasoline
+lamborghini-huracan-2015-lp610-4,Lamborghini,Huracán,2015,,Coupe,LP 610-4,5.2 L V10,7-speed LDF,AWD,,Gasoline
+lamborghini-aventador-2012-lp700-4,Lamborghini,Aventador,2012,,Coupe,LP 700-4,6.5 L V12,7-speed automatic,AWD,,Gasoline
+ford-mustang-vi-gt-2016,Ford,Mustang,2016,VI,Fastback,GT,5.0 L V8,6-speed manual,RWD,,Gasoline
+dodge-challenger-iii-hellcat-2016,Dodge,Challenger,2016,III (2014 facelift),Coupe,SRT Hellcat,6.2 L HEMI V8,6-speed manual,RWD,,Gasoline
+honda-civic-fk8-2018-320,Honda,Civic,2018,FK8,Hatchback,Type R,2.0 L inline-four (320 hp),6-speed manual,FWD,,Gasoline
+lexus-lc-500-2018,Lexus,LC,2018,URZ100,Coupe,500,5.0 L V8,10-speed automatic,RWD,,Gasoline
+chevrolet-corvette-c8-2020-stingray,Chevrolet,Corvette,2020,C8,Targa,Stingray,6.2 L V8,8-speed M1L,RWD,,Gasoline
+volkswagen-golf-viii-2021-gti,Volkswagen,Golf,2021,VIII,Hatchback,GTI,2.0 L TSI inline-four,6-speed manual,FWD,,Gasoline
+hyundai-i30-iii-2018-n,Hyundai,i30,2018,III,Hatchback,N Performance,2.0 L T-GDI inline-four,6-speed manual,FWD,,Gasoline
+kia-stinger-2018-gt,Kia,Stinger,2018,CK,Liftback,GT,3.3 L V6,8-speed automatic,AWD,,Gasoline
+tesla-model-3-highland-2024,Tesla,Model 3,2024,Highland,Sedan,,Rear electric motor,Single-speed automatic,RWD,,Electricity
+honda-civic-fl5-2023-329,Honda,Civic,2023,FL5,Liftback,Type R,2.0 L inline-four (329 hp),6-speed manual,FWD,,Gasoline
+honda-civic-fk8-2018-306,Honda,Civic,2018,FK8,Hatchback,Type R,2.0 L inline-four (306 hp),6-speed manual,FWD,,Gasoline
+honda-civic-fk8-2019-320,Honda,Civic,2019,FK8,Hatchback,Type R,2.0 L inline-four (320 hp),6-speed manual,FWD,,Gasoline

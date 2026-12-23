@@ -1,5 +1,7 @@
 from django.urls import path
 
+from customization.views import SaveCustomization
+
 from . import photos, views
 
 urlpatterns = [
@@ -13,4 +15,5 @@ urlpatterns = [
     path("vehicles/", views.VehicleList.as_view()),
     path("vehicles/<int:pk>/", views.VehicleDetail.as_view()),
     path("vehicles/<int:pk>/activate/", views.Activate.as_view()),
+    path("vehicles/<int:pk>/customizations/", SaveCustomization.as_view()),
 ]

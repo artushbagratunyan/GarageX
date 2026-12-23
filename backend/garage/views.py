@@ -14,7 +14,7 @@ def owned(user, *, lock=False):
     if lock:
         # Lock the parent even when this garage is empty. Serialize active-car changes.
         User.objects.select_for_update().get(pk=user.pk)
-    return GarageVehicle.objects.filter(owner=user).select_related("variant", "photo").defer(
+    return GarageVehicle.objects.filter(owner=user).select_related("variant", "photo", "customization").defer(
         "photo__original", "photo__cutout",
     )
 

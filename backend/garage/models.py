@@ -16,6 +16,7 @@ class GarageVehicle(models.Model):
     plate_country = models.CharField(max_length=2, blank=True)
     plate_state = models.CharField(max_length=2, blank=True)
     plate_text = models.CharField(max_length=24, blank=True)
+    studio = models.JSONField(null=True, blank=True)
     make = models.CharField(max_length=70, blank=True)
     model = models.CharField(max_length=70, blank=True)
     year = models.PositiveSmallIntegerField(null=True, blank=True)

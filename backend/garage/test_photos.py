@@ -117,6 +117,45 @@ class PhotoTests(APITestCase):
         self.send(car_url, method="delete")
         self.assertFalse(GaragePhoto.objects.exists())
 
+    def test_private_source_relative_plate(self):
+        draft = self.upload()
+        self.send(draft + "confirm/", {"mask": file(mask())})
+        photo = draft.split("/")[-2]
+        frame = {"source": photo, "x": 0, "y": 0, "scale": 1.1,
+                 "corners": [[.3,.4],[.52,.39],[.5,.52],[.29,.55]]}
+        data = {"photo_id": photo, "make": "Test", "model": "Car", "studio": frame,
+                "plate_country": "AM", "plate_text": "77OM077"}
+        result = self.send(CARS, data)
+        self.assertEqual(result.status_code, 201, result.data)
+        url = CARS + str(result.data["id"]) + "/"
+        self.assertEqual(self.client.get(url).data["studio"], frame)
+        for points in ([], [[.4,.4]]*4, [[0,0],[1,0],[1,1],[0,1]],
+                       [[0,0],[.3,.4],[.2,.2],[0,.3]], [[.3,.4],[.5,.6],[.4,.4],[.3,.6]],
+                       [[-1,0],[1,0],[1,1],[0,1]], [[.3,.4],[.4,.4],[.5,.4],[.6,.4]]):
+            bad = self.send(url, {"studio": frame | {"corners": points}}, "patch")
+            self.assertEqual(bad.status_code, 400)
+        self.client.force_login(self.b)
+        other = self.upload()
+        self.send(other + "confirm/", {"mask": file(mask())})
+        self.assertEqual(self.send(url, {"studio": frame}, "patch").status_code, 404)
+        self.assertEqual(self.send(CARS, data | {"photo_id": other.split("/")[-2]}).status_code, 400)
+        second_id = other.split("/")[-2]
+        second = frame | {"source": second_id, "scale": .85, "x": .4,
+                          "corners": [[.4, .45], [.55, .45], [.55, .55], [.4, .55]]}
+        result = self.send(CARS, data | {"photo_id": second_id, "plate_text": "00xy099", "studio": second})
+        self.assertEqual(result.status_code, 201, result.data)
+        only_b = self.client.get(CARS).data
+        self.assertEqual([(v["plate_text"], v["studio"]) for v in only_b], [("00XY099", second)])
+        self.client.force_login(self.a)
+        only_a = self.client.get(CARS).data
+        self.assertEqual([(v["plate_text"], v["studio"]) for v in only_a], [("77OM077", frame)])
+        self.assertEqual(self.client.get(url).data["studio"], frame)
+        new = self.upload()
+        self.send(new + "confirm/", {"mask": file(mask())})
+        changed = self.send(url, {"photo_id": new.split("/")[-2]}, "patch")
+        self.assertIsNone(changed.data["studio"])
+        self.assertEqual(self.send(url, {"studio": frame}, "patch").status_code, 400)
+
     def test_discard_expiry_and_model_unavailable(self):
         url = self.upload()
         segmentation.session.cache_clear()
