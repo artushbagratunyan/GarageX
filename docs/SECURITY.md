@@ -8,6 +8,12 @@
 - Verify technical specifications; never invent fluid recommendations.
 - Use licensed images and support data deletion.
 
+## Wave 3 controls
+
+- Garage, image and processing requests require a Django session. Writes require CSRF. Ownership comes from the session and private responses use no-store. Public catalog images contain no user data.
+- Uploads are decoded, bounded, oriented, flattened and re-encoded without source metadata. Visible content such as plates, faces and reflections remains in the pixels. Users should choose photos they have permission to use.
+- Keep database access and backups private. Deletion removes live rows. Backup retention is an operator responsibility. Avoid logging request bodies, masks, plate text, credentials or private image URLs. See [garage operations](GARAGE.md) for draft expiry and deployment limits.
+
 ## Wave 2 controls
 
 - Use HTTPS for deployment and set `DJANGO_DEBUG=false`. Session and CSRF cookies use HttpOnly and SameSite=Lax. Both are Secure when debug is disabled. Serve the browser and API on the same site.

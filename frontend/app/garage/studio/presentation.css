@@ -1,0 +1,78 @@
+/* One light rig and floor shared by WebGL and the layered photo stage. */
+.garage-page .studio-stage {
+  --floor:58%;
+  background:
+    radial-gradient(ellipse at 51% 91%, transparent 35%, #0005 85%),
+    linear-gradient(180deg, transparent calc(var(--floor) - 1%), #08080988 var(--floor), #38373a calc(var(--floor) + 1%), #1a1a1d 91%, #0e0e10),
+    repeating-linear-gradient(90deg, #121215 0, #1e1e21 8%, #0f1012 8.2%, #18181b 8.5%);
+}
+.studio-stage::before, .studio-stage::after {
+  content: ""; pointer-events:none; position:absolute; z-index:-1;
+  top:0; left:9%; width:4px; height:var(--floor); background:#fffcf8; box-shadow:0 0 6px white,0 0 24px 8px #f2ecdc66;
+  -webkit-box-reflect: below 4px linear-gradient(transparent 32%,#0007);
+}
+.studio-stage::after { left:auto; right:8%; opacity:.48; }
+.garage-page .studio-canvas { bottom:52px; }
+.studio-tools { bottom:7px; }
+.gx-stage { margin:18px auto; }
+.gx-stage .gx-object { position:absolute; -webkit-box-reflect:below var(--reflect-offset,0px) linear-gradient(transparent 68%,#0002); }
+.gx-schematic { display:grid; place-items:center; }
+.gx-schematic .profile-art { background:none; padding:0 0 32px; }
+.gx-schematic small { bottom:18px; }
+.gx-schematic .profile-drawing { width:83%; max-width:950px; }
+.garage-page .gx-object img, .garage-page .gx-map img {
+  display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; background:transparent;
+}
+.gx-object .gx-projection { position:absolute; inset:0 auto auto 0; transform-origin:0 0; max-width:none; pointer-events:none; }
+.gx-inline { margin-top:20px; }
+.gx-shadow, .gx-contact { position:absolute; height:15%; background:#050508e6; border-radius:50%; transform:translateY(-85%); filter:blur(12px); }
+.gx-contact { width:15%; height:4%; background:#020205; transform:translate(-50%,-70%); filter:blur(3px); }
+.gx-warning { position:absolute; inset:30% 0 auto; text-align:center; padding:16px; background:#101012cf; }
+.gx-foot { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; align-items:center; white-space:nowrap; background:#090a0cdd; padding:0 8px; border-radius:9px; border:var(--line); }
+.garage-page .gx-foot :is(a,button) { min-height:39px; padding:8px 13px; display:flex; align-items:center; color:#eee; font-size:13px; text-decoration:none; }
+.gx-foot :is(button,a):hover { background:#ffffff18; }
+.gx-guide { display:flex; align-items:center; gap:22px; margin:16px 0; border:var(--line); padding:15px; border-radius:12px; background:#0b0c0f; }
+.gx-guide svg { width:32%; min-width:180px; flex-shrink:0; }
+.gx-guide p { margin:0; }
+.gx-adjust { padding:16px; border:var(--line); border-radius:10px; margin-block:16px; background:#101114; }
+.gx-sliders { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.gx-adjust label { display:flex; flex-direction:column; font-size:13px; color:#d0d1da; }
+.garage-page .gx-adjust input[type=range] { min-height:32px; accent-color:var(--color-accent); width:100%; padding:0; background:none; }
+.gx-adjust .g-actions { margin-top:15px; }
+.gx-placement { border-top:var(--line); margin-top:18px; padding-top:6px; }
+.gx-scroll { max-height:min(56vh,540px); overflow:auto; margin-top:12px; background:#33363d; border-radius:10px; overscroll-behavior:contain; }
+.gx-map { position:relative; }
+.garage-page .gx-map img { cursor:crosshair; height:auto; user-select:none; }
+.gx-map svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.gx-handle { position:absolute; touch-action:none; transform:translate(-50%,-50%); background:#cf1529; border:2px solid white; width:26px; height:26px; border-radius:50%; font-size:12px; cursor:move; box-shadow:0 0 0 1px #0008; }
+.gx-handle:focus-visible { outline:4px solid #58ccff; z-index:1; }
+.garage-page form:has(.gx-placement) > fieldset > .g-actions button[type=submit] { display:none; }
+.gx-license { border-top:var(--line); margin-bottom:28px; padding-top:14px; }
+.gx-license legend { padding-right:16px; }
+.gx-countries { display:flex; gap:6px; flex-wrap:wrap; }
+.gx-countries button { display:flex; align-items:center; justify-content:center; gap:7px; font-size:14px; font-weight:550; color:#bfc0c7; min-height:42px; padding:8px 16px; border:1px solid transparent; border-radius:24px; }
+.gx-countries button:hover { color:white; }
+.gx-countries button[aria-pressed=true] { color:white; background:#090a0c; border-color:#55555c; }
+.gx-flag { display:block; width:20px; height:14px; border-radius:2px; }
+.flag-AM { background:linear-gradient(#d90012 33%,#0041aa 33% 66%,#ffad00 66%); }
+.flag-RU { background:linear-gradient(white 33%,#0642ad 33% 66%,#ce2028 66%); }
+.flag-US { position:relative; background:repeating-linear-gradient(#c91528 0 1px,white 1px 2px); }
+.flag-US::before { content:""; position:absolute; width:48%; height:53%; background:radial-gradient(white .42px,transparent .6px) 0 0/2px 2px,#183677; }
+.gx-license-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(14px,4vw,50px); align-items:center; background:#1a1b1e; border:var(--line); border-radius:14px; padding:clamp(14px,3vw,36px); margin-top:14px; }
+.gx-sample { order:-1; text-align:center; color:#bec0c5; font-size:14px; }
+.gx-sample canvas { width:100%; height:auto; max-height:175px; object-fit:contain; margin:auto auto 10px; }
+.gx-license-grid .g-fields { grid-template-columns:1fr; gap:12px; margin:0; }
+.gx-license-grid .g-fields p { margin:0; font-size:13px; }
+.garage-page .gx-license input[aria-invalid=true] { border-color:#ff5460; }
+@media(max-width:760px) {
+  .garage-page .studio-stage { --floor:48%; }
+  .gx-guide { flex-direction:column; gap:8px; }
+  .gx-guide svg { width:70%; }
+  .gx-sliders, .gx-license-grid { grid-template-columns:1fr; gap:10px; }
+  .gx-countries { gap:1px; justify-content:space-between; }
+  .gx-countries button { padding:6px; font-size:12px; gap:4px; }
+  .gx-flag { width:16px; height:11px; }
+  .studio-stage::before, .studio-stage::after { width:2px; }
+  .gx-adjust { padding:10px; }
+  .gx-adjust .g-actions button { font-size:13px; padding:8px; }
+}

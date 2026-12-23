@@ -94,10 +94,10 @@ export default function ProfilePage() {
                   </time></dd>
                 </dl>
               </section>
-              <section className="garage-preview">
+              <Link href="/garage" className="garage-preview">
                 <Image src="/images/garage.webp" alt="" fill unoptimized className="object-cover" />
-                <div><span className="coming-soon">Coming soon</span><h2 className="display">My Garage</h2></div>
-              </section>
+                <div><span className="coming-soon">Open garage ↗</span><h2 className="display">My Garage</h2></div>
+              </Link>
             </div>
             <div className="profile-forms">
               <EditNames user={user} onSave={setUser} />

@@ -78,8 +78,7 @@ export function LogoutButton() {
   );
 }
 
-export function AccountNav() {
-  const { user, failed } = useSession();
+export function AccountNav({ user, failed }: Pick<ReturnType<typeof useSession>, "user" | "failed">) {
   return (
     <div className="account-links">
       {user ? (

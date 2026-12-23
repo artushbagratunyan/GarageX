@@ -1,0 +1,106 @@
+.garage-page { min-height: 100dvh; background: radial-gradient(ellipse at 78% 0%, #291519, transparent 46%), #0b0c0e; }
+.garage-page main { max-width: 1180px; padding-block: clamp(36px, 6vw, 90px); overflow-wrap: anywhere; }
+.garage-page h1 { display: flex; align-items: center; gap: 18px; font-size: clamp(38px, 6vw, 78px); }
+.garage-page :is(h2, legend) { font-size: clamp(28px, 3vw, 44px); }
+.garage-page :is(p, dt) { font-size: 15px; color: #b9bac0; margin-top: 10px; }
+.garage-page [role=alert] { color: #ff8089; }
+.g-heading, .g-actions, .g-eyebrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.g-heading { justify-content: space-between; margin-bottom: 20px; }
+.g-eyebrow { color: #d3d4d6; text-transform: uppercase; font-size: 11px; font-weight: 650; letter-spacing: .18em; margin-bottom: 12px; gap: 7px; }
+.g-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-block: 36px; }
+.g-choices button, .g-panel, .garage-page dialog { border-radius: 14px; background: #131417; border: var(--line); padding: clamp(18px, 3vw, 38px); }
+.g-choices button { position: relative; isolation: isolate; overflow: hidden; text-align: left; min-height: clamp(260px, 28vw, 360px); display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; color: #d3d4d7; }
+.g-choices button:hover { border-color: var(--color-accent); }
+.g-choices img { object-fit: cover; z-index: -2; }
+.g-choices button::after { content: ""; background: linear-gradient(transparent 20%, #0002 38%, #08090a 98%); position: absolute; inset: 0; z-index: -1; }
+.g-choices .display { display: flex; align-items: center; gap: 12px; font-size: clamp(28px, 3.1vw, 46px); margin-bottom: 10px; color: white; }
+.g-choices svg { color: var(--color-accent); }
+.g-actions :is(button, a), .garage-page :is(select, input) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #424349; border-radius: 7px; padding: 11px 16px; min-height: 46px; max-width: 100%; background: #1c1d21; color: white; font-size: 14px; }
+.g-actions .g-primary { background: #cc1729; border-color: #e52538; font-weight: 600; }
+.g-actions :is(button, a):hover { filter: brightness(1.25); }
+.garage-page :disabled { opacity: .65; cursor: default; }
+.garage-page dialog { margin: auto; max-width: min(92vw, 470px); color: white; }
+.garage-page dialog::backdrop { background: #000b; }
+.garage-page dialog .g-actions { margin-top: 24px; }
+.g-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-block: 20px 32px; }
+.g-fields label, .g-fields dt { font-size: 14px; font-weight: 500; color: #c3c4ca; }
+.g-fields dd { margin-top: 5px; font-weight: 600; white-space: pre-wrap; }
+.g-fields :is(input, select) { display: block; margin-top: 8px; width: 100%; background: #0d0e10; font-size: 16px; }
+.garage-page fieldset { min-width: 0; }
+.g-preview { margin-block: 22px; }
+.g-preview img { width: 100%; height: auto; max-height: 52vh; object-fit: contain; background: #090a0d; border-radius: 10px; }
+.g-preview figcaption { margin-top: 8px; font-size: 12px; color: #b9bac0; }
+.g-preview a { text-decoration: underline; }
+.g-photo { margin-bottom: 28px; }
+.g-file { display: flex; position: relative; justify-content: center; gap: 12px; align-items: center; padding: 20px; margin-block: 16px; border: 1px dashed #74757a; border-radius: 10px; font-weight: 600; }
+.g-file svg { color: #ff5965; }
+.g-file:hover { border-color: var(--color-accent); }
+.g-file:focus-within { outline: 2px solid white; outline-offset: 4px; }
+.garage-page .g-file input { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; cursor: pointer; }
+.g-stage { position: relative; margin-block: 18px; overflow: hidden; background: radial-gradient(ellipse at 50% 15%, #50515a, #202126 63%, #101114); border-radius: 10px; }
+.g-stage canvas { width: 100%; touch-action: none; cursor: crosshair; }
+.g-stage canvas:focus-visible { outline-offset: -4px; }
+.g-stage img, .g-source { width: 100%; height: auto; object-fit: contain; max-height: 52vh; margin: 16px auto; }
+.g-cursor { pointer-events: none; position: absolute; transform: translate(-50%, -50%); border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 0 1px black; border: 1px solid white; }
+.g-tools { margin-block: 16px; }
+.g-tools label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.garage-page .g-tools input { accent-color: var(--color-accent); padding: 0; }
+.g-photo button[aria-pressed=true] { border-color: #ff3948; background: #421e24; }
+.g-photo p { margin-block: 12px; }
+.g-spinner { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); margin-right: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .g-spinner { animation: g-pulse 1s infinite alternate; }
+  @keyframes g-pulse { to { opacity: .25; } }
+}
+.g-catalog:not(:has(input[name="variant_id"])) button[type="submit"] { display: none; }
+.g-heading .g-actions { min-width: 0; max-width: 100%; }
+.catalog-mode, .catalog-toolbar { margin-top: 20px; }
+.catalog-mode p { margin: 0; }
+.catalog-browser { padding-bottom: 22px; border-bottom: var(--line); }
+.catalog-browser > a, .catalog-toolbar { color: #bec1c9; font-size: 13px; }
+.catalog-browser > a { text-decoration: underline; }
+.catalog-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.catalog-toolbar label { flex: 1 1 320px; position: relative; }
+.catalog-toolbar label svg { position: absolute; top: 15px; left: 15px; }
+.catalog-toolbar input { padding-left: 42px; width: 100%; font-size: 16px; background: #0d0e10; }
+.catalog-toolbar .g-actions { margin-left: auto; }
+.catalog-cards { display: grid; gap: 16px; margin: 18px 0 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalog-card { display: flex; flex-direction: column; text-align: left; background: #191b20; border-radius: 12px; overflow: hidden; border: 1px solid #33353a; }
+.catalog-card:is(:hover,:focus-visible) { border-color: var(--color-accent); }
+.catalog-thumb, .profile-art { display: grid; width: 100%; place-items: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #353b48, #0b0c10 90%); }
+.catalog-thumb { aspect-ratio: 2.15; }
+.catalog-thumb img, .catalog-thumb .profile-art { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.profile-drawing { width: 90%; max-width: 620px; }
+.profile-art small { position: absolute; bottom: 6px; letter-spacing: .09em; text-transform: uppercase; font-size: 9px; color: #b7b9c2; }
+.g-preview .profile-art { border-radius: 12px; padding: 18px 0; }
+.catalog-badge { display: flex; align-items: center; gap: 5px; position: absolute; left: 12px; top: 12px; padding: 4px 9px; background: #c41025; border-radius: 4px; font-weight: 700; font-size: 12px; }
+.catalog-desc { display: grid; gap: 3px; padding: 16px; width: 100%; color: #b9bbc4; font-size: 13px; }
+.catalog-desc strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: white; font-size: 26px; margin: 3px 0 7px; }
+.catalog-desc svg { color: #ff5263; flex-shrink: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-card { transition: transform .2s ease, border-color .2s ease; }
+  .catalog-card:hover { transform: translateY(-3px); }
+}
+@media (max-width: 970px) { .catalog-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 660px) {
+  .catalog-cards { grid-template-columns: 1fr; }
+  .catalog-toolbar input { font-size: 16px; }
+  .catalog-toolbar input::placeholder { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-choices img { transition: transform .45s ease; }
+  .g-choices button:hover img { transform: scale(1.04); }
+  .g-panel, .g-choices { animation: garage-entry .28s ease-out; }
+  @keyframes garage-entry { from { transform: translateY(7px); opacity: .4; } }
+}
+@media (max-width: 760px) {
+  .g-choices { grid-template-columns: 1fr; margin-block: 22px; }
+  .g-choices button { min-height: 220px; }
+  .g-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .g-fields { grid-template-columns: 1fr; gap: 12px; }
+  .garage-page .wordmark { font-size: 26px; }
+  .garage-page .wrap { width: calc(100% - 32px); }
+  .garage-page h1 { gap: 10px; }
+}

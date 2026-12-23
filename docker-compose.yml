@@ -17,6 +17,8 @@ services:
 
   backend:
     build: ./backend
+    volumes:
+      - ./backend/.models:/app/.models:ro
     environment:
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
@@ -39,7 +41,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: ["sh", "-c", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py import_catalog && python manage.py purge_garage_drafts && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
