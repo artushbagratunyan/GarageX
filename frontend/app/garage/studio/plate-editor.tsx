@@ -26,8 +26,9 @@ export default function PlateEditor({ plate, change, original }: {
     const next = groupAM(raw);
     const position = before + Number(before > 2) + Number(before > 4);
     change({ ...plate, plate_text: raw });
-    requestAnimationFrame(() => input.setSelectionRange(position, position));
     input.value = next;
+    // A deferred caret move can overwrite the user's next selection.
+    input.setSelectionRange(position, position);
   }
   return <fieldset className="gx-license">
     <legend className="display">License plate</legend>
