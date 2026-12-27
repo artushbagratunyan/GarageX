@@ -17,3 +17,308 @@ https://github.com/lukaizj/car-mod-saas/blob/main/public/models/ATTRIBUTION.md
 
 GarageX renamed component nodes, calibrated material factors and generated the 2D render.
 Appearance in the viewer may include user-selected paint. Retain this attribution with redistributed versions.
+
+Wave 5 models
+
+amg-gt-c190/studio.glb
+Mercedes Benz AMG GT by Yan Carvalho (https://sketchfab.com/carvalhoyan)
+https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-136/661dcab94455463784651a3ebc63cfb9.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Removed the studio plane and adjusted lens, glazing and tire factors.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 28efb2e0cd593d8b02103fd051a826b5eb35e0314baa3f4a5df8c58de561080b
+Studio SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7
+
+skyline-r34/studio.glb
+Nissan Skyline R34 GT-R by Lexyc16 (https://sketchfab.com/Lexyc16)
+https://sketchfab.com/3d-models/nissan-skyline-r34-gt-r-ff8fb2251dfa4bb9979e7022c5a6666c
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-126/ff8fb2251dfa4bb9979e7022c5a6666c.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Re-encoded embedded textures as WebP at their original dimensions.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 4436c0faad3892e6250856eff6b60dfbca7ee1e8b2e3b6336a6c4c2f6834a1b7
+Studio SHA-256 a45a8667b70c829777effc095a7b5b20eecf1d866dde8dd7a1993afd76b52195
+
+huracan-lp610/studio.glb
+Lamborghini huracan by jpo1703 (https://sketchfab.com/jpo1703)
+https://sketchfab.com/3d-models/lamborghini-huracan-b2f5c24c44fd417fb89286603af9b5a5
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-054/b2f5c24c44fd417fb89286603af9b5a5.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry and authored PBR materials for the original separate components.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 992f2f03918501d4784eea931a56370f30c90612e451e77d060f4f2ba2478b86
+Studio SHA-256 1f6aac5fc51d06d0ead67be3fc3a53c617b48bf8fe74c020443fb039fa4b5d18
+
+aventador-lp700/studio.glb
+( FREE ) Lamborghini Aventador LP 700-4 by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae)
+https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-050/df69d51ba10146f79c8c765810ca2132.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry, adjusted glazing and retained the raised doors.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 2368a166127d2b4ca2671ccd56a3e3dfc6acbc75d3ff412862753822fdca04fb
+Studio SHA-256 5e4c24b343facde6be83f7de8644447e66a25d2c5990c1a95e6588562aff8580
+
+challenger-hellcat/studio.glb
+Dodge Challenger SRT Hellcat 2015 by preslav.petkov0606 (https://sketchfab.com/preslav.petkov0606)
+https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-2015-94208b77d32a4934afd88f52615fd4b8
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-113/94208b77d32a4934afd88f52615fd4b8.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry and retained floating point positions. Artist reference is the 2015 facelift body used here as a 2016 exterior reference.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 36156de02d4fa9dfe820cf07ae50f8695faacc368af84faa2c45eb57a5ef63db
+Studio SHA-256 0e36cf0c177d7120d930fdfcfe0b8477e29e9b554d354da575ce51fd59c65f53
+
+civic-type-r-fk8/studio.glb
+Honda Civic Type-R by shindedhirendra780 (https://sketchfab.com/shindedhirendra780)
+https://sketchfab.com/3d-models/honda-civic-type-r-770a5c9b025449f59769d8cd27d915bb
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-071/770a5c9b025449f59769d8cd27d915bb.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry, replaced blank plate faces with dynamic mounts, adjusted glazing and lighting materials and rebuilt the center exhaust with three outlets.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 60138235dfa65d02f81697ca43a0fb0ccd6c1f671aac370c1d5e041b03bb9f8a
+Studio SHA-256 8537d22800aa5814404e142a97e625ce4fac348712721b7524560d536930a13f
+
+Wave 5 exterior photographs
+Wikimedia Commons. Resized and converted to WebP. The indicated license applies to each photograph and its adaptations. Keep attribution, source, change and license notices when sharing images, including in screenshots.
+
+/catalog/bmw-m3-g80-2021-competition.webp • 2021 BMW M3 Competition Automatic 3.0 Front.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2021_BMW_M3_Competition_Automatic_3.0_Front.jpg
+
+/catalog/bmw-m5-f90-2018.webp • 2018 BMW M5 Automatic 4.4.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_BMW_M5_Automatic_4.4.jpg
+
+/catalog/mercedes-amg-gt-c190-2016.webp • Festival automobile international 2015 - Mercedes AMG GT - 003.jpg
+Thesupermat • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg
+
+/catalog/mercedes-amg-c63-w205-2016.webp • Mercedes-Benz C-Class W205 63 AMG 01 China 2016-04-04.jpg
+Navigator84 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C-Class_W205_63_AMG_01_China_2016-04-04.jpg
+
+/catalog/mercedes-amg-e63-w213-2018.webp • 2018 Mercedes-AMG E 63 S Premium 4MATIC 4.0 Front.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_Mercedes-AMG_E_63_S_Premium_4MATIC_4.0_Front.jpg
+
+/catalog/audi-rs6-c8-2020.webp • Audi rs6 c8 2020-5.jpg
+Sestmedia • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Audi_rs6_c8_2020-5.jpg
+
+/catalog/audi-rs7-c8-2020.webp • Audi RS7 C8 at IAA 2019 IMG 0307.jpg
+Alexander Migl • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Audi_RS7_C8_at_IAA_2019_IMG_0307.jpg
+
+/catalog/audi-r8-4s-2016.webp • 2016 Audi R8 Plus Quattro V10 S-A 5.2 Front.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2016_Audi_R8_Plus_Quattro_V10_S-A_5.2_Front.jpg
+
+/catalog/porsche-911-992-gt3-rs-2023.webp • 2023 Porsche 911 992 GT3 RS.jpg
+Calreyn88 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2023_Porsche_911_992_GT3_RS.jpg
+
+/catalog/porsche-911-992-turbo-s-2021.webp • 2021 Porsche 911 Turbo S 992.jpg
+Calreyn88 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2021_Porsche_911_Turbo_S_992.jpg
+
+/catalog/toyota-supra-a80-1995.webp • Toyota Supra Turbo (1995) (52457950191).jpg
+Charles from Port Chester, New York • CC BY 2.0 • https://creativecommons.org/licenses/by/2.0
+https://commons.wikimedia.org/wiki/File:Toyota_Supra_Turbo_(1995)_(52457950191).jpg
+
+/catalog/toyota-gr-supra-a90-2019.webp • Toyota Supra GR Genf 2019 1Y7A5645.jpg
+Alexander Migl • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Toyota_Supra_GR_Genf_2019_1Y7A5645.jpg
+
+/catalog/toyota-camry-xv70-2018.webp • 2018 Toyota Camry LE front 6.13.18.jpg
+Kevauto • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_LE_front_6.13.18.jpg
+
+/catalog/nissan-gt-r-r35-2008.webp • Nissan GT-R SIAM 2008.JPG
+Alfacevedoa • Public domain • https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Nissan_GT-R_SIAM_2008.JPG
+
+/catalog/nissan-skyline-gt-r-r34-2000.webp • Nissan Skyline GT-R V-Spec (R34, 2000) (52573426421).jpg
+Charles from Port Chester, New York • CC BY 2.0 • https://creativecommons.org/licenses/by/2.0
+https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_V-Spec_(R34,_2000)_(52573426421).jpg
+
+/catalog/lamborghini-huracan-2015-lp610-4.webp • 2015 Lamborghini Huracan LP610-4.jpg
+Calreyn88 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2015_Lamborghini_Huracan_LP610-4.jpg
+
+/catalog/lamborghini-aventador-2012-lp700-4.webp • 2012 Lamborghini Aventador (834 MY13) LP 700-4 coupe (2012-10-26) 01.jpg
+OSX • Public domain • https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:2012_Lamborghini_Aventador_(834_MY13)_LP_700-4_coupe_(2012-10-26)_01.jpg
+
+/catalog/ford-mustang-vi-gt-2016.webp • 2016 Ford Mustang (FM) GT coupe (2018-09-03) 01.jpg
+EurovisionNim • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2016_Ford_Mustang_(FM)_GT_coupe_(2018-09-03)_01.jpg
+
+/catalog/dodge-challenger-iii-hellcat-2016.webp • 2016 Dodge Challenger Hellcat (28456827004) (cropped).jpg
+Greg Gjerdingen from Willmar, USA • CC BY 2.0 • https://creativecommons.org/licenses/by/2.0
+https://commons.wikimedia.org/wiki/File:2016_Dodge_Challenger_Hellcat_(28456827004)_(cropped).jpg
+
+/catalog/honda-civic-fk8-2018-320.webp • 2018 Honda Civic GT Type R VTEC 2.0 Front.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_GT_Type_R_VTEC_2.0_Front.jpg
+
+/catalog/lexus-lc-500-2018.webp • 2018 Lexus LC500, Deep Blue Mica, front right.jpg
+Mr.choppers • CC BY-SA 3.0 • https://creativecommons.org/licenses/by-sa/3.0
+https://commons.wikimedia.org/wiki/File:2018_Lexus_LC500,_Deep_Blue_Mica,_front_right.jpg
+
+/catalog/chevrolet-corvette-c8-2020-stingray.webp • 2020 Chevrolet Corvette Stingray Coupe.jpg
+Oleg Yunakov • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Corvette_Stingray_Coupe.jpg
+
+/catalog/volkswagen-golf-viii-2021-gti.webp • Volkswagen Golf VIII GTI IMG 3604.jpg
+Alexander Migl • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_GTI_IMG_3604.jpg
+
+/catalog/hyundai-i30-iii-2018-n.webp • 2018 Hyundai i30 N Performance T-GDi 2.0 Front.jpg
+Vauxford • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_Hyundai_i30_N_Performance_T-GDi_2.0_Front.jpg
+
+/catalog/kia-stinger-2018-gt.webp • 2018 Kia Stinger GT, Front Left, 09-26-2021.jpg
+Elise240SX • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2018_Kia_Stinger_GT,_Front_Left,_09-26-2021.jpg
+
+/catalog/tesla-model-3-highland-2024.webp • Tesla Model 3 (2023) Autofrühling Ulm IMG 9282.jpg
+Alexander-93 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_Autofr%C3%BChling_Ulm_IMG_9282.jpg
+
+/catalog/honda-civic-fl5-2023-329.webp • Honda Civic Type-R For Guangzhou International Auto Show 2022 (cropped).jpg
+Nissangeniss • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:Honda_Civic_Type-R_For_Guangzhou_International_Auto_Show_2022_(cropped).jpg
+
+/catalog/honda-civic-fk8-2019-320.webp • 2019 Honda Civic Type R.jpg
+Calreyn88 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
+https://commons.wikimedia.org/wiki/File:2019_Honda_Civic_Type_R.jpg
+
+
+Additional Wave 5 studio assets
+The transparent cutouts retain the original photo licenses and attributions above.
+GarageX prepared alpha masks, scaled web previews, thumbnail crops and studio composites.
+Model stills, paint changes and plate projections are adaptations of the credited originals.
+Original GarageX studies are approximate exterior designs. Their source links document dimensions.
+
+/models/gt-r-r35/studio.glb
+Nissan GT-R 2008 red by TGRRRR (https://sketchfab.com/Tgrrrr)
+https://sketchfab.com/3d-models/c8cd27c3c8cf4e2d86da031f1e98f8c8
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-010/c8cd27c3c8cf4e2d86da031f1e98f8c8.glb
+Acquired 2026-12-23 as GLB. 2008 artist model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 30b44d970d500b665ae638ca93122df6edb763c76281c754b6fab43565d9e721
+Studio SHA-256 f51d87015ab64deb116daa3e3e75ca1b63b498747ca88b47dce20efa9796df50
+
+
+/models/audi-r8-4s/studio.glb
+Audi R8 V10 TFSI 2016 by arthurlondais (https://sketchfab.com/arthurlondais)
+https://sketchfab.com/3d-models/d9210cbde65543b2b67b708ad5d7218f
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-008/d9210cbde65543b2b67b708ad5d7218f.glb
+Acquired 2026-12-23 as GLB. Artist work in progress, simplified cockpit and missing exterior mirrors.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 917099ee33b826fd05db58a7f8071bcad7358d0d3da66ff0c8e5c292c418cb4a
+Studio SHA-256 d1cb9f7156b4879a95866c209a8dd12b9f93c6fd5a002f32f0df928ab0e8cac7
+
+
+/models/rs6-c8/studio.glb
+Audi RS 6  .fbx by Mehmet Akif ÇAKIR (https://sketchfab.com/AWMehmet52)
+https://sketchfab.com/3d-models/e56f674a5a754db1a54548d3b75848f5
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-055/e56f674a5a754db1a54548d3b75848f5.glb
+Acquired 2026-12-23 as GLB. RS6 Avant exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 67e83bde766ff0fa1092ab11f09c7ab4a48c5233265c31ce3b7d01da96c56181
+Studio SHA-256 0c1ede97c2f1b15e0ad65fc7dcb06943ce6a3a44d587cedf6a3ca6f388a3dd32
+
+
+/models/gr-supra-a90/studio.glb
+Toyota GR Supra by 3dmodels.cars (formerly Daewoo123) (https://sketchfab.com/3dcarsmodels)
+https://sketchfab.com/3d-models/86f609515557438e93bd3c6145ef99ca
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-060/86f609515557438e93bd3c6145ef99ca.glb
+Acquired 2026-12-23 as GLB. GR Supra exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 66d783670fd31ff8ac98d650327a503637ec2e6ee58bc7ec81203eade5e7e6ac
+Studio SHA-256 a5ff536819dd0e231d5ca15a6c2294b078a2e4da1d08eae738bea2773b1badd9
+
+
+/models/supra-a80/studio.glb
+Toyota Supra Mk4 by ironknight130302 (https://sketchfab.com/ironknight130302)
+https://sketchfab.com/3d-models/7bb418cfb0b0415d9088bbe0e1599335
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-053/7bb418cfb0b0415d9088bbe0e1599335.glb
+Acquired 2026-12-23 as GLB. Modified Supra with aftermarket skirt, wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 f38f916a39e8206c4a729d5631e0ebc5f6d566261cecd7190094640c16fd0757
+Studio SHA-256 45002881a4273390ca3edb7ae6d2e3cf08a361149a3b9f6ded8703488107fb84
+
+
+/models/lc-500/studio.glb
+Lexus LC-500 by Socksthecat (https://sketchfab.com/Socksthecat)
+https://sketchfab.com/3d-models/3f6118da005a457a9ce6d737e5d1e37d
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-059/3f6118da005a457a9ce6d737e5d1e37d.glb
+Acquired 2026-12-23 as GLB. Modified LC with lowered suspension, aftermarket wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 52ba5acdeac32bd7c80c5959bcd5f85d778c0d4ce4182a18066cd72734a8c0f1
+Studio SHA-256 7b77bfd19c39933ea02bc35e35efeb5c316f7603e582041820dbdc9515009a48
+
+
+/models/e-class-w212/studio.glb
+Mercedes E Class W212 by Peter_D (https://sketchfab.com/better_peter)
+https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-132/119c5e10733142b197aa53b86f6aeb04.glb
+Acquired 2026-12-24 as GLB. Facelift W212 exterior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 8ed00a65ea18726c512ab2b24c9149fb497bc8ff176f418a341c1d7f1b2fad0e
+Studio SHA-256 cfa91901b486d2b929aff30108886b2dea3ad4a46c680b3ced7cbc36b514ee5b
+
+
+/models/e-class-w124/studio.glb and /models/e-class-w124/detailed.glb
+Mercedes-Benz E-class W124 (unfinished) by OverLord (https://sketchfab.com/San.Dro)
+https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-114/4b468dbe4b6d4ca994bc7066b90781e2.glb
+Acquired 2026-12-24 as GLB. Unfinished artist exterior, simplified doors and glazing.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 1c938900f43e9ea7faf23ea2d187283d023405a9ac642dea05a8af59e91bc7fc
+Studio SHA-256 622d6921d72fb9da0868391ab11e55f484ed09befe59344a510ab21ecef7d4d6
+GarageX derivative adds door seals, window surrounds, handles, glazing, wheel arch trim, seats and dashboard.
+Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
+
+
+/models/m3-e46/studio.glb
+BMW M3 E46 by Márcio Meireles (https://sketchfab.com/marciomeireles)
+https://sketchfab.com/3d-models/f1b00ff37d504629b10031da32bc7497
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-119/f1b00ff37d504629b10031da32bc7497.glb
+Acquired 2026-12-24 as GLB. E46 M3 coupe only, simple interior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 6c4a9cb801f74323a1b8f4d0532da7359765b8e25b9f63e8f04672f1862fb7c0
+Studio SHA-256 bb7af6a631e5b2b38a6ea76f49e944a5ea162c7356c5e2d60cbfec87077eeedd
+
+
+/models/model-3-pre-highland/studio.glb
+Tesla Model 3 (FREE TO USE) by itsvipergfx (https://sketchfab.com/itsvipergfx)
+https://sketchfab.com/3d-models/91cc094d0d80402480445d70f3a53580
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-105/91cc094d0d80402480445d70f3a53580.glb
+Acquired 2026-12-26 as GLB. Pre-Highland Model 3 exterior, published in 2020. Simplified seams, wheels, cabin and lighting. Used as an exterior reference for the 2021 model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 081122f62ccfd03c4068fd64b2b3f15bbb7932b6f1d3351335db6db39dc0a3be
+Studio SHA-256 0509beab71d1c84c28a94a0fd6493dcabe9d13c54baa63caffb8c0c1c7b3b5ad

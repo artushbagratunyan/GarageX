@@ -1,10 +1,10 @@
 /* One light rig and floor shared by WebGL and the layered photo stage. */
-.garage-page .studio-stage {
+.garage-page .studio-stage, .garage-page .catalog-thumb {
   --floor:58%;
   background:
     radial-gradient(ellipse at 51% 91%, transparent 35%, #0005 85%),
-    linear-gradient(180deg, transparent calc(var(--floor) - 1%), #08080988 var(--floor), #38373a calc(var(--floor) + 1%), #1a1a1d 91%, #0e0e10),
-    repeating-linear-gradient(90deg, #121215 0, #1e1e21 8%, #0f1012 8.2%, #18181b 8.5%);
+    radial-gradient(ellipse at 50% 7%, #58585e55, transparent 60%),
+    linear-gradient(180deg, #121215, #202026 40%, #16161a 53%, #29292e 63%, #212125 84%, #101013);
 }
 .studio-stage::before, .studio-stage::after {
   content: ""; pointer-events:none; position:absolute; z-index:-1;
@@ -12,14 +12,17 @@
   -webkit-box-reflect: below 4px linear-gradient(transparent 32%,#0007);
 }
 .studio-stage::after { left:auto; right:8%; opacity:.48; }
-.garage-page .studio-canvas { bottom:52px; }
 .studio-tools { bottom:7px; }
 .gx-stage { margin:18px auto; }
 .gx-stage .gx-object { position:absolute; -webkit-box-reflect:below var(--reflect-offset,0px) linear-gradient(transparent 68%,#0002); }
 .gx-schematic { display:grid; place-items:center; }
 .gx-schematic .profile-art { background:none; padding:0 0 32px; }
 .gx-schematic small { bottom:18px; }
-.gx-schematic .profile-drawing { width:83%; max-width:950px; }
+.garage-page .catalog-thumb img { filter: drop-shadow(0 5px 3px #0009); }
+.catalog-thumb::before { content:""; position:absolute; bottom:9%; width:78%; height:14%;
+  background:radial-gradient(ellipse,#040407cc,transparent 71%); filter:blur(3px); }
+.garage-page .catalog-badge { background:#14151ddd; border:1px solid #ffffff22; }
+.garage-page .catalog-badge svg { color:#ff5262; }
 .garage-page .gx-object img, .garage-page .gx-map img {
   display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; background:transparent;
 }

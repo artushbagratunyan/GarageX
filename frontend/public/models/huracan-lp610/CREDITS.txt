@@ -1,0 +1,9 @@
+huracan-lp610/studio.glb
+Lamborghini huracan by jpo1703 (https://sketchfab.com/jpo1703)
+https://sketchfab.com/3d-models/lamborghini-huracan-b2f5c24c44fd417fb89286603af9b5a5
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-054/b2f5c24c44fd417fb89286603af9b5a5.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry and authored PBR materials for the original separate components.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 992f2f03918501d4784eea931a56370f30c90612e451e77d060f4f2ba2478b86
+Studio SHA-256 1f6aac5fc51d06d0ead67be3fc3a53c617b48bf8fe74c020443fb039fa4b5d18

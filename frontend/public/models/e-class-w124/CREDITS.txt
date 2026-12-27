@@ -1,0 +1,11 @@
+Mercedes-Benz E-class W124 (unfinished) by OverLord (https://sketchfab.com/San.Dro)
+https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-114/4b468dbe4b6d4ca994bc7066b90781e2.glb
+Acquired 2026-12-24 as GLB. Unfinished artist exterior, simplified doors and glazing.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 1c938900f43e9ea7faf23ea2d187283d023405a9ac642dea05a8af59e91bc7fc
+Studio SHA-256 622d6921d72fb9da0868391ab11e55f484ed09befe59344a510ab21ecef7d4d6
+GarageX derivative detailed.glb adds door seals, window surrounds, handles, glazing, wheel arch trim, seats and dashboard.
+Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399

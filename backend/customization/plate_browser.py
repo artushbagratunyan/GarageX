@@ -92,11 +92,23 @@ class PlateBrowser(StudioBrowserBase):
         self.assertLess(diff, 3)
         self.assertEqual(len(self.requests), loads)
         self.check_layout("45-confirmed")
+        # Change a confirmed plate on the paused, zoomed rear view. Compare
+        # the same canvas in memory so page movement cannot mimic a repaint.
+        self.click("2D image")
+        still = page.locator(".studio-still[data-ready]")
+        still.wait_for()
+        previous = still.evaluate_handle("canvas => ({canvas, pixels: canvas.toDataURL()})")
         self.click("Edit plate")
         field.fill("35aa555")
+        self.assertTrue(previous.evaluate("p => p.canvas.toDataURL() === p.pixels"))
         self.click("Confirm plate")
         page.get_by_text("AM · 35 AA 555", exact=True).wait_for()
-        self.frame()
+        page.wait_for_function("p => p.canvas.isConnected && p.canvas.toDataURL() !== p.pixels",
+                               arg=previous, polling=150, timeout=10000)
+        previous.dispose()
+        self.click("3D view")
+        self.assertLess(sum(ImageStat.Stat(ImageChops.difference(self.frame(), rear)).mean), 0.4)
+        self.assertEqual(len(self.requests), loads)
         for _ in range(5):
             scene.press("ArrowRight")
         self.frame()
@@ -108,7 +120,7 @@ class PlateBrowser(StudioBrowserBase):
         self.frame()
         self.check_layout("45-mobile")
         self.click("2D image")
-        page.locator(".gx-projection").wait_for()
+        page.locator(".studio-still[data-ready]").wait_for()
         self.check_layout("45-m4-image")
         self.click("Edit vehicle")
         field.fill("00aa009")

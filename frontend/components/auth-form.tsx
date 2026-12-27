@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,7 +21,6 @@ type Props = {
 
 export default function AuthForm({ mode, reset, expired }: Props) {
   const router = useRouter();
-  const reduced = useReducedMotion();
   const { errors, submit, busy, success, feedback, clear } = useAccountForm();
   const register = mode === "register";
   const login = mode === "login";
@@ -44,8 +42,7 @@ export default function AuthForm({ mode, reset, expired }: Props) {
   }
 
   return (
-    <motion.section className="account-box" initial={reduced ? false : { y: 8 }}
-      animate={{ y: 0 }} transition={{ duration: 0.3 }}>
+    <section className="account-box account-entry">
       <h1 className="display"><span className="stripes" aria-hidden />{title}</h1>
       <p>{expired ? "Your session ended. Log in again to continue." : description}</p>
       <form method="post" noValidate onInput={clear} onSubmit={submit(async (values) => {
@@ -78,6 +75,6 @@ export default function AuthForm({ mode, reset, expired }: Props) {
         {login ? <>New to GarageX? <Link href="/register">Sign Up</Link></> :
           <>{register && "Already have an account? "}<Link href="/login">{register ? "Log In" : "Back to login"}</Link></>}
       </div>
-    </motion.section>
+    </section>
   );
 }

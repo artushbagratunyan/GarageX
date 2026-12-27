@@ -1,0 +1,9 @@
+Toyota Supra Mk4 by ironknight130302 (https://sketchfab.com/ironknight130302)
+https://sketchfab.com/3d-models/7bb418cfb0b0415d9088bbe0e1599335
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-053/7bb418cfb0b0415d9088bbe0e1599335.glb
+Acquired 2026-12-23 as GLB. Modified Supra with aftermarket skirt, wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 f38f916a39e8206c4a729d5631e0ebc5f6d566261cecd7190094640c16fd0757
+Studio SHA-256 45002881a4273390ca3edb7ae6d2e3cf08a361149a3b9f6ded8703488107fb84

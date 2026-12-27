@@ -8,6 +8,14 @@
 - Verify technical specifications; never invent fluid recommendations.
 - Use licensed images and support data deletion.
 
+## Deployment checks
+
+Keep local HTTP defaults for development. Before release run `python manage.py check --deploy --fail-level WARNING` with deployment settings. Check the real API and frontend from outside the proxy, including redirects, cookies, response headers and certificate renewal.
+
+- For a direct HTTPS origin that Django recognizes as secure, `DJANGO_SECURE_SSL_REDIRECT=true` redirects HTTP. If TLS ends at the edge, enforce HTTPS there and verify the edge policy separately. The app does not trust client-supplied scheme headers. Enabling a Django redirect when the app only sees HTTP can cause a loop.
+- Leave `DJANGO_SECURE_HSTS_SECONDS=0` until the whole host serves HTTPS reliably. Test a short lifetime first. `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS` and `DJANGO_SECURE_HSTS_PRELOAD` default to false. Each needs explicit domain-owner review. Do not enable either just to clear a check. See [Django SecurityMiddleware](https://docs.djangoproject.com/en/5.2/ref/middleware/#http-strict-transport-security).
+- Verify private garage responses use `Cache-Control: private, no-store` at the public edge. Never send review screenshots or personalized frames to a shared image cache.
+
 ## Wave 3 controls
 
 - Garage, image and processing requests require a Django session. Writes require CSRF. Ownership comes from the session and private responses use no-store. Public catalog images contain no user data.

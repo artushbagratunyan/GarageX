@@ -22,11 +22,12 @@ class GarageTests(APITestCase):
         call_command("import_catalog")
         self.assertEqual(self.client.get(self.catalog).data, self.variants)
         codes = {item["code"] for item in self.variants}
-        self.assertEqual(len(codes), 34)
+        self.assertEqual(len(codes), 59)
         for model in ("brz", "gr86"):
             for gearbox in ("manual", "automatic"):
                 self.assertIn(f"us-2022-{model}-{gearbox}", codes)
-        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 1)
+        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 41)
+        self.assertTrue(all(item["image"] for item in self.variants))
         detail = self.catalog + str(self.details["variant_id"]) + "/"
         self.assertEqual(self.client.get(detail).data, self.variants[0])
         self.assertEqual(self.write(detail, {"make": "Other"}, "patch").status_code, 405)
@@ -80,6 +81,27 @@ class GarageTests(APITestCase):
         self.assertTrue(self.client.get(second).data["active"])
         self.write(second, method="delete")
         self.assertEqual(self.client.get(BASE).data, [])
+
+    def test_plates_never_enter_shared_preview_or_cached_responses(self):
+        variant = next(v for v in self.variants if v["code"] == "bmw-m4-g82-2021-competition")
+        first = self.add(variant_id=variant["id"], plate_country="AM", plate_text="35AA555")
+        self.client.force_login(self.b)
+        second = self.add(variant_id=variant["id"], plate_country="AM", plate_text="00OM007")
+        for owner, own, other, plate, hidden in (
+            (self.a, first, second, "35AA555", "00OM007"),
+            (self.b, second, first, "00OM007", "35AA555"),
+        ):
+            self.client.force_login(owner)
+            for path in (own, BASE):
+                private = self.client.get(path)
+                self.assertEqual(private.status_code, 200)
+                self.assertIn("no-store", private["Cache-Control"])
+                self.assertIn("private", private["Cache-Control"])
+                self.assertIn(plate.encode(), private.content)
+                self.assertNotIn(hidden.encode(), private.content)
+            self.assertEqual(self.client.get(other).status_code, 404)
+            self.assertEqual(self.client.get(own).data["variant"], variant)
+            self.assertEqual(self.client.get(self.catalog).data, self.variants)
 
     def test_plate_format_legacy_and_private_studio(self):
         url = self.add(plate_country="AM", plate_text="35 aa 555")

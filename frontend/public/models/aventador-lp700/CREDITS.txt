@@ -1,0 +1,9 @@
+aventador-lp700/studio.glb
+( FREE ) Lamborghini Aventador LP 700-4 by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae)
+https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-050/df69d51ba10146f79c8c765810ca2132.glb
+GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Reduced geometry, adjusted glazing and retained the raised doors.
+Redistribute with creator, title, source, license and change notices.
+Source SHA-256 2368a166127d2b4ca2671ccd56a3e3dfc6acbc75d3ff412862753822fdca04fb
+Studio SHA-256 5e4c24b343facde6be83f7de8644447e66a25d2c5990c1a95e6588562aff8580

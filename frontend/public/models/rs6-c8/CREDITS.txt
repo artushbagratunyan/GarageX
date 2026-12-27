@@ -1,0 +1,9 @@
+Audi RS 6  .fbx by Mehmet Akif ÇAKIR (https://sketchfab.com/AWMehmet52)
+https://sketchfab.com/3d-models/e56f674a5a754db1a54548d3b75848f5
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-055/e56f674a5a754db1a54548d3b75848f5.glb
+Acquired 2026-12-23 as GLB. RS6 Avant exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 67e83bde766ff0fa1092ab11f09c7ab4a48c5233265c31ce3b7d01da96c56181
+Studio SHA-256 0c1ede97c2f1b15e0ad65fc7dcb06943ce6a3a44d587cedf6a3ca6f388a3dd32

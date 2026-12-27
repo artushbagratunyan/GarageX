@@ -1,0 +1,9 @@
+BMW M3 E46 by Márcio Meireles (https://sketchfab.com/marciomeireles)
+https://sketchfab.com/3d-models/f1b00ff37d504629b10031da32bc7497
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-119/f1b00ff37d504629b10031da32bc7497.glb
+Acquired 2026-12-24 as GLB. E46 M3 coupe only, simple interior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 6c4a9cb801f74323a1b8f4d0532da7359765b8e25b9f63e8f04672f1862fb7c0
+Studio SHA-256 bb7af6a631e5b2b38a6ea76f49e944a5ea162c7356c5e2d60cbfec87077eeedd

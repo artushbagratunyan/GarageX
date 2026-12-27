@@ -87,6 +87,10 @@
 }
 .auth-content > .home-link { position: absolute; right: 9%; top: 24px; }
 .account-box { width: min(100%, 430px); margin: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-entry { animation: account-entry 300ms ease-out; }
+  @keyframes account-entry { from { transform: translateY(8px); } }
+}
 .account-box h1, .profile-main h1 {
   display: flex;
   align-items: center;

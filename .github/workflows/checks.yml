@@ -22,6 +22,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run previews -- --check
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
@@ -68,6 +69,24 @@ jobs:
         run: |
           docker compose stop backend
           python -m pip install -r backend/requirements.txt -r backend/requirements-browser.txt
-          python backend/manage.py test accounts.browser garage.browser garage.studio_browser customization.browser customization.plate_browser
+          python backend/manage.py test accounts.browser garage.browser garage.studio_browser customization.browser customization.plate_browser vehicles.browser
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Verify Strict Mode replay and interrupted vehicle loads in development
+        env:
+          GARAGEX_FRONTEND_PORT: "3015"
+          GARAGEX_EXPECT_STRICT_REPLAY: "1"
+          NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8000/api
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm --prefix frontend ci
+          (cd frontend && exec node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3015) &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:3015/register -o /dev/null
+          python backend/manage.py test customization.browser.ModelLoadingBrowser customization.browser.StudioBrowser.test_private_snapshot_preserves_orbit_and_interrupts_loading
       - if: always()
         run: docker compose down --volumes

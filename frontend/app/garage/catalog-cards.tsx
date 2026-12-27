@@ -1,44 +1,18 @@
-import { ArrowUpRight, Box, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowUpRight, Box, ImageOff, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { variantFields, type Variant } from "./vehicle";
-
-// Schematic side views for variants without an approved reference photo.
-export function BodyProfile({ body }: { body: string }) {
-  const id = useId();
-  const upright = body === "Hatchback" || body === "Wagon";
-  const roof = upright ? "M50 83 L64 42 Q76 35 183 39 Q204 40 251 80"
-    : body === "Sedan" ? "M50 83 L102 45 Q125 34 183 40 Q201 42 249 79"
-    : "M50 83 Q124 36 188 48 Q211 52 255 80";
-  return <svg viewBox="0 0 360 160" aria-hidden className="profile-drawing">
-    <defs>
-      <linearGradient id={id} x2="0" y2="1">
-        <stop stopColor="#bac3d1"/><stop offset=".37" stopColor="#4d5868"/>
-        <stop offset=".49" stopColor="#afb9c9"/><stop offset=".55" stopColor="#525b6a"/>
-        <stop offset=".82" stopColor="#222835"/><stop offset="1" stopColor="#748297"/>
-      </linearGradient>
-    </defs>
-    <ellipse cx="180" cy="132" rx="158" ry="6" fill="#07080a" />
-    <path fill={`url(#${id})`} stroke="#838a97" d={roof + " Q319 83 330 100 L333 117 L313 122 30 122 22 111 26 82 Z"}/>
-    <path fill="#11161e" stroke="#6e7886" strokeWidth="1.5" transform="translate(15 7) scale(.91 .87)" d={roof + " Z"}/>
-    <path d="M162 45 L155 78 M43 87 L262 84 M112 117 L239 114" stroke="#363e49" strokeWidth="2"/>
-    <path d="M27 86 L69 88 55 93 26 92" fill="#ff3548"/><path d="M286 91 L321 94 327 100 302 98" fill="#eaf4ff"/>
-    <path d="M316 115 L320 105 331 106 332 115" fill="#0b0c0e"/>
-    {[80, 274].map(x => <g key={x} transform={`translate(${x} 110)`}>
-      <circle r="27" fill="#0a0b0e"/><circle r="19" stroke="#838e9e" strokeWidth="2" fill="#16191f"/>
-      {Array.from({length: 8}, (_, n) => <path key={n} transform={`rotate(${45 * n})`} d="M-2 0 L-4 -18 0 -18 2 0" fill="#738093"/>)}
-      <circle r="5" fill="#1c2028" stroke="#a0a8b2"/>
-    </g>)}
-  </svg>;
-}
 
 export function Artwork({ variant, alt }: { variant: Variant; alt: string }) {
   const [failed, setFailed] = useState("");
   if (!variant.image || failed === variant.image) return <span className="profile-art">
-    <BodyProfile body={variant.body_type} />
+    <ImageOff aria-hidden />
     <small>Illustration · {variant.body_type || "Body style"}</small>
   </span>;
-  return <Image src={variant.image} alt={alt} width={1200} height={770} unoptimized
+  const source = variant.studio_preview?.image;
+  const revision = variant.studio_preview?.revision;
+  const thumb = source && "/studio/thumbs/" + source.split("/").at(-1) + (revision ? "?v=" + revision : "");
+  return <Image src={thumb || variant.image} alt={alt} width={540} height={284} unoptimized
     onError={() => setFailed(variant.image)} />;
 }
 
@@ -46,24 +20,69 @@ function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{Mark}/gu, "").toLowerCase();
 }
 
+function rank(item: Variant, terms: string[]) {
+  const fields = [item.make, item.model, item.generation].map(normalize);
+  return terms.reduce((total, term) => {
+    if (fields.includes(term)) return total;
+    const prefix = fields.findIndex(field => field.startsWith(term));
+    return total + (prefix < 0 ? 4 : prefix + 1);
+  }, 0);
+}
+
+function VehicleCard({ variants, choose }: { variants: Variant[]; choose: (item: Variant) => void }) {
+  const [selected, setSelected] = useState<number>();
+  const v = variants.find(item => item.id === selected) ?? variants[0];
+  return <div className="catalog-group">
+    <button type="button" onClick={() => choose(v)} className="catalog-card">
+      <span className="catalog-thumb">
+        <Artwork variant={v} alt="" />
+        <span className="catalog-badge">{v.asset ? <><Box size={13}/>{v.asset.prototype ? "3D prototype" : v.asset.unfinished ? "3D · Unfinished" : "3D"}</> : "2D"}</span>
+      </span>
+      <span className="catalog-desc">
+        <span>{[v.year, v.generation, v.body_type].filter(Boolean).join(" · ")}</span>
+        <strong className="display">{v.make} {v.model} {v.trim} <ArrowUpRight size={18}/></strong>
+        <span>{[v.engine, v.drivetrain].filter(Boolean).join(" · ")}</span>
+        <span>{v.transmission}</span>
+      </span>
+    </button>
+    {variants.length > 1 && <label>{variants.length} variants
+      <select aria-label={v.make + " " + v.model + " " + v.generation + " variant"}
+        value={v.id} onChange={event => setSelected(Number(event.target.value))}>
+        {variants.map(item => <option key={item.id} value={item.id}>
+          {item.year} · {item.engine} · {item.transmission}
+        </option>)}
+      </select>
+    </label>}
+  </div>;
+}
+
 const pageSize = 6;
 export function CatalogCards({ rows, choose }: { rows: Variant[]; choose: (item: Variant) => void }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
-  const terms = normalize(query.trim()).split(/\s+/);
+  const terms = normalize(query.trim())
+    .replace(/\bli[\s-]+(?:xiang|auto)\b/g, "li-auto")
+    .replace(/\bgolf\s*([48])\b/g, "golf-$1").split(/\s+/);
   const matches = rows.filter(item => {
-    const text = normalize([item.code, ...variantFields.map(k => item[k]), item.asset && "3D"].join(" "));
+    const text = normalize([item.code, ...variantFields.map(k => item[k]), item.asset ? "3D" : "2D",
+      item.asset?.prototype ? "prototype" : "", item.model === "Elantra" ? "Avante" : "",
+      item.make === "Li Auto" ? "li-auto" : "", item.model === "Golf" && item.generation === "IV" ? "golf-4" : "",
+      item.model === "Golf" && item.generation === "VIII" ? "golf-8" : "",
+      item.fuel === "Electricity" ? "BEV" : item.fuel === "BEV" ? "Electricity" :
+        item.fuel === "Gasoline" ? "Petrol" : ""].join(" "));
     return terms.every(term => text.includes(term));
-  }).sort((a, b) => Number(!!b.asset) - Number(!!a.asset) || Number(!!b.image) - Number(!!a.image));
-  // Show a range of cars before repeating a model for another gearbox or year.
-  const seen = new Set<string>();
-  const first: Variant[] = [], rest: Variant[] = [];
+  }).sort((a, b) => rank(a, terms) - rank(b, terms)
+    || Number(!!b.asset) - Number(!!a.asset) || Number(!!b.image) - Number(!!a.image));
+  // Only explicitly shared exteriors may share a selector. Keep each saved ID intact.
+  const groups = new Map<string, Variant[]>();
   for (const item of matches) {
-    const model = item.make + " " + item.model;
-    (seen.has(model) ? rest : first).push(item);
-    seen.add(model);
+    const key = [item.make, item.model, item.generation, item.body_type, item.trim,
+      item.asset?.path ?? item.studio_preview?.image ?? item.code].join("|");
+    const group = groups.get(key) ?? [];
+    group.push(item);
+    groups.set(key, group);
   }
-  const hits = [...first, ...rest];
+  const hits = [...groups.values()];
   const pages = Math.ceil(hits.length / pageSize);
   return <div className="catalog-browser">
     <div className="catalog-toolbar">
@@ -72,7 +91,7 @@ export function CatalogCards({ rows, choose }: { rows: Variant[]; choose: (item:
           value={query} onChange={e => { setQuery(e.target.value); setPage(0); }}
           onKeyDown={e => { if (e.key === "Enter") e.preventDefault(); }} />
       </label>
-      <span role="status">{hits.length} {hits.length === 1 ? "variant" : "variants"}</span>
+      <span role="status">{matches.length} {matches.length === 1 ? "variant" : "variants"}</span>
       {pages > 1 && <div className="g-actions">
         <button type="button" aria-label="Previous variants" disabled={!page} onClick={() => setPage(page - 1)}><ChevronLeft size={16}/></button>
         {page + 1} / {pages}
@@ -82,20 +101,9 @@ export function CatalogCards({ rows, choose }: { rows: Variant[]; choose: (item:
     {!hits.length && <div className="g-actions"><p>No matching vehicles.</p>
       <button type="button" onClick={() => setQuery("")}>Clear search</button></div>}
     <div className="catalog-cards">
-      {hits.slice(page * pageSize, page * pageSize + pageSize).map(v =>
-        <button type="button" key={v.id} onClick={() => choose(v)} className="catalog-card">
-          <span className="catalog-thumb">
-            <Artwork variant={v} alt="" />
-            {v.asset && <span className="catalog-badge"><Box size={13} /> 3D</span>}
-          </span>
-          <span className="catalog-desc">
-            <span>{[v.year, v.generation, v.body_type].filter(Boolean).join(" · ")}</span>
-            <strong className="display">{v.make} {v.model} {v.trim} <ArrowUpRight size={18}/></strong>
-            <span>{[v.engine, v.drivetrain].filter(Boolean).join(" · ")}</span>
-            <span>{v.transmission}</span>
-          </span>
-        </button>)}
+      {hits.slice(page * pageSize, page * pageSize + pageSize).map(variants =>
+        <VehicleCard key={variants[0].code} variants={variants} choose={choose} />)}
     </div>
-    {hits.some(v => v.image) && <a href="/catalog/credits.txt" target="_blank" rel="noreferrer">Image and model credits</a>}
+    {matches.some(v => v.image) && <a href="/catalog/credits.txt" target="_blank" rel="noreferrer">Image and model credits</a>}
   </div>;
 }

@@ -1,0 +1,9 @@
+Lexus LC-500 by Socksthecat (https://sketchfab.com/Socksthecat)
+https://sketchfab.com/3d-models/3f6118da005a457a9ce6d737e5d1e37d
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-059/3f6118da005a457a9ce6d737e5d1e37d.glb
+Acquired 2026-12-23 as GLB. Modified LC with lowered suspension, aftermarket wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 52ba5acdeac32bd7c80c5959bcd5f85d778c0d4ce4182a18066cd72734a8c0f1
+Studio SHA-256 7b77bfd19c39933ea02bc35e35efeb5c316f7603e582041820dbdc9515009a48

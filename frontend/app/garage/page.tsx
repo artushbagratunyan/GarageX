@@ -27,6 +27,7 @@ function Garage() {
   const dialog = useRef<HTMLDialogElement>(null);
   const car = cars?.find(c => c.active) ?? cars?.[0];
   const specs = car?.variant ?? car;
+  const metrics = car?.variant?.performance;
 
   useEffect(() => {
     let current = true;
@@ -105,6 +106,26 @@ function Garage() {
             {Object.entries({
               Generation: specs.generation, Body: car.variant?.body_type, Trim: car.variant?.trim,
               Engine: specs.engine, Fuel: specs.fuel, Transmission: specs.transmission, Drivetrain: car.variant?.drivetrain,
+              Displacement: metrics?.displacement_cc && metrics.displacement_cc + " cc",
+              Power: metrics?.power_hp && metrics.power_hp + " hp",
+              Torque: metrics?.torque_nm ? metrics.torque_nm + " Nm" : metrics?.torque_lb_ft && metrics.torque_lb_ft + " lb-ft",
+              "0–100 km/h": metrics?.zero_to_100_kmh_s && metrics.zero_to_100_kmh_s + " s",
+              "0–60 mph": metrics?.zero_to_60_mph_s && metrics.zero_to_60_mph_s + " s",
+              "Top speed": metrics?.top_speed_kmh && metrics.top_speed_kmh + " km/h",
+              Weight: metrics?.weight_kg && metrics.weight_kg + " kg",
+              "Engine output": metrics?.engine_kw && metrics.engine_kw + " kW",
+              "Motor output": metrics?.motor_kw && metrics.motor_kw + " kW",
+              "System output": metrics?.system_kw && metrics.system_kw + " kW",
+              Battery: metrics?.battery_kwh && metrics.battery_kwh + " kWh",
+              Range: metrics?.range_km && metrics.range_km + " km · " + metrics.range_cycle,
+              Consumption: metrics?.kwh_per_100_km && metrics.kwh_per_100_km + " kWh/100 km",
+              "AC charging": metrics?.ac_kw && metrics.ac_kw + " kW",
+              "DC charging": metrics?.dc_kw && metrics.dc_kw + " kW",
+              Connector: metrics?.connector,
+              Dimensions: metrics?.length_mm && metrics.width_mm && metrics.height_mm &&
+                [metrics.length_mm,metrics.width_mm,metrics.height_mm].join(" × ") + " mm",
+              Wheelbase: metrics?.wheelbase_mm && metrics.wheelbase_mm + " mm",
+              Specifications: metrics && <a href={metrics.source} target="_blank" rel="noreferrer">Source</a>,
               Color: car.color, Odometer: car.odometer_km == null ? "" : car.odometer_km.toLocaleString("en-US") + " km",
               Plate: [car.plate_country, car.plate_state, plateLabel(car)].filter(Boolean).join(" · "),
             }).map(([key, value]) => value && <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}

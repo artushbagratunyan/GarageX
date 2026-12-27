@@ -1,10 +1,14 @@
 # Vehicle catalog
 
+## Wave 5 additions
+
+The current import has 59 stable codes. [Armenian priority data](../backend/vehicles/armenia.json) adds 25 records to the original 34 and supplies dimensions for the existing Camry XV70. Each row cites its source. Dimensions are length, width, height and wheelbase in millimeters. The E46 sedan and M3 coupe are separate. Avante and Li Xiang searches resolve to Elantra and Li Auto. The Highland and pre-Highland Model 3 have independent coverage. See the [vehicle ledger](wave5-vehicle-assets.md).
+
 ## Wave 4 additions
 
-The importer maintains 34 rows across 17 brands, including the four original US codes. `backend/vehicles/variants.csv` gives representative production years within each cited variant's production period. These are international references. Market equipment and model-year conventions may differ. The stable code identifies the specific combination. A shared generation or marketing name alone does not establish parts compatibility. Leave unknown trim or generation blank. Technical advice, engine codes and performance claims require separate evidence.
+The Wave 4 baseline has 34 rows across 17 brands, including the four original US codes. `backend/vehicles/variants.csv` gives representative production years within each cited variant's production period. These are international references. Market equipment and model-year conventions may differ. The stable code identifies the specific combination. A shared generation or marketing name alone does not establish parts compatibility. Leave unknown trim or generation blank. Technical advice, engine codes and performance claims require separate evidence.
 
-The tables link each added record to its Auto-Data variant sheet. BMW's [M3 and M4 launch specifications](https://www.press.bmwgroup.com/belux/article/attachment/T0317559FR/461188) also cover the G80 and G82. The M4 has a [licensed model and render](vehicle-assets.md). Rows without approved photographs display an illustrated body profile. They can open a separate demonstration coupe.
+The tables link each added record to its Auto-Data variant sheet. BMW's [M3 and M4 launch specifications](https://www.press.bmwgroup.com/belux/article/attachment/T0317559FR/461188) also cover the G80 and G82. The M4 has a [licensed model and render](vehicle-assets.md). See [Wave 5 coverage](wave5-vehicle-assets.md) for current model assignments, photo sources and generation caveats.
 
 ## Expanded catalog
 

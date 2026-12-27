@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Maximize, Minimize } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { convex, defaults, drawPlate, projection, type Plate, type Point, type Studio } from "./plate";
-import { fitPhoto, measureImage, references, type Geometry } from "./photo-geometry";
+import { fitPhoto, measureImage, photoMounts, references, type Geometry } from "./photo-geometry";
 
 type Size = {width:number; height:number};
 export type PhotoControls = { studio?: Studio | null; plate?: Plate; onFrame?: (frame: Studio) => void };
@@ -11,7 +11,11 @@ function Overlay({ plate, points, size }: { plate: Plate; points: Point[]; size:
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const canvas = ref.current!;
-    drawPlate(canvas, plate);
+    // A 1440px canvas projected onto a phone bumper can undersample entire
+    // character strokes. Rasterize close to the actual device pixel footprint.
+    const span = Math.max(...points.map(([x]) => x)) - Math.min(...points.map(([x]) => x));
+    const density = Math.min(1, Math.max(1/16, span * size.width * window.devicePixelRatio * 2 / 1440));
+    drawPlate(canvas, plate, false, density);
     canvas.style.transform = "matrix3d(" + projection(points, size.width, size.height, canvas.width, canvas.height).join(",") + ")";
   }, [plate, points, size]);
   return <canvas ref={ref} aria-hidden className="gx-projection" />;
@@ -117,10 +121,10 @@ function Placement({ src, initial, done, cancel }: {
   </div>;
 }
 
-export default function PhotoStage({ src, source, alt, original, studio, plate, onFrame }: PhotoControls & {
-  src: string; source: string; alt: string; original?: string;
+export default function PhotoStage({ src, source, alt, original, studio, plate, onFrame, mount, referencePath }: PhotoControls & {
+  src: string; source: string; alt: string; original?: string; mount?: Point[]; referencePath?: string;
 }) {
-  const reference = references[src];
+  const reference = !mount ? references[referencePath ?? src] : undefined;
   const frame = studio?.source === source ? studio : defaults(source);
   const mask = useId().replace(/:/g,"");
   const stage = useRef<HTMLDivElement>(null);
@@ -129,18 +133,23 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
   const [editing, setEditing] = useState(false);
   const [full, setFull] = useState(false);
   const [screenError, setScreenError] = useState(false);
-  const [size, setSize] = useState({width:0,height:0});
+  const [size, setSize] = useState({width:0,height:0,inset:34});
   useEffect(() => {
     const el = stage.current!;
-    const resize = new ResizeObserver(([entry]) => setSize({width:entry.contentRect.width,height:entry.contentRect.height}));
+    const resize = new ResizeObserver(([entry]) => setSize({
+      width:entry.contentRect.width, height:entry.contentRect.height,
+      inset:parseFloat(getComputedStyle(el).getPropertyValue("--camera-inset")) || 34,
+    }));
     resize.observe(el);
     const screen = () => setFull(document.fullscreenElement === el);
     document.addEventListener("fullscreenchange",screen);
     return () => {resize.disconnect();document.removeEventListener("fullscreenchange",screen);};
   }, []);
-  const area = { ...size, height: Math.max(0,size.height-48) };
-  const fit = geometry && area.width && area.height ? fitPhoto(geometry,area.width,area.height,frame) : undefined;
-  const corners = reference && geometry ? reference.mount.map(([x,y]): Point=>[x/geometry.width,y/geometry.height]) : frame.corners;
+  const area = { ...size, height: Math.max(0,size.height-(mount ? size.inset : 48)) };
+  const fit = geometry && area.width && area.height ? fitPhoto(geometry,area.width,area.height,frame,!!mount) : undefined;
+  const corners = reference && geometry
+    ? reference.mount.map(([x,y]): Point=>[x/geometry.width,y/geometry.height])
+    : mount ?? photoMounts[referencePath ?? src] ?? frame.corners;
   const contacts = geometry?.tires;
   return <>
     <div className="studio-stage gx-stage" ref={stage}>
@@ -162,13 +171,15 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
             </clipPath>
           </defs></svg>}
         </>}
-        <div className="gx-object" style={fit && geometry ? {
+        <div className="gx-object" data-ready={fit ? "" : undefined} style={fit && geometry ? {
           ...fit, "--reflect-offset": -2*fit.height*(1-geometry.bounds[3]/geometry.height)+"px",
         } as CSSProperties : {visibility:"hidden"}}>
           <Image src={src} alt={alt} crossOrigin={original ? "use-credentials" : undefined} unoptimized loading="eager"
             width={1600} height={1000} style={{clipPath:reference ? "url(#"+mask+")" : undefined}}
             onError={()=>setFailed(true)} onLoad={event=>{
-              try { setGeometry(measureImage(event.currentTarget, reference)); }
+              try {
+                setGeometry(measureImage(event.currentTarget, reference));
+              }
               catch { setFailed(true); }
             }}/>
           {fit && plate?.plate_text && corners && convex(corners) && <Overlay plate={plate} size={fit} points={corners}/>}
@@ -185,7 +196,7 @@ export default function PhotoStage({ src, source, alt, original, studio, plate, 
       {screenError && <p role="alert">Fullscreen is unavailable.</p>}
     </div>
     {original && !frame.corners && <p>Use a photo with a visible plate mount. A side view cannot show the front. {onFrame ? "Replace the photo for another angle." : "Choose Edit vehicle to place your plate or change the angle."}</p>}
-    {!original && !reference && plate?.plate_text && <p>No plate mount has been verified for this image. Use a photo with a visible mount.</p>}
+    {!original && !corners && plate?.plate_text && <p>No plate mount has been verified for this image. Use a photo with a visible mount.</p>}
     {onFrame && fit && !failed && <div className="gx-adjust">
       <div className="gx-sliders">
         {(["scale","x","y"] as const).map((key,i)=><label key={key}>{["Image scale","Horizontal position","Vertical position"][i]}
