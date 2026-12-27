@@ -3,11 +3,12 @@
     "codes": ["bmw-m4-g82-2021-competition"],
     "id": "bmw-m4-g82-competition",
     "path": "/models/bmw-m4-g82/competition.glb",
+    "version": "3b34dbb739",
     "scale": 1,
     "rotation": [0.0063, 0, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.106, 0.72],
+    "camera": [0.89, 0.155, 1],
     "original": {"color": "#F5F5F5", "finish": "glossy"},
     "groups": {
       "paint": {"BodyUpper": ["Mesheszx1Mtl"], "BodyLower": ["Mesheszx1Mtl"], "AeroPanels": ["Meshesbody151Mtl"]},
@@ -18,7 +19,7 @@
     },
     "attachments": {
       "plateFront": {"node": "root", "position": [0, 0.455, 2.403], "rotation": [-0.112, 0, 0]},
-      "plateRear": {"node": "root", "position": [0, 0.814, -2.266], "rotation": [0.24, 3.14159265, 0]}
+      "plateRear": {"node": "root", "position": [0, 0.807, -2.266], "rotation": [0.24, 3.14159265, 0], "scale": 0.93}
     },
     "capabilities": ["paint", "m_performance"],
     "credit": {
@@ -32,11 +33,12 @@
   {
     "codes": ["mercedes-amg-gt-c190-2016"],
     "path": "/models/amg-gt-c190/studio.glb",
+    "version": "e0c582719b",
     "scale": 1,
     "rotation": [0, 1.343, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.155, 0.94],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.7, 0],
     "original": {"color": "#85D7DE", "finish": "glossy"},
     "groups": {
@@ -61,11 +63,12 @@
   {
     "codes": ["nissan-skyline-gt-r-r34-2000"],
     "path": "/models/skyline-r34/studio.glb",
+    "version": "a45a8667b7",
     "scale": 1,
     "rotation": [0, 0, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.145, 0.8],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.7, 0],
     "original": {"color": "#174BBD", "finish": "glossy"},
     "groups": {
@@ -90,11 +93,12 @@
   {
     "codes": ["lamborghini-huracan-2015-lp610-4"],
     "path": "/models/huracan-lp610/studio.glb",
+    "version": "1f6aac5fc5",
     "scale": 1,
     "rotation": [0, 0, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.16, 0.82],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.65, 0],
     "original": {"color": "#F5C518", "finish": "glossy"},
     "groups": {
@@ -112,7 +116,7 @@
     },
     "attachments": {
       "plateFront": {"node": "root", "position": [0, 0.371, 2.406], "rotation": [0, 0, 0], "scale": 0.93},
-      "plateRear": {"node": "root", "position": [0, 0.647, -2.347], "rotation": [0.32, 3.14159265, 0], "scale": 0.89}
+      "plateRear": {"node": "root", "position": [0, 0.657, -2.342], "rotation": [-0.15, 3.14159265, 0], "scale": 0.8}
     },
     "capabilities": ["paint"],
     "credit": {
@@ -126,11 +130,12 @@
   {
     "codes": ["lamborghini-aventador-2012-lp700-4"],
     "path": "/models/aventador-lp700/studio.glb",
+    "version": "5e4c24b343",
     "scale": 1,
     "rotation": [-0.00375, -0.025, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.23, 0.95],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.65, 0],
     "original": {"color": "#F27D0C", "finish": "glossy"},
     "groups": {
@@ -169,11 +174,12 @@
   {
     "codes": ["dodge-challenger-iii-hellcat-2016"],
     "path": "/models/challenger-hellcat/studio.glb",
+    "version": "0e36cf0c17",
     "scale": 1,
     "rotation": [0, 0, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.17, 0.84],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.7, 0],
     "original": {"color": "#CF1928", "finish": "glossy"},
     "groups": {
@@ -213,11 +219,12 @@
   {
     "codes": ["honda-civic-fk8-2018-320", "honda-civic-fk8-2018-306", "honda-civic-fk8-2019-320"],
     "path": "/models/civic-type-r-fk8/studio.glb",
+    "version": "8537d22800",
     "scale": 1,
     "rotation": [0, 1.57079633, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
-    "camera": [1, 0.16, 0.92],
+    "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.7, 0],
     "original": {"color": "#EEEEEF", "finish": "glossy"},
     "groups": {
@@ -242,13 +249,518 @@
     },
     "attachments": {
       "plateFront": {"node": "root", "position": [0, 0.46, 2.386], "rotation": [0, 0, 0], "scale": 0.95},
-      "plateRear": {"node": "root", "position": [0, 0.78, -2.244], "rotation": [0.27, 3.14159265, 0], "scale": 0.87}
+      "plateRear": {"node": "root", "position": [0, 0.78, -2.268], "rotation": [0.27, 3.14159265, 0], "scale": 0.87}
     },
     "capabilities": ["paint"],
     "credit": {
       "title": "Honda Civic Type-R",
       "author": "shindedhirendra780",
       "url": "https://sketchfab.com/3d-models/honda-civic-type-r-770a5c9b025449f59769d8cd27d915bb",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["nissan-gt-r-r35-2008"],
+    "path": "/models/gt-r-r35/studio.glb",
+    "version": "f51d87015a",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#BC1D27", "finish": "glossy"},
+    "groups": {
+      "paint": {
+        "paint35": ["lambert1"],
+        "paint45": ["lambert1"],
+        "paint53": ["lambert1"],
+        "paint65": ["lambert1"],
+        "paint77": ["lambert1"],
+        "paint85": ["lambert1"],
+        "paint95": ["lambert1"],
+        "paint107": ["lambert1"],
+        "paint210": ["lambert1"]
+      },
+      "glass": {
+        "glass49": ["Glass"],
+        "glass111": ["Glass"],
+        "glass234": ["Glass"],
+        "glass238": ["Glass"],
+        "glass242": ["Glass"],
+        "glass252": ["Glass"]
+      },
+      "wheels": {"wheels151": ["wheel"], "wheels153": ["tire"], "wheels154": ["tire"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.52, 2.408], "rotation": [0, 0, 0], "scale": 0.84},
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.61, -2.399],
+        "rotation": [0.12, 3.141592653589793, 0],
+        "scale": 0.86
+      }
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Nissan GT-R 2008 red",
+      "author": "TGRRRR",
+      "url": "https://sketchfab.com/3d-models/c8cd27c3c8cf4e2d86da031f1e98f8c8",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["audi-r8-4s-2016"],
+    "unfinished": true,
+    "path": "/models/audi-r8-4s/studio.glb",
+    "version": "d1cb9f7156",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#2555AC", "finish": "glossy"},
+    "groups": {
+      "wheels": {"wheels17": ["Pneu1"], "wheels61": ["Pneu1"], "wheels194": ["Pneu1"], "wheels236": ["Pneu1"]},
+      "brakes": {
+        "brakes21": ["Frein_Etrier"],
+        "brakes24": ["Frein_Etrier"],
+        "brakes26": ["Frein_Etrier"],
+        "brakes28": ["Frein_Etrier"],
+        "brakes30": ["Frein_Etrier"],
+        "brakes65": ["Frein_Etrier"],
+        "brakes68": ["Frein_Etrier"],
+        "brakes70": ["Frein_Etrier"],
+        "brakes72": ["Frein_Etrier"],
+        "brakes74": ["Frein_Etrier"],
+        "brakes240": ["Frein_Etrier"],
+        "brakes243": ["Frein_Etrier"],
+        "brakes245": ["Frein_Etrier"],
+        "brakes247": ["Frein_Etrier"],
+        "brakes249": ["Frein_Etrier"]
+      },
+      "paint": {"paint108": ["Carrosserie"], "paint467": ["Carrosserie"]},
+      "glass": {
+        "glass119": ["Vitre"],
+        "glass121": ["Vitre"],
+        "glass124": ["Vitre"],
+        "glass126": ["Vitre"],
+        "glass413": ["Vitre"],
+        "glass465": ["Vitre"],
+        "glass481": ["Vitre"]
+      },
+      "exhaust": {"exhaust294": ["Pot_dechapement"], "exhaust297": ["Pot_dechapement"]},
+      "carbon": {
+        "carbon301": ["Fibre_Carbonne"],
+        "carbon409": ["Fibre_Carbonne"],
+        "carbon416": ["Fibre_Carbonne"],
+        "carbon418": ["Fibre_Carbonne"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.5, 2.37], "rotation": [0.07, 0, 0], "scale": 0.88},
+      "plateRear": {"node": "root", "position": [0, 0.65, -2.339], "rotation": [0, 3.141592653589793, 0], "scale": 0.8}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Audi R8 V10 TFSI 2016",
+      "author": "arthurlondais",
+      "url": "https://sketchfab.com/3d-models/d9210cbde65543b2b67b708ad5d7218f",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["audi-rs6-c8-2020"],
+    "path": "/models/rs6-c8/studio.glb",
+    "version": "0c1ede97c2",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#DA1A27", "finish": "glossy"},
+    "groups": {
+      "paint": {
+        "paint4": ["CARI_PAINT"],
+        "paint7": ["CARI_PAINT"],
+        "paint31": ["CARI_PAINT"],
+        "paint111": ["CARI_PAINT"],
+        "paint141": ["CARI_PAINT"],
+        "paint143": ["CARI_PAINT"],
+        "paint170": ["CARI_PAINT"],
+        "paint172": ["CARI_PAINT"],
+        "paint180": ["CARI_PAINT"],
+        "paint182": ["CARI_PAINT"],
+        "paint233": ["CARI_PAINT"],
+        "paint235": ["CARI_PAINT"],
+        "paint253": ["CARI_PAINT"]
+      },
+      "glass": {"glass37": ["Glass"], "glass41": ["Glass"], "glass47": ["Glass"]},
+      "lights": {
+        "lights88": ["Bright_front_headlight"],
+        "lights90": ["Bright_front_headlight"],
+        "lights160": ["Bright_front_headlight"],
+        "lights164": ["Bright_front_headlight"],
+        "lights271": ["Rear_LIght_clear"]
+      },
+      "wheels": {"wheels151": ["tire.001"], "wheels210": ["tire.001"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.46, 2.373], "rotation": [-0.05, 0, 0], "scale": 0.9},
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.66, -2.321],
+        "rotation": [0.11, 3.141592653589793, 0],
+        "scale": 0.87
+      }
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Audi RS 6  .fbx",
+      "author": "Mehmet Akif ÇAKIR",
+      "url": "https://sketchfab.com/3d-models/e56f674a5a754db1a54548d3b75848f5",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["toyota-gr-supra-a90-2019"],
+    "path": "/models/gr-supra-a90/studio.glb",
+    "version": "a5ff536819",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#D32724", "finish": "glossy"},
+    "groups": {
+      "glass": {
+        "glass131": ["Ext_Glass"],
+        "glass170": ["Ext_Glass"],
+        "glass176": ["Ext_Glass"],
+        "glass182": ["Ext_Glass"],
+        "glass206": ["Ext_Glass"],
+        "glass263": ["Ext_Glass"],
+        "glass266": ["Ext_Glass"],
+        "glass269": ["Ext_Glass"]
+      },
+      "paint": {"paint191": ["Car_Paint"], "paint212": ["Car_Paint"], "paint290": ["Car_Paint"]},
+      "lights": {"lights251": ["Ext_Tail_light"], "lights260": ["Ext_HeadLight"]},
+      "carbon": {"carbon293": ["Mirror_Carbon"]},
+      "wheels": {
+        "wheels325": ["EXT_tyre"],
+        "wheels342": ["EXT_tyre"],
+        "wheels355": ["EXT_tyre"],
+        "wheels372": ["EXT_tyre"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.47, 2.398], "rotation": [-0.2, 0, 0], "scale": 0.84},
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.67, -2.309],
+        "rotation": [0.23, 3.141592653589793, 0],
+        "scale": 0.78
+      }
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Toyota GR Supra",
+      "author": "3dmodels.cars (formerly Daewoo123)",
+      "url": "https://sketchfab.com/3d-models/86f609515557438e93bd3c6145ef99ca",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["toyota-supra-a80-1995"],
+    "path": "/models/supra-a80/studio.glb",
+    "version": "45002881a4",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#B5B9BD", "finish": "glossy"},
+    "groups": {
+      "paint": {"paint6": ["car_paint_nardo"], "paint7": ["car_paint_nardo"]},
+      "carbon": {"carbon8": ["carbon"], "carbon9": ["carbon"]},
+      "glass": {"glass14": ["vitre"]},
+      "wheels": {
+        "wheels28": ["tire"],
+        "wheels29": ["jantes"],
+        "wheels31": ["tire"],
+        "wheels32": ["jantes"],
+        "wheels34": ["jantes"],
+        "wheels35": ["tire"],
+        "wheels37": ["jantes"],
+        "wheels38": ["tire"]
+      },
+      "brakes": {"brakes40": ["Caliper"], "brakes45": ["Caliper"], "brakes50": ["Caliper"], "brakes55": ["Caliper"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.47, 2.363], "rotation": [0.12, 0, 0], "scale": 0.85},
+      "plateRear": {"node": "root", "position": [0, 0.6, -2.366], "rotation": [0, 3.141592653589793, 0], "scale": 0.81}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Toyota Supra Mk4",
+      "author": "ironknight130302",
+      "url": "https://sketchfab.com/3d-models/7bb418cfb0b0415d9088bbe0e1599335",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["lexus-lc-500-2018"],
+    "path": "/models/lc-500/studio.glb",
+    "version": "7b77bfd19c",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#F3F0E7", "finish": "glossy"},
+    "groups": {
+      "paint": {"paint15": ["body"], "paint16": ["body"]},
+      "glass": {"glass18": ["material_0"]},
+      "wheels": {"wheels49": ["generic_tyre3"], "wheels50": ["generic_tread2"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.445, 2.324], "rotation": [0.07, 0, 0], "scale": 0.8},
+      "plateRear": {"node": "root", "position": [0, 0.67, -2.36], "rotation": [0.32, 3.141592653589793, 0], "scale": 0.8}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Lexus LC-500",
+      "author": "Socksthecat",
+      "url": "https://sketchfab.com/3d-models/3f6118da005a457a9ce6d737e5d1e37d",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["mercedes-e-class-w212-2014-e350"],
+    "path": "/models/e-class-w212/studio.glb",
+    "version": "cfa91901b4",
+    "scale": 1,
+    "rotation": [0, 3.141592653589793, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#B7B9BD", "finish": "glossy"},
+    "groups": {
+      "brakes": {
+        "brakes9": ["mat_brakes"],
+        "brakes13": ["mat_brakes"],
+        "brakes17": ["mat_brakes"],
+        "brakes21": ["mat_brakes"],
+        "brakes173": ["mat_brakes"],
+        "brakes177": ["mat_brakes"],
+        "brakes181": ["mat_brakes"],
+        "brakes185": ["mat_brakes"]
+      },
+      "glass": {
+        "glass26": ["mat_glass"],
+        "glass39": ["mat_glass"],
+        "glass50": ["mat_glass"],
+        "glass62": ["mat_glass"],
+        "glass123": ["mat_glass"]
+      },
+      "lights": {
+        "lights29": ["mat_lights"],
+        "lights42": ["mat_lights"],
+        "lights81": ["mat_lights"],
+        "lights128": ["mat_lights"]
+      },
+      "paint": {
+        "paint33": ["mat_body"],
+        "paint37": ["mat_body"],
+        "paint56": ["mat_body"],
+        "paint60": ["mat_body"],
+        "paint71": ["mat_body"],
+        "paint82": ["mat_body"],
+        "paint121": ["mat_body"]
+      },
+      "wheels": {
+        "wheels86": ["mat_wheels"],
+        "wheels87": ["mat_tires"],
+        "wheels91": ["mat_wheels"],
+        "wheels92": ["mat_tires"],
+        "wheels96": ["mat_wheels"],
+        "wheels97": ["mat_tires"],
+        "wheels101": ["mat_wheels"],
+        "wheels102": ["mat_tires"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.43, 2.397], "rotation": [0, 0, 0], "scale": 0.93},
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.735, -2.334],
+        "rotation": [0.02, 3.141592653589793, 0],
+        "scale": 0.79
+      }
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Mercedes E Class W212",
+      "author": "Peter_D",
+      "url": "https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["mercedes-e-class-w124-1994-e320"],
+    "unfinished": true,
+    "path": "/models/e-class-w124/detailed.glb",
+    "version": "9e552a5ecd",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#454D59", "finish": "glossy"},
+    "groups": {
+      "exhaust": {"exhaust4": ["Exhaust"]},
+      "wheels": {
+        "wheels14": ["Tire"],
+        "wheels16": ["Rims"],
+        "wheels34": ["Rims"],
+        "wheels36": ["Tire"],
+        "wheels66": ["Tire"],
+        "wheels68": ["Rims"],
+        "wheels82": ["Rims"],
+        "wheels84": ["Tire"]
+      },
+      "brakes": {
+        "brakes20": ["Caliper"],
+        "brakes26": ["Caliper"],
+        "brakes30": ["Caliper"],
+        "brakes44": ["Caliper"],
+        "brakes46": ["Caliper"],
+        "brakes50": ["Caliper"],
+        "brakes72": ["Caliper"],
+        "brakes78": ["Caliper"]
+      },
+      "paint": {"paint58": ["CarPaint"]},
+      "glass": {"glass90": ["Windshield"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.39, 2.405], "rotation": [0, 0, 0], "scale": 0.91},
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.65, -2.378],
+        "rotation": [0.13, 3.141592653589793, 0],
+        "scale": 0.87
+      }
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Mercedes-Benz E-class W124 (unfinished)",
+      "author": "OverLord",
+      "url": "https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["bmw-m3-e46-2003"],
+    "path": "/models/m3-e46/studio.glb",
+    "version": "bb7af6a631",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.89, 0.155, 1],
+    "original": {"color": "#919596", "finish": "glossy"},
+    "groups": {
+      "paint": {
+        "paint12": ["Car_Paint_-_All_Colors"],
+        "paint20": ["Car_Paint_-_All_Colors"],
+        "paint26": ["Car_Paint_-_All_Colors"],
+        "paint28": ["Car_Paint_-_All_Colors"],
+        "paint30": ["Car_Paint_-_All_Colors"],
+        "paint32": ["Car_Paint_-_All_Colors"],
+        "paint34": ["Car_Paint_-_All_Colors"],
+        "paint36": ["Car_Paint_-_All_Colors"],
+        "paint38": ["Car_Paint_-_All_Colors"],
+        "paint40": ["Car_Paint_-_All_Colors"],
+        "paint42": ["Car_Paint_-_All_Colors"],
+        "paint44": ["Car_Paint_-_All_Colors"],
+        "paint46": ["Car_Paint_-_All_Colors"],
+        "paint51": ["Car_Paint_-_All_Colors"],
+        "paint61": ["Car_Paint_-_All_Colors"],
+        "paint65": ["Car_Paint_-_All_Colors"],
+        "paint67": ["Car_Paint_-_All_Colors"],
+        "paint69": ["Car_Paint_-_All_Colors"]
+      },
+      "brakes": {
+        "brakes98": ["Car_Paint_-_All_Colors_-_Calipers.001"],
+        "brakes116": ["Car_Paint_-_All_Colors_-_Calipers.001"],
+        "brakes219": ["Car_Paint_-_All_Colors_-_Calipers.001"],
+        "brakes236": ["Car_Paint_-_All_Colors_-_Calipers.001"]
+      },
+      "wheels": {
+        "wheels107": ["tire-low"],
+        "wheels125": ["tire-low"],
+        "wheels221": ["tire-low"],
+        "wheels238": ["tire-low"]
+      },
+      "glass": {
+        "glass129": ["Glass_ext-tinted"],
+        "glass133": ["Glass_ext"],
+        "glass137": ["Glass_ext"],
+        "glass149": ["Glass_ext-tinted"],
+        "glass151": ["Glass_ext"]
+      }
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.445, 2.407], "rotation": [0, 0, 0], "scale": 0.93},
+      "plateRear": {"node": "root", "position": [0, 0.635, -2.405], "rotation": [0, 3.141592653589793, 0], "scale": 0.9}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "BMW M3 E46",
+      "author": "Márcio Meireles",
+      "url": "https://sketchfab.com/3d-models/f1b00ff37d504629b10031da32bc7497",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "codes": ["tesla-model-3-2021"],
+    "path": "/models/model-3-pre-highland/studio.glb",
+    "version": "0509beab71",
+    "scale": 1,
+    "rotation": [0, 0, 0],
+    "ground": "wheels",
+    "camera": [0.87, 0.15, 1],
+    "original": {"color": "#BFC4CB", "finish": "glossy"},
+    "groups": {
+      "glass": {"glass4": ["Material.017"]},
+      "wheels": {
+        "wheels8": ["Material.013"],
+        "wheels10": ["Material.011"],
+        "wheels16": ["Material.013"],
+        "wheels18": ["Material.011"],
+        "wheels26": ["Material.013"],
+        "wheels28": ["Material.011"],
+        "wheels58": ["Material.013"],
+        "wheels60": ["Material.011"]
+      },
+      "brakes": {
+        "brakes14": ["Material.014"],
+        "brakes22": ["Material.014"],
+        "brakes24": ["Material.014"],
+        "brakes56": ["Material.014"]
+      },
+      "lights": {"lights42": ["Material.002"], "lights48": ["Glass"], "lights52": ["LED_PHARE"]},
+      "paint": {"paint44": ["CAR_PAINT"]}
+    },
+    "attachments": {
+      "plateFront": {"node": "root", "position": [0, 0.41, 2.397], "rotation": [0, 0, 0], "scale": 0.9},
+      "plateRear": {"node": "root", "position": [0, 0.78, -2.364], "rotation": [0, 3.141592653589793, 0], "scale": 0.9}
+    },
+    "capabilities": ["paint"],
+    "credit": {
+      "title": "Tesla Model 3 (FREE TO USE)",
+      "author": "itsvipergfx",
+      "url": "https://sketchfab.com/3d-models/91cc094d0d80402480445d70f3a53580",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

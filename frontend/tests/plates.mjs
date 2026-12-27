@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compact, convex, groupAM, plateLabel, projection, validAM } from "../app/garage/studio/plate.ts";
-import { fitPhoto, references, tireContacts } from "../app/garage/studio/photo-geometry.ts";
+import { fitPhoto, photoMounts, references, tireContacts } from "../app/garage/studio/photo-geometry.ts";
+import { readFileSync } from "node:fs";
+
+test("all catalog photos have clockwise in-frame mounts on their own source", () => {
+  const photos = JSON.parse(readFileSync(new URL("../../backend/vehicles/references.json", import.meta.url)));
+  assert.deepEqual(new Set(Object.values(photos).map(row => row.image)), new Set(Object.keys(photoMounts)));
+  for (const [src, points] of Object.entries(photoMounts)) assert.ok(convex(points), src);
+});
 
 test("contact shadows stay under separate tires when the near tire crosses the midpoint", () => {
   const base = new Int32Array(1200).fill(480, 30, 1170);
@@ -42,11 +49,22 @@ test("fit ignores transparent padding and leaves a safe margin at every adjustme
   for (const { bounds } of [...Object.values(references),{bounds:[400,560,721,690]}]) {
     const [l,t,r,b] = bounds;
     for (const [w,h] of [[294,202],[1080,460],[1920,1000]]) for (const offset of [-1,0,1]) {
-      const fit = fitPhoto({width:1600,height:900,bounds},w,h,{x:offset,y:offset,scale:1.25});
-      const s = fit.width / 1600;
-      assert.ok(Math.abs(fit.height/900-s)<1e-9);
-      assert.ok(fit.left+l*s>0 && fit.top+t*s>0);
-      assert.ok(fit.left+r*s<w && fit.top+b*s<h);
+      for (const source of ["catalog-image", "catalog-render", "upload"]) {
+        const fit = fitPhoto({width:1600,height:900,bounds},w,h,
+          {source,x:offset,y:offset,scale:1.25},source === "catalog-render");
+        const s = fit.width / 1600;
+        assert.ok(Math.abs(fit.height/900-s)<1e-9);
+        assert.ok(fit.left+l*s>0 && fit.top+t*s>0);
+        assert.ok(fit.left+r*s<w && fit.top+b*s<h);
+      }
     }
   }
+});
+
+test("projected still uses the same optical center and vertical limits as the orbit view", () => {
+  const image = {width:1344,height:820,bounds:[165,206,1110,670]};
+  const fit = fitPhoto(image,1100,476,{source:"catalog-1",x:0,y:0,scale:1},true);
+  assert.ok(Math.abs(fit.left+fit.width/2-550)<.01);
+  assert.ok(Math.abs(fit.top+fit.height/2-238)<.01);
+  assert.ok(Math.abs(fit.top+670*fit.height/820-476*.95)<.01);
 });

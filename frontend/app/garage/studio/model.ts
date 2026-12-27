@@ -4,6 +4,22 @@ import {
 } from "three";
 import type { Finish, Paint, ViewerAsset } from "./types";
 
+// Used by both the live studio and the offline transparent WebP renderer.
+export const showroom = {
+  fov: 23, blur: .025, ambient: .58,
+  lights: [
+    { position: [3, 6, 4], color: 0xfff5ed, power: 1.02 },
+    { position: [-4, 3, -3], color: 0xd8e5ff, power: 1.45 },
+    { position: [5, 2, -4], color: 0xe4edff, power: .48 },
+  ],
+} as const;
+
+export function showroomEye(asset: ViewerAsset, height: number) {
+  const target = new Vector3(...(asset.cameraTarget ?? [0, height * .49, 0]));
+  const eye = asset.cameraPosition ? new Vector3(...asset.cameraPosition).sub(target) : undefined;
+  return { target, eye, direction: (eye?.clone() ?? new Vector3(...asset.camera)).normalize() };
+}
+
 const finishes: Record<Finish, { roughness: number; metalness: number; clearcoat: number; clearcoatRoughness: number }> = {
   glossy: { roughness: 0.29, metalness: 0.19, clearcoat: 0.75, clearcoatRoughness: 0.16 },
   metallic: { roughness: 0.32, metalness: 0.72, clearcoat: 0.56, clearcoatRoughness: 0.2 },
@@ -69,6 +85,7 @@ export function prepareVehicle(source: Object3D, asset: ViewerAsset) {
   const center = bounds.getCenter(new Vector3());
   model.scale.setScalar(scale);
   model.position.set(-center.x, -floor, -center.z).multiplyScalar(scale).add(origin);
+  model.position.y += asset.groundOffset ?? 0;
   model.updateMatrixWorld();
   const canToggle = asset.capabilities.includes("m_performance");
   const canPaint = asset.capabilities.includes("paint") && body.size > 0 && !missing.size
@@ -94,6 +111,30 @@ export function prepareVehicle(source: Object3D, asset: ViewerAsset) {
 }
 
 export type VehicleInstance = ReturnType<typeof prepareVehicle>;
+
+// The offline renderer and the interactive showroom use the same perspective.
+// Vary focal length across displays instead of moving the near wheel toward the lens.
+export const SHOWROOM_DISTANCE = 9;
+
+export function projectedBounds(instance: VehicleInstance, direction: Vector3, target: Vector3) {
+  const right = new Vector3().crossVectors(new Vector3(0,1,0), direction).normalize();
+  const up = new Vector3().crossVectors(direction, right);
+  const point = new Vector3();
+  let left = Infinity, rightEdge = -Infinity, halfHeight = 0;
+  instance.model.traverseVisible(node => {
+    if (!(node instanceof Mesh)) return;
+    const positions = node.geometry.attributes.position;
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions,i).applyMatrix4(node.matrixWorld).sub(target);
+      const depth = SHOWROOM_DISTANCE - point.dot(direction);
+      const x = point.dot(right) / depth;
+      left = Math.min(left,x);
+      rightEdge = Math.max(rightEdge,x);
+      halfHeight = Math.max(halfHeight,Math.abs(point.dot(up))/depth);
+    }
+  });
+  return { left, right: rightEdge, halfHeight };
+}
 
 // Each GLTFLoader parse owns its resources. Only immutable HTTP responses are cached.
 export function releaseSource(source: Object3D) {

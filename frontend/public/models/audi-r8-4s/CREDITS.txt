@@ -1,0 +1,9 @@
+Audi R8 V10 TFSI 2016 by arthurlondais (https://sketchfab.com/arthurlondais)
+https://sketchfab.com/3d-models/d9210cbde65543b2b67b708ad5d7218f
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-008/d9210cbde65543b2b67b708ad5d7218f.glb
+Acquired 2026-12-23 as GLB. Artist work in progress, simplified cockpit and missing exterior mirrors.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 917099ee33b826fd05db58a7f8071bcad7358d0d3da66ff0c8e5c292c418cb4a
+Studio SHA-256 d1cb9f7156b4879a95866c209a8dd12b9f93c6fd5a002f32f0df928ab0e8cac7

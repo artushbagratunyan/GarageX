@@ -194,3 +194,131 @@ https://commons.wikimedia.org/wiki/File:Honda_Civic_Type-R_For_Guangzhou_Interna
 /catalog/honda-civic-fk8-2019-320.webp • 2019 Honda Civic Type R.jpg
 Calreyn88 • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0
 https://commons.wikimedia.org/wiki/File:2019_Honda_Civic_Type_R.jpg
+
+
+Additional Wave 5 studio assets
+The transparent cutouts retain the original photo licenses and attributions above.
+GarageX prepared alpha masks, scaled web previews, thumbnail crops and studio composites.
+Model stills, paint changes and plate projections are adaptations of the credited originals.
+Original GarageX studies are approximate exterior designs. Their source links document dimensions.
+
+/models/gt-r-r35/studio.glb
+Nissan GT-R 2008 red by TGRRRR (https://sketchfab.com/Tgrrrr)
+https://sketchfab.com/3d-models/c8cd27c3c8cf4e2d86da031f1e98f8c8
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-010/c8cd27c3c8cf4e2d86da031f1e98f8c8.glb
+Acquired 2026-12-23 as GLB. 2008 artist model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 30b44d970d500b665ae638ca93122df6edb763c76281c754b6fab43565d9e721
+Studio SHA-256 f51d87015ab64deb116daa3e3e75ca1b63b498747ca88b47dce20efa9796df50
+
+
+/models/audi-r8-4s/studio.glb
+Audi R8 V10 TFSI 2016 by arthurlondais (https://sketchfab.com/arthurlondais)
+https://sketchfab.com/3d-models/d9210cbde65543b2b67b708ad5d7218f
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-008/d9210cbde65543b2b67b708ad5d7218f.glb
+Acquired 2026-12-23 as GLB. Artist work in progress, simplified cockpit and missing exterior mirrors.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 917099ee33b826fd05db58a7f8071bcad7358d0d3da66ff0c8e5c292c418cb4a
+Studio SHA-256 d1cb9f7156b4879a95866c209a8dd12b9f93c6fd5a002f32f0df928ab0e8cac7
+
+
+/models/rs6-c8/studio.glb
+Audi RS 6  .fbx by Mehmet Akif ÇAKIR (https://sketchfab.com/AWMehmet52)
+https://sketchfab.com/3d-models/e56f674a5a754db1a54548d3b75848f5
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-055/e56f674a5a754db1a54548d3b75848f5.glb
+Acquired 2026-12-23 as GLB. RS6 Avant exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 67e83bde766ff0fa1092ab11f09c7ab4a48c5233265c31ce3b7d01da96c56181
+Studio SHA-256 0c1ede97c2f1b15e0ad65fc7dcb06943ce6a3a44d587cedf6a3ca6f388a3dd32
+
+
+/models/gr-supra-a90/studio.glb
+Toyota GR Supra by 3dmodels.cars (formerly Daewoo123) (https://sketchfab.com/3dcarsmodels)
+https://sketchfab.com/3d-models/86f609515557438e93bd3c6145ef99ca
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-060/86f609515557438e93bd3c6145ef99ca.glb
+Acquired 2026-12-23 as GLB. GR Supra exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 66d783670fd31ff8ac98d650327a503637ec2e6ee58bc7ec81203eade5e7e6ac
+Studio SHA-256 a5ff536819dd0e231d5ca15a6c2294b078a2e4da1d08eae738bea2773b1badd9
+
+
+/models/supra-a80/studio.glb
+Toyota Supra Mk4 by ironknight130302 (https://sketchfab.com/ironknight130302)
+https://sketchfab.com/3d-models/7bb418cfb0b0415d9088bbe0e1599335
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-053/7bb418cfb0b0415d9088bbe0e1599335.glb
+Acquired 2026-12-23 as GLB. Modified Supra with aftermarket skirt, wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 f38f916a39e8206c4a729d5631e0ebc5f6d566261cecd7190094640c16fd0757
+Studio SHA-256 45002881a4273390ca3edb7ae6d2e3cf08a361149a3b9f6ded8703488107fb84
+
+
+/models/lc-500/studio.glb
+Lexus LC-500 by Socksthecat (https://sketchfab.com/Socksthecat)
+https://sketchfab.com/3d-models/3f6118da005a457a9ce6d737e5d1e37d
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-059/3f6118da005a457a9ce6d737e5d1e37d.glb
+Acquired 2026-12-23 as GLB. Modified LC with lowered suspension, aftermarket wheels and spoiler.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 52ba5acdeac32bd7c80c5959bcd5f85d778c0d4ce4182a18066cd72734a8c0f1
+Studio SHA-256 7b77bfd19c39933ea02bc35e35efeb5c316f7603e582041820dbdc9515009a48
+
+
+/models/e-class-w212/studio.glb
+Mercedes E Class W212 by Peter_D (https://sketchfab.com/better_peter)
+https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-132/119c5e10733142b197aa53b86f6aeb04.glb
+Acquired 2026-12-24 as GLB. Facelift W212 exterior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 8ed00a65ea18726c512ab2b24c9149fb497bc8ff176f418a341c1d7f1b2fad0e
+Studio SHA-256 cfa91901b486d2b929aff30108886b2dea3ad4a46c680b3ced7cbc36b514ee5b
+
+
+/models/e-class-w124/studio.glb and /models/e-class-w124/detailed.glb
+Mercedes-Benz E-class W124 (unfinished) by OverLord (https://sketchfab.com/San.Dro)
+https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-114/4b468dbe4b6d4ca994bc7066b90781e2.glb
+Acquired 2026-12-24 as GLB. Unfinished artist exterior, simplified doors and glazing.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 1c938900f43e9ea7faf23ea2d187283d023405a9ac642dea05a8af59e91bc7fc
+Studio SHA-256 622d6921d72fb9da0868391ab11e55f484ed09befe59344a510ab21ecef7d4d6
+GarageX derivative adds door seals, window surrounds, handles, glazing, wheel arch trim, seats and dashboard.
+Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
+
+
+/models/m3-e46/studio.glb
+BMW M3 E46 by Márcio Meireles (https://sketchfab.com/marciomeireles)
+https://sketchfab.com/3d-models/f1b00ff37d504629b10031da32bc7497
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-119/f1b00ff37d504629b10031da32bc7497.glb
+Acquired 2026-12-24 as GLB. E46 M3 coupe only, simple interior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 6c4a9cb801f74323a1b8f4d0532da7359765b8e25b9f63e8f04672f1862fb7c0
+Studio SHA-256 bb7af6a631e5b2b38a6ea76f49e944a5ea162c7356c5e2d60cbfec87077eeedd
+
+
+/models/model-3-pre-highland/studio.glb
+Tesla Model 3 (FREE TO USE) by itsvipergfx (https://sketchfab.com/itsvipergfx)
+https://sketchfab.com/3d-models/91cc094d0d80402480445d70f3a53580
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-105/91cc094d0d80402480445d70f3a53580.glb
+Acquired 2026-12-26 as GLB. Pre-Highland Model 3 exterior, published in 2020. Simplified seams, wheels, cabin and lighting. Used as an exterior reference for the 2021 model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 081122f62ccfd03c4068fd64b2b3f15bbb7932b6f1d3351335db6db39dc0a3be
+Studio SHA-256 0509beab71d1c84c28a94a0fd6493dcabe9d13c54baa63caffb8c0c1c7b3b5ad

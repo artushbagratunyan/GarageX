@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "previews": "node tools/sync-previews.mjs",
+    "predev": "node tools/sync-previews.mjs",
+    "prebuild": "node tools/sync-previews.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

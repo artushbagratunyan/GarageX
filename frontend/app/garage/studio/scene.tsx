@@ -5,18 +5,22 @@ import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, MathUtils, Mesh,
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { addReflection } from "./floor";
+import { showroomScale } from "./photo-geometry";
 import { drawPlate, type Plate } from "./plate";
-import type { VehicleInstance } from "./model";
+import { projectedBounds, showroom, showroomEye, SHOWROOM_DISTANCE, type VehicleInstance } from "./model";
 import type { Paint, ViewerAsset } from "./types";
 
 const angles = {
   front: [0, .095, 1], rear: [0, .095, -1],
   left: [1, .085, 0], right: [-1, .085, 0], quarter: [1, .18, .92],
+  backQuarter: [1, .18, -.92],
 } as const;
-export type View = keyof typeof angles;
+export type View = keyof typeof angles | "default";
 export type Commands = { view: (side: View) => void; reset: () => void; zoom: (closer: boolean) => void; orbit: (angle: number) => void };
 
-function GarageEnvironment({ compact, instance }: { compact: boolean; instance: VehicleInstance }) {
+function GarageEnvironment({ compact, instance, lighting = 1 }: {
+  compact: boolean; instance: VehicleInstance; lighting?: number;
+}) {
   const { origin, size } = instance;
   const length = Math.max(size.x, size.z);
   const { get, gl, camera } = useThree();
@@ -24,31 +28,32 @@ function GarageEnvironment({ compact, instance }: { compact: boolean; instance: 
     const scene = get().scene;
     const room = new RoomEnvironment();
     const pmrem = new PMREMGenerator(gl);
-    const target = pmrem.fromScene(room, 0.025);
+    const target = pmrem.fromScene(room, showroom.blur);
     scene.environment = target.texture;
-    scene.environmentIntensity = 0.58;
+    scene.environmentIntensity = showroom.ambient * lighting;
     room.dispose();
     pmrem.dispose();
     return () => { scene.environment = null; target.dispose(); };
-  }, [gl, get]);
+  }, [gl, get, lighting]);
   useLayoutEffect(() => {
     if (!compact && gl.extensions.has("EXT_color_buffer_float")) return addReflection(get().scene, camera, origin, length);
   }, [get, camera, gl, compact, origin, length]);
   return <>
-    <directionalLight position={[3, 6, 4]} color="#fff5ed" intensity={1.02} />
-    <directionalLight position={[-4, 3, -3]} color="#d8e5ff" intensity={1.45} />
-    <directionalLight position={[5, 2, -4]} color="#e4edff" intensity={.48} />
+    {showroom.lights.map(light => <directionalLight key={light.color} position={[...light.position]}
+      color={light.color} intensity={light.power * lighting} />)}
     <ContactShadows position={[origin.x, origin.y - .001, origin.z]} scale={length * 1.5} resolution={compact ? 256 : 512}
       opacity={0.9} blur={1.22} far={length * .22} frames={1} />
   </>;
 }
 
 type SceneProps = {
+  matchedRender: boolean;
   instance: VehicleInstance;
   asset: ViewerAsset;
   paint: Paint;
   plate?: Plate;
   reduced: boolean;
+  still?: RefObject<HTMLCanvasElement | null>;
   commands: RefObject<Commands | null>;
 };
 
@@ -145,7 +150,17 @@ function fit(instance: VehicleInstance, direction: Vector3, target: Vector3, asp
   return Math.max(distance, safe);
 }
 
-export function VehicleScene({ instance, asset, paint, plate, reduced, commands: commandsRef }: SceneProps) {
+function copyFrame(source: HTMLCanvasElement, output: HTMLCanvasElement) {
+  if (output.width !== source.width) output.width = source.width;
+  if (output.height !== source.height) output.height = source.height;
+  const context = output.getContext("2d");
+  if (!context) return;
+  context.globalCompositeOperation = "copy";
+  context.drawImage(source, 0, 0);
+  output.dataset.ready = "true";
+}
+
+export function VehicleScene({ instance, asset, matchedRender, paint, plate, reduced, commands: commandsRef, still }: SceneProps) {
   const { get, size, gl, invalidate } = useThree();
   const orbit = useRef<OrbitControls | null>(null);
   const previous = useRef<{ instance: VehicleInstance; offset: Vector3 } | null>(null);
@@ -160,26 +175,29 @@ export function VehicleScene({ instance, asset, paint, plate, reduced, commands:
     const camera = get().camera;
     if (!(camera instanceof PerspectiveCamera)) return;
     const { x, y, z } = instance.size;
-    const target = asset.cameraTarget ? new Vector3(...asset.cameraTarget) : new Vector3(0, y * .49, 0);
+    const { target, eye, direction } = showroomEye(asset, y);
     const radius = Math.hypot(x / 2 + Math.abs(target.x), Math.max(y - target.y, target.y), z / 2 + Math.abs(target.z));
     const tangent = Math.tan(MathUtils.degToRad(camera.fov / 2));
     const controls = new OrbitControls(camera, gl.domElement);
     orbit.current = controls;
     controls.target.copy(target).add(instance.origin);
-    const eye = asset.cameraPosition ? new Vector3(...asset.cameraPosition).sub(target) : undefined;
-    const direction = (eye?.clone() ?? new Vector3(...asset.camera)).normalize();
+    const aspect = size.width / size.height;
+    const match = !eye && matchedRender && radius * 1.3 < SHOWROOM_DISTANCE;
+    const bounds = match ? projectedBounds(instance,direction,controls.target) : undefined;
+    const zoom = bounds ? showroomScale(2*tangent*aspect,2*tangent,bounds.left,bounds.right,bounds.halfHeight) : 1;
+    camera.zoom = zoom;
     function fitted(axis: Vector3) {
-      return Math.max(radius * 1.3, fit(instance, axis, controls.target, size.width / size.height, tangent));
+      return Math.max(radius * 1.3, fit(instance, axis, controls.target, aspect, tangent / zoom));
     }
-    const distance = Math.max(eye?.length() ?? 0, fitted(direction));
+    const distance = match ? SHOWROOM_DISTANCE : Math.max(eye?.length() ?? 0, fitted(direction));
     camera.near = Math.min(.05, radius * .04);
     camera.far = Math.max(240, distance * 4);
     camera.updateProjectionMatrix();
     controls.enablePan = false;
     controls.enableDamping = !reduced;
     controls.dampingFactor = 0.13;
-    controls.minDistance = radius * 1.15;
-    controls.maxDistance = distance * 3;
+    controls.minDistance = Math.max(radius * 1.15, distance / (asset.maxZoom ?? 6));
+    controls.maxDistance = distance / (asset.minZoom ?? 1 / 3);
     controls.minPolarAngle = 0.24;
     controls.maxPolarAngle = Math.PI / 2 - 0.025;
     controls.rotateSpeed = 0.68;
@@ -202,6 +220,7 @@ export function VehicleScene({ instance, asset, paint, plate, reduced, commands:
     commandsRef.current = {
       reset: () => place(direction, distance),
       view: side => {
+        if (side === "default") return place(direction, distance);
         const axis = new Vector3(...angles[side]).normalize();
         place(axis, fitted(axis));
       },
@@ -217,16 +236,32 @@ export function VehicleScene({ instance, asset, paint, plate, reduced, commands:
       orbit.current = null;
       commandsRef.current = null;
     };
-  }, [get, instance, asset, commandsRef, gl, invalidate, reduced, size.width, size.height]);
+  }, [get, instance, asset, matchedRender, commandsRef, gl, invalidate, reduced, size.width, size.height]);
+
+  useLayoutEffect(() => {
+    if (orbit.current) orbit.current.enabled = !still;
+    invalidate();
+  }, [still, invalidate, size.width, size.height, reduced, instance]);
 
   useFrame((_, delta) => {
-    if (!orbit.current) return;
+    if (!orbit.current || still) return;
     orbit.current.update(Math.min(delta, 0.05));
   });
 
+  // Copy before the browser discards the drawing buffer. Repaint on demand
+  // (e.g. a viewport change or confirmed plate), never into shared caches.
+  useFrame(({ scene, camera }) => {
+    gl.render(scene, camera);
+    const output = still?.current;
+    if (!output) return;
+    copyFrame(gl.domElement, output);
+  }, 1);
+
   return <>
-    <GarageEnvironment compact={compact} instance={instance} />
+    <GarageEnvironment compact={compact} instance={instance} lighting={asset.lighting} />
     <primitive object={instance.model} dispose={null} />
-    {plate?.plate_country && plate.plate_text && <group position={instance.origin}><MountedPlates asset={asset} plate={plate} /></group>}
+    {plate?.plate_country && plate.plate_text && <group position={instance.origin}>
+      <group position-y={asset.groundOffset ?? 0}><MountedPlates asset={asset} plate={plate} /></group>
+    </group>}
   </>;
 }

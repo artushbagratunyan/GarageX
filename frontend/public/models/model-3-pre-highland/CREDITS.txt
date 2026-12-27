@@ -1,0 +1,9 @@
+Tesla Model 3 (FREE TO USE) by itsvipergfx (https://sketchfab.com/itsvipergfx)
+https://sketchfab.com/3d-models/91cc094d0d80402480445d70f3a53580
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-105/91cc094d0d80402480445d70f3a53580.glb
+Acquired 2026-12-26 as GLB. Pre-Highland Model 3 exterior, published in 2020. Simplified seams, wheels, cabin and lighting. Used as an exterior reference for the 2021 model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 081122f62ccfd03c4068fd64b2b3f15bbb7932b6f1d3351335db6db39dc0a3be
+Studio SHA-256 0509beab71d1c84c28a94a0fd6493dcabe9d13c54baa63caffb8c0c1c7b3b5ad

@@ -8,7 +8,7 @@ Follow [Windows or Compose startup](../README.md) with the existing environment.
 
 Use **Choose from catalog** to search for a model, engine or year. Select a card or narrow the filters in order. Single matches fill in automatically. Save the vehicle, then use **Active vehicle** to switch between your cars. **Edit vehicle** changes the variant or personal details.
 
-The 2021 BMW M4 Competition opens in 3D. Choose **Customize** and save a finish to the selected garage record. Other catalog rows have a separately labeled **3D demo** for temporary experiments. Uploaded cars retain their private cutouts. See the [studio guide](wave-4-3d-vehicles.md) for controls and asset limits.
+The 2021 BMW M4 Competition opens in 3D. Choose **Customize** and save a finish to the selected garage record. Catalog badges separate licensed 3D models, approximate 3D prototypes and 2D cutouts. Vehicles without a matching model stay in 2D. Uploaded cars retain their private cutouts. See the [studio guide](wave-4-3d-vehicles.md) for controls and the [inventory](wave5-vehicle-assets.md) for asset limits.
 
 ## Framing and plates
 

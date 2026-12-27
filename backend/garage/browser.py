@@ -63,6 +63,22 @@ class GarageBrowser(GarageBrowserBase):
         search.fill("missing variant")
         page.get_by_text("No matching vehicles.").wait_for()
         self.click("Clear search")
+        for term, make_prefix in (("por", "Porsche"), ("bm", "BMW"), ("mer", "Mercedes-Benz"),
+                                  ("e39", "BMW"), ("w211", "Mercedes-Benz")):
+            search.fill(term)
+            expect(page.locator(".catalog-card").first).to_contain_text(make_prefix)
+        for term, count in (("fk8", 3), ("gr86", 2), ("brz", 2)):
+            search.fill(term)
+            expect(page.locator(".catalog-card")).to_have_count(1)
+            selector = page.locator(".catalog-group select")
+            expect(selector.locator("option")).to_have_count(count)
+            selector.select_option(index=1)
+            self.assertEqual(selector.evaluate("s=>s.selectedIndex"), 1)
+        for term, expected in (("Li Xiang", "L7"), ("Li Auto", "L7"), ("Golf 4", "2001"),
+                               ("Golf 8", "2021"), ("Avante", "Elantra")):
+            search.fill(term)
+            expect(page.locator(".catalog-card")).to_have_count(1)
+            expect(page.locator(".catalog-card")).to_contain_text(expected)
         search.fill("civic 2018 306")
         self.check_layout("catalog-search")
         page.locator(".catalog-card").click()

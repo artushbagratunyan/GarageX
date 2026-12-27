@@ -12,15 +12,20 @@ from django.core.validators import URLValidator
 DIRECTORY = Path(__file__).parent
 REFERENCES = json.loads((DIRECTORY / "references.json").read_text(encoding="utf-8"))
 ASSETS = {}
-for entry in json.loads((DIRECTORY / "studio_assets.json").read_text(encoding="utf-8")):
+STUDIES = json.loads((DIRECTORY / "studies.json").read_text(encoding="utf-8"))
+RENDERS = json.loads((DIRECTORY / "renders.json").read_text(encoding="utf-8"))
+for entry in json.loads((DIRECTORY / "studio_assets.json").read_text(encoding="utf-8")) + STUDIES:
     for variant_code in entry.pop("codes"):
+        if variant_code in ASSETS:
+            raise ValueError(f"Duplicate model mapping for {variant_code}")
         ASSETS[variant_code] = {"id": variant_code, **entry}
 M4 = ASSETS["bmw-m4-g82-2021-competition"]
 
 
 REQUIRED = {"id", "path", "scale", "rotation", "camera", "original", "groups",
             "attachments", "capabilities", "credit"}
-OPTIONAL = {"position", "ground", "cameraTarget", "cameraPosition", "available"}
+OPTIONAL = {"position", "ground", "cameraTarget", "cameraPosition", "available",
+            "version", "groundOffset", "fov", "minZoom", "maxZoom", "lighting", "prototype", "unfinished"}
 
 
 def validate_asset(asset, code=None):
@@ -41,11 +46,21 @@ def validate_asset(asset, code=None):
         return
     require(isinstance(asset, dict) and REQUIRED <= asset.keys() <= REQUIRED | OPTIONAL, "keys")
     require(isinstance(asset.get("available", True), bool), "available")
+    require(isinstance(asset.get("prototype", False), bool), "prototype")
+    require(isinstance(asset.get("unfinished", False), bool), "unfinished")
     require(label(asset["id"]) and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", asset["id"]), "id")
     require(label(asset["path"]) and re.fullmatch(
         r"/models/(?:[\w-]+/)+[\w-]+\.(?:glb|gltf)", asset["path"]
     ), "path")
     require(type(asset["scale"]) in (int, float) and 0.1 <= asset["scale"] <= 10, "scale")
+    for key, low, high in (
+        ("groundOffset", -.03, .03), ("fov", 15, 55), ("minZoom", .25, 1),
+        ("maxZoom", 1, 6), ("lighting", .4, 1.6),
+    ):
+        if key in asset:
+            require(type(asset[key]) in (int, float) and low <= asset[key] <= high, key)
+    if "version" in asset:
+        require(label(asset["version"]) and re.fullmatch(r"[\w.-]{1,48}", asset["version"]), "version")
     if code is not None:
         for field in ("path", "id"):
             owners = {owner for owner, entry in ASSETS.items()
@@ -54,7 +69,8 @@ def validate_asset(asset, code=None):
     require(vector(asset["rotation"]), "rotation")
     require(vector(asset.get("position", [0, 0, 0])), "position")
     require(asset.get("ground", "bounds") in ("wheels", "bounds"), "ground")
-    require(vector(asset["camera"]) and any(asset["camera"]), "camera")
+    require(vector(asset["camera"]) and asset["camera"][1] >= 0
+            and (asset["camera"][0] or asset["camera"][2]), "camera")
     target = asset.get("cameraTarget")
     if "cameraTarget" in asset:
         require(vector(target) and 0 <= target[1] <= 4.8 * asset["scale"]
@@ -86,7 +102,8 @@ def validate_asset(asset, code=None):
         require(asset["groups"].get("graphics") == M4["groups"]["graphics"], "groups.graphics")
     require(isinstance(asset["attachments"], dict), "attachments")
     for name, point in asset["attachments"].items():
-        require(isinstance(point, dict) and label(point.get("node"))
+        require(isinstance(point, dict) and point.keys() <= {"node", "position", "rotation", "scale"}
+                and label(point.get("node"))
                 and vector(point.get("position")) and vector(point.get("rotation")), "attachments")
         require(type(point.get("scale", 1)) in (int, float) and 0.1 <= point.get("scale", 1) <= 10,
                 "attachment scale")
@@ -103,10 +120,11 @@ def validate_asset(asset, code=None):
 def asset_for(variant):
     if not variant:
         return None
-    if variant.asset_config is None:
-        return ASSETS.get(variant.code)
+    config = variant.asset_config if variant.asset_config is not None else ASSETS.get(variant.code)
+    if config is None:
+        return None
     try:
-        validate_asset(variant.asset_config, variant.code)
+        validate_asset(config, variant.code)
     except ValidationError:
         return None
-    return variant.asset_config if variant.asset_config.get("available", True) else None
+    return config if config.get("available", True) else None

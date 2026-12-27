@@ -4,13 +4,17 @@
 
 A digital garage for visual customization, verified vehicle specifications, maintenance and ownership costs.
 
-## Wave 4
+## Wave 5.5 studio preview
+
+The BMW M4 G82 is the visual benchmark. After the model loads, **2D image** freezes the current view with its paint, finish, graphics and confirmed plates. **3D view** restores the orbit. Only **Save customization** persists paint. If WebGL or the asset fails, GarageX can still show the original transparent preview. Private snapshots stay in the active page's memory. See the [visual review](docs/vehicle-visual-qa.md).
+
+Search by manufacturer, model, generation or technical details. Prefix matches rank first. The FK8 Civic, BRZ and GR86 cards have variant selectors. Choose the year, engine and transmission before selecting the card. The W124 and R8 are labeled unfinished. The original studies remain prototypes.
 
 In [My Garage](http://127.0.0.1:3000/garage), add the **2021 BMW M4 Competition** from the catalog. It opens in a stationary three-quarter view. Choose **Customize** to compare twelve paint swatches or a custom HEX color, select a glossy, metallic or matte finish and save to that garage vehicle. Use the image view at any time.
 
 Wave 4.5 adds **Edit plate → Confirm plate**, calibrated BMW front and rear plates, image framing and perspective placement on private cutouts. Run the database migrations before starting an upgraded checkout. See [framing and plate controls](docs/GARAGE.md#framing-and-plates) and [coverage by asset](docs/vehicle-assets.md#plate-mounts-and-image-coverage).
 
-Search the 34 catalog combinations across 17 brands by name, year, engine or `3D`. Alternatively select Brand → Model → Generation → Year → Engine and confirm any remaining choices. Only the M4 G82 has a matching 3D model. Other catalog vehicles offer an optional demonstration coupe with temporary paint. Existing photographs and private cutouts remain available. See the [Wave 4 guide](docs/wave-4-3d-vehicles.md), [catalog sources](docs/CATALOG.md) and [asset credit and installation instructions](docs/vehicle-assets.md).
+Search 59 catalog combinations across 21 brands by name, year, engine, `3D`, `prototype` or `2D`. Alternatively select Brand → Model → Generation → Year → Engine and confirm the trim and body. Nineteen combinations use 17 licensed artist models. Another 22 have approximate GarageX exterior prototypes. The other 18 have temporary 2D previews. All have transparent studio images. Private cutouts remain available. See the [inventory and accuracy limits](docs/wave5-vehicle-assets.md), [Armenian market backlog](docs/wave5-armenia-catalog.md), [catalog sources](docs/CATALOG.md) and [asset installation instructions](docs/vehicle-assets.md).
 
 Authorized staff can manage variants and their local GLB or glTF manifests at [Django admin](http://127.0.0.1:8000/admin/). For a first local administrator, run `backend\.venv\Scripts\python.exe backend\manage.py createsuperuser` interactively. Administration is optional for normal garage use.
 
@@ -146,7 +150,7 @@ Keep PostgreSQL running and stop the normal Django server on port 8000. Start th
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-browser.txt
-backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser garage.browser garage.studio_browser customization.browser customization.plate_browser
+backend\.venv\Scripts\python.exe backend\manage.py test accounts.browser garage.browser garage.studio_browser customization.browser customization.plate_browser vehicles.browser
 # Optional Firefox pass
 backend\.venv\Scripts\python.exe -m playwright install firefox
 $env:GARAGEX_BROWSER = "firefox"
@@ -154,6 +158,22 @@ backend\.venv\Scripts\python.exe backend\manage.py test garage.browser
 Remove-Item Env:GARAGEX_BROWSER
 ```
 
+To capture review evidence, set `$env:GARAGEX_GARAGE_SCREENSHOTS = "1"` before the browser suite. Generate the local gallery afterwards with `node frontend/tools/studio-review.mjs --refresh`. A single group can be repeated with `backend\.venv\Scripts\python.exe backend\manage.py test vehicles.browser.CatalogStudio.test_batch_01`. Choose 01 through 10, and use fresh captures whenever the build changes.
+
 The suite launches a headless browser and a Django live server backed by a separate test database. It uses the in-memory test mailbox. Do not run it concurrently with the backend unit tests, which share the same test database name.
+
+### Development GLB loading regression
+
+React replays effects in development. Test this separately from the optimized build. Keep PostgreSQL running and leave port 8000 free for Django's test server. Run `npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3015` with the normal local API URL on port 8000. From another PowerShell window at the repository root, run the following after installing the browser requirements.
+
+```powershell
+$env:GARAGEX_FRONTEND_PORT = "3015"
+$env:GARAGEX_EXPECT_STRICT_REPLAY = "1"
+backend\.venv\Scripts\python.exe backend\manage.py test customization.browser.ModelLoadingBrowser customization.browser.StudioBrowser.test_private_snapshot_preserves_orbit_and_interrupts_loading
+```
+
+Chrome is the default. To check Firefox, install the Playwright browser with `backend\.venv\Scripts\python.exe -m playwright install firefox`, set `$env:GARAGEX_BROWSER = "firefox"` and repeat the test command. Use a fresh shell for the normal production suite. It runs the same loading checks without expecting the development-only replay.
+
+The viewer defers the first load until the effect survives its initial cleanup. This prevents a new Three.js loader from sharing an already aborted URL request. Keep the cancellation of real in-flight requests on unmount. The regression observes both the effect lifecycle and the actual fetch signals for the M4, W124, W211 and E39.
 
 See [roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [security](docs/SECURITY.md) and [landing page imagery](docs/ASSETS.md).

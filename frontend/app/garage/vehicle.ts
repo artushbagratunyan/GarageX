@@ -4,10 +4,19 @@ import type { Studio, Plate } from "./studio/plate";
 
 export const identity = ["make", "model", "year", "generation", "engine", "fuel", "transmission"] as const;
 export type Specs = Record<Exclude<typeof identity[number], "year">, string> & { year: number | null };
-export const variantFields = ["make", "model", "generation", "year", "engine", "body_type", "trim", "fuel", "transmission", "drivetrain"] as const;
+export const variantFields = ["make", "model", "generation", "year", "engine", "trim", "body_type", "fuel", "transmission", "drivetrain"] as const;
 export type Variant = Specs & {
   id: number; code: string; image: string; source: string;
   body_type: string; trim: string; drivetrain: string;
+  studio_preview?: {image: string; mount?: [number,number][]; version?: string; revision?: string} | null;
+  performance?: {
+    source: string; power_hp?: number; torque_nm?: number; torque_lb_ft?: number;
+    displacement_cc?: number; zero_to_100_kmh_s?: number; zero_to_60_mph_s?: number;
+    top_speed_kmh?: number; weight_kg?: number;
+    engine_kw?: number; motor_kw?: number; system_kw?: number; battery_kwh?: number;
+    range_km?: number; range_cycle?: string; kwh_per_100_km?: number; ac_kw?: number; dc_kw?: number;
+    connector?: string; length_mm?: number; width_mm?: number; height_mm?: number; wheelbase_mm?: number;
+  } | null;
   asset: VehicleAsset | null;
   image_credit?: { author: string; source: string; license: string; license_url: string } | null;
 };

@@ -5,6 +5,14 @@ export type Vector = [number, number, number];
 export type VehicleAsset = {
   id: string;
   path: string;
+  version?: string;
+  prototype?: boolean;
+  unfinished?: boolean;
+  lighting?: number;
+  groundOffset?: number;
+  fov?: number;
+  minZoom?: number;
+  maxZoom?: number;
   scale: number;
   rotation: Vector;
   position?: Vector;

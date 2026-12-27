@@ -26,6 +26,39 @@ export const references: Record<string, Silhouette> = {
   },
 };
 
+// Clockwise normalized corners on the original, uncropped reference photos.
+// Use the path so a replacement image never inherits another photo's projection.
+export const photoMounts: Record<string, Point[]> = {
+  "/catalog/audi-r8-4s-2016.webp": [[0.8206,0.6467],[0.9294,0.6133],[0.9294,0.7],[0.8206,0.7333]],
+  "/catalog/audi-rs6-c8-2020.webp": [[0.7819,0.4346],[0.9034,0.4206],[0.9065,0.486],[0.785,0.5]],
+  "/catalog/audi-rs7-c8-2020.webp": [[0.7236,0.6682],[0.8944,0.6262],[0.8944,0.7009],[0.7236,0.7477]],
+  "/catalog/bmw-m3-g80-2021-competition.webp": [[0.7618,0.6821],[0.8941,0.6647],[0.8912,0.7399],[0.7588,0.7572]],
+  "/catalog/bmw-m5-f90-2018.webp": [[0.8382,0.6851],[0.9382,0.6409],[0.9353,0.7127],[0.8412,0.7569]],
+  "/catalog/chevrolet-corvette-c8-2020-stingray.webp": [[0.6702,0.6729],[0.7649,0.6589],[0.7684,0.7103],[0.6702,0.7243]],
+  "/catalog/dodge-challenger-iii-hellcat-2016.webp": [[0.6885,0.6121],[0.7944,0.5935],[0.7913,0.6542],[0.6854,0.6729]],
+  "/catalog/ford-mustang-vi-gt-2016.webp": [[0.8647,0.6424],[0.9353,0.6291],[0.9353,0.7152],[0.8647,0.7285]],
+  "/catalog/honda-civic-fk8-2018-320.webp": [[0.7882,0.7077],[0.9206,0.6667],[0.9206,0.7487],[0.7882,0.7897]],
+  "/catalog/honda-civic-fk8-2019-320.webp": [[0.1882,0.6378],[0.3529,0.6531],[0.3529,0.7347],[0.1882,0.7143]],
+  "/catalog/honda-civic-fl5-2023-329.webp": [[0.1,0.5864],[0.2235,0.6073],[0.2235,0.7068],[0.1,0.6911]],
+  "/catalog/hyundai-i30-iii-2018-n.webp": [[0.0794,0.6059],[0.1971,0.6353],[0.1971,0.7176],[0.0794,0.6882]],
+  "/catalog/kia-stinger-2018-gt.webp": [[0.1029,0.6069],[0.1647,0.6276],[0.1647,0.7448],[0.1029,0.7241]],
+  "/catalog/lamborghini-aventador-2012-lp700-4.webp": [[0.7509,0.6776],[0.8421,0.6636],[0.8386,0.715],[0.7474,0.7336]],
+  "/catalog/lamborghini-huracan-2015-lp610-4.webp": [[0.7676,0.7047],[0.9059,0.6632],[0.9059,0.7358],[0.7676,0.7824]],
+  "/catalog/lexus-lc-500-2018.webp": [[0.9,0.6075],[0.9588,0.5748],[0.9559,0.6262],[0.8971,0.6682]],
+  "/catalog/mercedes-amg-c63-w205-2016.webp": [[0.0824,0.6138],[0.1559,0.6614],[0.1559,0.7196],[0.0824,0.672]],
+  "/catalog/mercedes-amg-e63-w213-2018.webp": [[0.0912,0.6752],[0.2029,0.6815],[0.2029,0.7643],[0.0912,0.7516]],
+  "/catalog/mercedes-amg-gt-c190-2016.webp": [[0.0529,0.7261],[0.1559,0.7643],[0.1529,0.8471],[0.05,0.8089]],
+  "/catalog/nissan-gt-r-r35-2008.webp": [[0.0947,0.6776],[0.1789,0.6916],[0.1789,0.7664],[0.0947,0.7523]],
+  "/catalog/nissan-skyline-gt-r-r34-2000.webp": [[0.1265,0.7103],[0.1958,0.7523],[0.1958,0.8037],[0.1265,0.7617]],
+  "/catalog/porsche-911-992-gt3-rs-2023.webp": [[0.6656,0.5997],[0.7578,0.5965],[0.7563,0.6582],[0.6641,0.6614]],
+  "/catalog/porsche-911-992-turbo-s-2021.webp": [[0.7618,0.6199],[0.8824,0.5848],[0.8824,0.6667],[0.7618,0.7018]],
+  "/catalog/tesla-model-3-highland-2024.webp": [[0.7453,0.6963],[0.8975,0.6729],[0.8975,0.743],[0.7453,0.7664]],
+  "/catalog/toyota-camry-xv70-2018.webp": [[0.0735,0.6517],[0.1324,0.6629],[0.1324,0.7416],[0.0735,0.7303]],
+  "/catalog/toyota-gr-supra-a90-2019.webp": [[0.8125,0.6822],[0.9094,0.6682],[0.9094,0.7243],[0.8125,0.7383]],
+  "/catalog/toyota-supra-a80-1995.webp": [[0.5313,0.5467],[0.6188,0.5421],[0.6188,0.6168],[0.5313,0.6215]],
+  "/catalog/volkswagen-golf-viii-2021-gti.webp": [[0.1147,0.6158],[0.2676,0.6474],[0.2676,0.7211],[0.1147,0.6895]],
+};
+
 export type Geometry = {
   width: number; height: number; bounds: Silhouette["bounds"]; tires: Point[];
 };
@@ -73,14 +106,29 @@ export function tireContacts(base: Int32Array, left: number, right: number): Poi
   return [contact(lowest),contact(other)].sort((a,b) => a[0]-b[0]);
 }
 
+// Both the transparent render and the WebGL camera measure the silhouette
+// relative to the optical axis. Inputs may be pixels or camera-space slopes.
+export function showroomScale(width: number, height: number, left: number, right: number, halfHeight: number) {
+  return Math.min(width*.742/(right-left), width*.45/Math.max(-left,right), height*.45/halfHeight);
+}
+
 // Fit by visible alpha, then apply offsets within the remaining safe margins.
-export function fitPhoto(image: Geometry, width: number, height: number, frame: Studio) {
+export function fitPhoto(image: Geometry, width: number, height: number, frame: Studio, projected = false) {
   const [l,t,r,b] = image.bounds;
   const w = r-l, h = b-t;
-  const scale = Math.min(width*.94/w, height*.90/h, frame.scale*Math.min(width*.76/w,height*.85/h));
-  const dx = (width-w*scale)/2, dy = height-h*scale;
-  const top = Math.min(dy-height*.05, Math.max(height*.05, height*.91-h*scale));
+  // Renders retain the camera's optical center. Centering the alpha rectangle
+  // instead causes the bumper to jump sideways when leaving the orbit viewer.
+  const halfHeight = Math.max(image.height/2-t, b-image.height/2);
+  const base = projected ? showroomScale(width,height,l-image.width/2,r-image.width/2,halfHeight)
+    : Math.min(width*.76/w,height*.85/h);
+  const scale = Math.min(width*.94/w, height*.90/h, frame.scale*base);
+  const dx = width-w*scale, dy = height-h*scale;
+  const left = projected ? Math.max(width*.025,Math.min(dx-width*.025,width/2-(image.width/2-l)*scale)) : dx/2;
+  const top = projected ? Math.max(height*.05,Math.min(dy-height*.05,height/2-(image.height/2-t)*scale))
+    : frame.source.startsWith("catalog-") ? dy/2 :
+    Math.min(dy-height*.05, Math.max(height*.05, height*.91-h*scale));
+  const x = frame.x < 0 ? left + frame.x*(left-width*.025) : left + frame.x*(dx-width*.025-left);
   const y = frame.y < 0 ? top + frame.y*(top-height*.05) : top + frame.y*(dy-height*.05-top);
   return { width: image.width*scale, height: image.height*scale,
-    left: dx - l*scale + frame.x*(dx-width*.025), top: y - t*scale };
+    left: x - l*scale, top: y - t*scale };
 }

@@ -32,7 +32,7 @@ class VariantAdmin(admin.ModelAdmin):
     form = VariantForm
     fieldsets = (
         (None, {"fields": ("code", "make", "model", "year", "generation", "body_type", "trim",
-                            "drivetrain", "engine", "fuel", "transmission")}),
+                            "drivetrain", "engine", "fuel", "transmission", "performance")}),
         ("Reference image", {"fields": ("image", "source")}),
         ("3D model", {
             "fields": ("has_model", "asset_config"),
