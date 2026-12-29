@@ -1,8 +1,8 @@
 # GarageX project status
 
-**2026-12-28 · Wave 5.6 · Realistic 3D vehicle quality**
+**2026-12-30 · Wave 5.6 · exterior studies, camera controls and TRELLIS.2 feasibility**
 
-The user set a launch target of **January 22, 2027**. Waves 1 through 5.5 are merged into `dev`. Wave 5.6 has a documented baseline. No model changes have been made in this handoff. Read [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) before continuing.
+The first stable release target is **January 22, 2027**. Continue in the primary GarageX workspace on `feature/wave5-6-model-quality`. On December 30 the pre-change local and remote feature tip was `05cc7836f37f9a7e55c285a116efb7de57a66e6f` and GitHub `dev` matched the merge below. [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) cover the development rules and follow-up.
 
 ## Verified Git baseline
 
@@ -28,34 +28,36 @@ The [Wave 5](docs/wave5-progress.md) and [Wave 5.5](docs/wave5-5-progress.md) lo
 ## User direction and home-only work
 
 - Use the BMW M4 and Audi R8 as visual references. [DESIGN.md](DESIGN.md) names the M4 as the approved benchmark. The R8 remains flagged unfinished. Preserve that distinction during comparisons.
-- **Home computer only, reported by the user** — a premium Mercedes W211 was restored separately. Its files, provenance, license, modifications, compatibility and appearance have not been verified here. The repository still serves a GarageX prototype by default. No restoration is integrated in this revision.
-- Improve the W124 and E39 exteriors and evaluate the W140 S600 as a new candidate. Use free, appropriately licensed assets. Preserve Armenian plates and paint customization. Interior View is deferred and Wave 6 is outside this phase.
+- The restored W211 is linked to the existing E320 code in the local feature checkout. Keep the unfinished label. Confirm upstream geometry rights and exact trim before release. See [review notes](docs/wave5-6-e39-w211.md).
+- The [exterior checkpoint](docs/wave5-6-e39-w211.md) distinguishes the earlier E39 and W211 local work from the W124 trial. The [TRELLIS.2 study](docs/wave5-6-trellis.md) is independent of all registered assets. Keep its inputs, comparison gallery, model outputs and validation captures private. The generated vehicles failed visual review. Interior View and Wave 6 remain deferred.
 
 ## Repository inventory
 
-The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 26 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **59 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides. No database was queried.
+The following table reflects the primary local review setup. The shared catalog at the verified base has **19** artist codes across **17** binaries, **22** studies and **18** photo-only codes. Its E39 and W211 study files total 683,248 and 694,544 bytes respectively. The primary workspace already contained a bespoke E39 and a W211 restoration at the start of the TRELLIS.2 research. Neither should be inferred from the published code alone.
+
+The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 26 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **59 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides. A read-only local check found 59 catalog records. The pilot required no migration, account change, upload or catalog reimport.
 
 | Default coverage | Variant codes | Active GLBs |
 | --- | ---: | ---: |
-| [Artist models](backend/vehicles/studio_assets.json), including two unfinished | 19 | 17 |
-| [GarageX prototypes](backend/vehicles/studies.json) | 22 | 22 |
+| [Artist models](backend/vehicles/studio_assets.json), including three unfinished | 20 | 18 |
+| [GarageX prototypes](backend/vehicles/studies.json) | 21 | 21 |
 | Photo only | 18 | 0 |
 | Total | 59 | 39 |
 
-Three FK8 variants share one exterior. The 39 active binaries total 71,354,664 bytes. A 40th tracked GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
+Three FK8 variants share one exterior. The 39 active binaries total 83,179,724 bytes. A 40th local GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
 
-### Priority vehicles at the verified revision
+### Priority vehicles in this local checkout
 
-Vehicle links open the checked-in stock renders. Paths below are relative to [frontend/public/models](frontend/public/models). Versions are the first ten hexadecimal characters of each active GLB's SHA-256.
+Vehicle links open the local stock renders. Paths below are relative to [frontend/public/models](frontend/public/models). Versions are the first ten hexadecimal characters of each active GLB's SHA-256.
 
 | Vehicle and stable code | Active file and version | Evidence and limits |
 | --- | --- | --- |
 | [2021 BMW M4 Competition G82](frontend/public/studio/renders/bmw-m4-g82-2021-competition.webp) · `bmw-m4-g82-2021-competition` | `bmw-m4-g82/competition.glb` · `3b34dbb739` | Benchmark. Separate M Performance graphics. Saved paint uses the explicit ID `bmw-m4-g82-competition`. |
 | [2016 Audi R8 4S](frontend/public/studio/renders/audi-r8-4s-2016.webp) · `audi-r8-4s-2016` | `audi-r8-4s/studio.glb` · `d1cb9f7156` | Licensed, unfinished. Missing mirrors and simplified cockpit per [credits](frontend/public/models/audi-r8-4s/CREDITS.txt). |
-| [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `studies/mercedes-e-class-w211-2005-e320.glb` · `04e352a07d` | Prototype with simplified twin lamps and angular body panels. |
+| [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `mercedes-w211/restored.glb` - `61c69960f7` | Unfinished W211. Sport trim, upstream rights and E320 accuracy require review. |
 | [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `9e552a5ecd` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
-| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` · `a58ee0c08d` | Prototype with simplified grille, lamps, panel transitions and wheels. |
-| Mercedes S-Class W140 S600 | No code, model or preview | The market backlog lists the W140 family as planned. The specific S600 is a user proposal. |
+| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `7e44c3bbf3` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
+| Mercedes S-Class W140 S600 | No code, model or preview | An S600 photo trial yielded a distorted single-mesh exterior. No approved asset or verified exact market variant. |
 
 ## How the studio works
 
@@ -63,9 +65,14 @@ Vehicle links open the checked-in stock renders. Paths below are relative to [fr
 - **Selection.** [registry.py](backend/vehicles/registry.py) combines both manifests by exact code and rejects duplicates. A non-null `asset_config` takes precedence. Invalid or disabled configurations return no model. [serializers.py](backend/vehicles/serializers.py) pairs authorized models with compatible [render records](backend/vehicles/renders.json) or credited images. [Catalog cards](frontend/app/garage/catalog-cards.tsx) group matching exteriors while preserving variant IDs.
 - **Rendering.** In [the studio](frontend/app/garage/studio), `vehicle-presentation.tsx` owns drafts, mode switching and fallback. `car-3d-viewer.tsx` loads the selected local GLB with GLTFLoader and Meshopt, defers loading across React effect replay and aborts on cleanup. `model.ts` normalizes bounds, grounds wheels and clones paint slots. `scene.tsx` manages the camera, lighting, orbit, plates and in-memory still. `floor.ts` adds reflections on supported displays.
 - **Personalization.** [Plate editing](frontend/app/garage/studio/plate-editor.tsx) and `plate.ts` share the Armenian design with front and rear mounts and 2D overlays. The [garage serializer](backend/garage/serializers.py) validates plate updates and returns compatible paint. [SaveCustomization](backend/customization/views.py) checks ownership, asset ID and capabilities. A ready scene freezes the current camera, draft paint and confirmed plates privately. The fallback uses original artwork.
-- **Credits and previews.** All 17 artist manifests record CC BY 4.0 with model-specific `CREDITS.txt` and [public credits](frontend/public/catalog/credits.txt). [Photo references](backend/vehicles/references.json) have separate terms. Prototype dimension sources do not license artwork. [Preview synchronization](frontend/tools/sync-previews.mjs) ties GLB bytes, rendering inputs, WebPs, thumbnails and projected front mounts to revisions. See [asset sourcing and provenance limits](docs/vehicle-assets.md), including the M4's unavailable original listing.
+- **Credits and previews.** All 18 artist manifests record CC BY 4.0 with model-specific `CREDITS.txt` and [public credits](frontend/public/catalog/credits.txt). [Photo references](backend/vehicles/references.json) have separate terms. Prototype dimension sources do not license artwork. [Preview synchronization](frontend/tools/sync-previews.mjs) ties GLB bytes, rendering inputs, WebPs, thumbnails and projected front mounts to revisions. See [asset sourcing and provenance limits](docs/vehicle-assets.md), including the M4's unavailable original listing.
 
 ## Verification record
+
+**2026-12-30 · Wave 5.6** — Restored opt-in auto orbit beside Views. Primary checks passed for the production build, lint, TypeScript, 53 frontend tests, preview consistency, 47 isolated Django tests, schema validation and migrations. Chrome passed both development Strict Mode checks, a complete E39 orbit with interruption and touch checks, and E39 and W211 private plate, camera and saved paint checks. The final production Chrome run passed eight checks, including repeated loads, sign-in lifecycle and garage onboarding. Separate checks passed for missing-asset fallback, interrupted mode switching, plate confirmation and M4 livery. The initial orbit test compared relative travel with absolute yaw. Its corrected assertion passed without relaxing tolerances. Test servers and the disposable database stopped. These are local results. No release or visual approval is implied. The two affected catalog batches passed 33 default, painted and mobile comparisons. The 51 applicable frontend tests also passed with the unchanged shared assets read from Git in memory, and preview freshness passed for both sets. See the two Wave 5.6 notes for the tested configurations, performance limits and unresolved rights.
+
+The isolated generation trial returned three GLBs through a community accelerated service, zero through the official endpoint. All nine test exports loaded through GarageX rendering code. Six views each produced 54 transparent WebPs. Geometry and paint errors block integration. W211 generation exceeded the anonymous run limit. No model, user information or source attribution from the private restoration was used as inference input.
+
 
 **2026-12-28 · Documentation recovery.** Inventoried 397 tracked files and reviewed the project guidance, code, asset records and five priority renders. Read-only checks verified GLB headers, versions, 1,582 declared mesh/material bindings, both plate mount declarations per active GLB, artist credit records and all 41 mapped preview fingerprints. Confirmed fallback and thumbnail files for the other 18 variants. No application code, assets or databases changed. No live rendering, database access, application tests or independent upstream rights review took place.
 

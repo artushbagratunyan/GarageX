@@ -2,7 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
-import { Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import { Maximize, Minimize, Minus, Pause, Play, Plus, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LoadingManager, type Object3D } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -47,6 +47,11 @@ export default function Car3DViewer({ asset, matchedRender, frozen, recheckGPU, 
   const [visible, setVisible] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
   const [screenError, setScreenError] = useState(false);
+  const [rotatingAsset, setRotatingAsset] = useState<string>();
+  const playing = !frozen && rotatingAsset === asset.id;
+  // A frozen frame or another vehicle must never inherit a previous Play.
+  if (rotatingAsset !== undefined && !playing) setRotatingAsset(undefined);
+  const playLabel = playing ? labels.pause : labels.play;
   const reduced = !!useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
   const still = useRef<HTMLCanvasElement>(null);
@@ -129,6 +134,7 @@ export default function Car3DViewer({ asset, matchedRender, frozen, recheckGPU, 
   }, [onFailure]);
 
   function reset() {
+    setRotatingAsset(undefined);
     commands.current?.reset();
   }
   async function toggleFullscreen() {
@@ -161,7 +167,8 @@ export default function Car3DViewer({ asset, matchedRender, frozen, recheckGPU, 
         <Canvas camera={{ fov: asset.fov ?? showroom.fov, near: 0.05, far: 240 }} gl={{ antialias: true, alpha: true }}
           dpr={[1, window.innerWidth < 720 ? 1.2 : 1.65]} frameloop={visible ? "demand" : "never"}>
           <VehicleScene instance={instance} asset={asset} matchedRender={matchedRender}
-            paint={paint} plate={plate} commands={commands} reduced={reduced} still={frozen ? still : undefined} />
+            paint={paint} plate={plate} commands={commands} reduced={reduced} playing={playing && visible}
+            still={frozen ? still : undefined} />
         </Canvas>
       </div>
       {frozen && <canvas className="studio-still" role="img" aria-label="Current vehicle still" ref={still} />}
@@ -169,7 +176,14 @@ export default function Car3DViewer({ asset, matchedRender, frozen, recheckGPU, 
         <button type="button" title={labels.out} aria-label={labels.out} onClick={() => commands.current?.zoom(false)}><Minus /></button>
         <button type="button" title={labels.in} aria-label={labels.in} onClick={() => commands.current?.zoom(true)}><Plus /></button>
         <button type="button" title={labels.reset} aria-label={labels.reset} onClick={reset}><RotateCcw /></button>
-        <select aria-label="Camera view" value="" onChange={event => commands.current?.view(event.target.value as View)}>
+        <button type="button" title={playLabel} aria-label={playLabel} aria-pressed={playing}
+          onClick={() => setRotatingAsset(playing ? undefined : asset.id)}>
+          {playing ? <Pause /> : <Play />}
+        </button>
+        <select aria-label="Camera view" title="Camera view" value="" onChange={event => {
+          setRotatingAsset(undefined);
+          commands.current?.view(event.target.value as View);
+        }}>
           <option value="" disabled>Views</option>
           <option value="default">Showroom</option>
           <option value="quarter">Front three-quarter</option>

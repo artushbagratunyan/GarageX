@@ -5,6 +5,7 @@ import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, MathUtils, Mesh,
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { addReflection } from "./floor";
+import { createAutoOrbit } from "./auto-orbit";
 import { showroomScale } from "./photo-geometry";
 import { drawPlate, type Plate } from "./plate";
 import { projectedBounds, showroom, showroomEye, SHOWROOM_DISTANCE, type VehicleInstance } from "./model";
@@ -53,6 +54,7 @@ type SceneProps = {
   paint: Paint;
   plate?: Plate;
   reduced: boolean;
+  playing: boolean;
   still?: RefObject<HTMLCanvasElement | null>;
   commands: RefObject<Commands | null>;
 };
@@ -160,9 +162,10 @@ function copyFrame(source: HTMLCanvasElement, output: HTMLCanvasElement) {
   output.dataset.ready = "true";
 }
 
-export function VehicleScene({ instance, asset, matchedRender, paint, plate, reduced, commands: commandsRef, still }: SceneProps) {
+export function VehicleScene({ instance, asset, matchedRender, paint, plate, reduced, playing, commands: commandsRef, still }: SceneProps) {
   const { get, size, gl, invalidate } = useThree();
   const orbit = useRef<OrbitControls | null>(null);
+  const playback = useRef<ReturnType<typeof createAutoOrbit> | null>(null);
   const previous = useRef<{ instance: VehicleInstance; offset: Vector3 } | null>(null);
   const compact = size.width < 700;
 
@@ -217,21 +220,41 @@ export function VehicleScene({ instance, asset, matchedRender, paint, plate, red
       controls.update();
       invalidate();
     } else place(direction, distance);
+    const player = createAutoOrbit(controls, reduced, invalidate);
+    playback.current = player;
+    // The fit depends only on this vehicle and viewport. Cache scalar distances,
+    // never frames, so revisiting a preset needn't traverse every vertex.
+    const distances = new Map<View, number>();
     commandsRef.current = {
-      reset: () => place(direction, distance),
+      reset: () => {
+        player.setPlaying(false);
+        place(direction, distance);
+      },
       view: side => {
+        player.setPlaying(false);
         if (side === "default") return place(direction, distance);
         const axis = new Vector3(...angles[side]).normalize();
-        place(axis, fitted(axis));
+        const length = distances.get(side) ?? fitted(axis);
+        distances.set(side, length);
+        place(axis, length);
       },
-      zoom: closer => closer ? controls.dollyIn(0.86) : controls.dollyOut(0.86),
-      orbit: angle => controls.rotateLeft(angle),
+      zoom: closer => {
+        player.interrupt();
+        if (closer) controls.dollyIn(0.86);
+        else controls.dollyOut(0.86);
+      },
+      orbit: angle => {
+        player.interrupt();
+        controls.rotateLeft(angle);
+      },
     };
     return () => {
       previous.current = {
         instance, offset: camera.position.clone().sub(controls.target).divideScalar(distance),
       };
       controls.removeEventListener("change", invalidateFrame);
+      player.dispose();
+      playback.current = null;
       controls.dispose();
       orbit.current = null;
       commandsRef.current = null;
@@ -240,12 +263,12 @@ export function VehicleScene({ instance, asset, matchedRender, paint, plate, red
 
   useLayoutEffect(() => {
     if (orbit.current) orbit.current.enabled = !still;
+    playback.current?.setPlaying(playing && !still);
     invalidate();
-  }, [still, invalidate, size.width, size.height, reduced, instance]);
+  }, [playing, still, invalidate, size.width, size.height, reduced, instance, asset, matchedRender]);
 
   useFrame((_, delta) => {
-    if (!orbit.current || still) return;
-    orbit.current.update(Math.min(delta, 0.05));
+    if (!still) playback.current?.step(delta);
   });
 
   // Copy before the browser discards the drawing buffer. Repaint on demand

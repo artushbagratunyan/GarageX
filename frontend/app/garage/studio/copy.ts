@@ -2,6 +2,7 @@
 export const labels = {
   inspect: "3D vehicle. Use arrow keys to rotate, plus and minus to zoom, and Home to reset.",
   controls: "Camera controls", out: "Zoom out", in: "Zoom in", reset: "Reset camera",
+  play: "Play auto rotation", pause: "Pause auto rotation",
   full: "Fullscreen", exit: "Exit fullscreen",
   fullError: "Fullscreen is unavailable in this window.",
   loading: "Loading 3D vehicle…",

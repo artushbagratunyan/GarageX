@@ -51,6 +51,30 @@ class PaintTests(APITestCase):
         self.send("delete", second, {})
         self.assertEqual(VehicleCustomization.objects.count(), 1)
 
+    def test_e39_and_w211_revisions_preserve_saved_paint_and_identity(self):
+        for code in ("bmw-5-e39-2002-530i", "mercedes-e-class-w211-2005-e320"):
+            with self.subTest(code=code):
+                variant = VehicleVariant.objects.get(code=code)
+                current = self.client.get("/api/vehicles/variants/", {"q": variant.generation}).json()
+                self.assertEqual([row["code"] for row in current if row["code"] == code], [code])
+                asset = next(row["asset"] for row in current if row["code"] == code)
+                self.assertEqual(asset["id"], code)
+                self.assertEqual(asset["capabilities"], ["paint"])
+                # Existing owners saved the same stable ID against an earlier revision.
+                variant.asset_config = asset | {"version": "previous"}
+                variant.save(update_fields=["asset_config"])
+                url = self.car(variant)
+                paint = self.paint | {"asset_id": code}
+                self.assertEqual(self.send("put", url + "customizations/", paint).data, paint)
+                variant.asset_config = None
+                variant.save(update_fields=["asset_config"])
+                restored = self.client.get(url).data
+                self.assertEqual(restored["variant"]["asset"]["version"], asset["version"])
+                self.assertEqual(restored["customization"], paint)
+                self.client.force_login(self.other)
+                self.assertEqual(self.client.get(url).status_code, 404)
+                self.client.force_login(self.driver)
+
     def test_invalid_input_never_overwrites_saved_state(self):
         car = self.car()
         url = car + "customizations/"
