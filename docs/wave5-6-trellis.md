@@ -1,5 +1,7 @@
 # Wave 5.6 · TRELLIS.2 research · 2026-12-30
 
+**Closed on 31 December 2026.** The owner rejected both TRELLIS.2 and Turbo. This is an archival record. No further requests, W211 retries, generated geometry, textures or automatic separation. Keep local research private. No production integration or runtime dependency existed to remove.
+
 **Retain all current vehicle assignments.** The free accelerated service produced three loadable inspection models from four photographs. None met the quality bar for an editable exterior. No inference service, dependency, media, generated model, database change or new catalog code belongs in the application as a result of this test.
 
 ## Environment and API evidence
@@ -10,7 +12,7 @@ The [Microsoft Space](https://huggingface.co/spaces/microsoft/TRELLIS.2) exposed
 
 The [Upsampler community Space](https://huggingface.co/spaces/Upsampler/trellis-2) exposes [`/image_to_glb`](https://upsampler-trellis-2.hf.space/gradio_api/info). Its [implementation](https://huggingface.co/spaces/Upsampler/trellis-2/blob/457cf008156175b6fdd1a8895d674e24b032b7f2/app.py) uses Microsoft's pipeline with Voyager Turbo shape flows at revision `8e7a565b9d7f931e77b329bf21daf916c1763485`. The 512 setting requests 30 GPU seconds. Calls used anonymous access, seed 56, a target of 150,000 faces and 1,024 px textures. The fourth request hit the ZeroGPU run limit. No account, purchase or paid API was used.
 
-[Hugging Face's published tiers](https://huggingface.co/docs/hub/spaces-zerogpu#usage-tiers) list two GPU minutes for anonymous users and five for free accounts with a 24-hour reset. Additional run limits, queue load and app-specific reservations matter. A free account cannot be assumed to support the official endpoint's observed duration. Use the [Gradio interface](https://huggingface.co/docs/hub/spaces-api-endpoints) only as an optional offline authoring tool. Verify quotas again before any further request.
+[Hugging Face's published tiers](https://huggingface.co/docs/hub/spaces-zerogpu#usage-tiers) list two GPU minutes for anonymous users and five for free accounts with a 24-hour reset. Additional run limits, queue load and app-specific reservations matter. A free account cannot be assumed to support the official endpoint's observed duration. The trial ended without a supported production path.
 
 ## Public-domain photo inputs
 
@@ -50,4 +52,4 @@ Scaling the longest axis to 4.8 studio units produces widths of 1.808, 2.412 and
 
 The [Microsoft repository](https://github.com/microsoft/TRELLIS.2#%EF%B8%8F-license) and [Turbo weight card](https://huggingface.co/voyager-so/TRELLIS.2-Turbo) identify MIT materials. [DINOv3](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) has separate terms. The official pipeline references [BRIA RMBG 2.0](https://huggingface.co/briaai/RMBG-2.0), whose free weights have noncommercial restrictions. This trial prepared masks locally. The community implementation references BiRefNet and its own encoder source. Check the exact exporter stack, including [nvdiffrast](https://github.com/NVlabs/nvdiffrast/blob/main/LICENSE.txt) and [nvdiffrec](https://github.com/NVlabs/nvdiffrec/blob/main/LICENSE.txt), before considering commercial deployment. Those NVIDIA source licenses limit use of the covered software by third parties to research and evaluation. That limitation alone does not classify the generated GLBs. Terms on inference software and weights do not settle ownership or redistribution of a generated model.
 
-Keep these outputs private for evaluation. Before any catalog proposal, verify the provider and component terms, vehicle designs and branding, image provenance and output redistribution rights. Require multiple matching reference angles, measured proportions, independent exterior parts, paint isolation, axle and tire contact, both plate mounts, rights evidence and visual approval. Do not attach the research W140 to an existing S-Class record or use an unrelated vehicle as a substitute.
+Keep this archive private. Never use the research W140 as a catalog model. The new [original exterior study](wave5-6-quality-progress.md) is independent of this experiment.

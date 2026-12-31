@@ -1,6 +1,6 @@
 # Wave 5.6 next tasks
 
-**Updated 2026-12-30 · Target launch January 22, 2027**
+**Updated 2026-12-31 · Target launch January 22, 2027**
 
 [Project status](PROJECT_STATUS.md) identifies the verified revision, catalog codes and stock renders. [AGENTS.md](AGENTS.md) defines the working rules. This is a proposed sequence for improving exterior realism. Interior View is postponed. Wave 6 remains out of scope.
 
@@ -13,19 +13,29 @@
 
 - [x] Restore opt-in orbit beside Views. Verify Play, Pause, manual interruption, presets, reset, fullscreen, vehicle changes and 2D freeze in Chrome.
 - [x] Test [TRELLIS.2](docs/wave5-6-trellis.md) without changing the production catalog. Keep the three generated examples out of production.
-- [ ] After the free quota resets, request only the remaining W211 using the masked public-domain E320 photo. Check both the provider terms and the actual output before considering any use. Keep all supplier test files local.
-- [ ] Reject automatic paint masks that recolor lamps or leave patches. Require independent glass, tire and trim geometry, accurate dimensions and visual approval. W140 needs corroborated year and wheelbase before catalog work.
+- [x] Permanently close TRELLIS.2 and Turbo, including the W211 retry. Preserve private research only.
+- [x] Use independent, vehicle-specific surfaces for local studies. Register the original long-wheelbase 1997 US S 600 as a prototype.
+
+## 31 December handoff
+
+- [x] Check local and remote `feature/wave5-6-model-quality` at `90eb5b67aa54630f43319727eb3512d487a20b36`. Recover prior studies without changing any registration.
+- [x] Classify all 60 codes in the [quality audit](docs/wave5-6-quality-audit.md) and separate visual approval from rights clearance.
+- [x] Reproduce the old camera sampling race and require the current canvas to produce its own view matrix. See [verification](docs/wave5-6-quality-progress.md).
+- [x] Verify the primary feature checkout and all 323 backup entries. Integrate the E39, W124, W140 and C190 with matching transparent stills, thumbnails and revision hashes. Preserve the private W211 separately.
+- [x] Compare each vehicle through the catalog and My Garage in Chrome, including same-camera history where available, mobile viewport, switch consistency, plates, paint, fullscreen and reloads.
+- [ ] Get visual decisions on the four vehicles first. Check the E39 roof glass from above, W140 rear detail, W124 pillars and C190 lamp brightness. Check physical phones, verify trim and resolve commercial brand-use questions before release.
+- [ ] Keep the 20 historical replacement cases in the audit open. Assess each exterior separately.
 
 ## Vehicle priorities
 
 | Vehicle | Next action | Decision needed before integration |
 | --- | --- | --- |
 | **Mercedes W211** | Verify the source rights chain for the body and wheels. Confirm whether the sport body, exhaust and wheels are suitable for a representative 2005 E320. | Keep local and unfinished pending evidence and visual approval. |
-| **Mercedes W124** | Review the local 1,976,500-byte eight-hole wheel trial for the 1994 E320 sedan. Compare wheel openings, wheel seating, doors, glazing and trim against the current `detailed.glb`. Preserve the credited input shell and its [derivative history](frontend/public/models/e-class-w124/CREDITS.txt). | Demonstrate a visible improvement from several angles. Keep the unfinished label pending review. |
-| **Mercedes W140 S600** | Establish the exact market, year, model designation, wheelbase, body, engine and transmission from documented sources. Check for a matching free exterior. | Confirm the variant before assigning a new stable code. Plan the catalog entry, source citation, preview, credits and coverage tests together. Never borrow another S-Class model. |
+| **Mercedes W124** | Compare the v8 wheel and optics work against both the registered E320 and the earlier private wheel trial. Inspect handles, A-pillars and bumper corners. Preserve the credited input shell and its [derivative history](frontend/public/models/e-class-w124/CREDITS.txt). | Demonstrate a visible improvement from several angles. Keep the unfinished label pending review. |
+| **Mercedes W140 S600** | Review the new original body against US 1997 S 600 photos and the manual. Check the trunk pocket, lights, pillars, lower body highlights and six-hole wheels. No older registration exists. | Keep `mercedes-s-class-w140-1997-s600` tied to the 1997 US long wheelbase, with prototype status pending visual review. |
 | **BMW E39** | Review the dedicated 530i against the matched photos, including door and trunk highlights and lens detail. | Keep the prototype flag pending visual approval and a device test. |
 
-**Next visual review** — Compare the local 530i, W124 trial and restored W211 against matching photographs. Check real phone performance, W211 provenance and exact trim. The user authorized verified redistribution-safe feature changes only. No merge or release is approved.
+**Next visual review** — Open the private gallery from the primary workspace and compare the four candidates with the real photographs and both approved cars. Give separate decisions per vehicle. Check physical phone performance, W211 provenance and exact trim. Only the feature branch is authorized for publication. No merge or release is approved.
 
 ## Before changing a model
 
@@ -33,7 +43,7 @@
 2. Inspect the exported geometry, normals, UVs, scale, orientation, wheels, lens materials and body paint slots. Compare size and load cost with the current file. Validate the self-contained GLB and check it on a phone before sign-off.
 3. For a compatible replacement, preserve the variant code and the `asset_id` used by saved paint. Plan incompatible changes explicitly. Register each code once across `studio_assets.json` and `studies.json`. A prototype moving to the artist registry must leave the study registry. [The prototype builder](frontend/tools/build-prototypes.mjs) skips registered artist codes and rewrites the studies batch.
 4. Calibrate `plateFront` and `plateRear` independently. Update versions, per-model and [catalog credits](frontend/public/catalog/credits.txt), stock renders, projected front plate coordinates, thumbnails and [inventory](docs/wave5-vehicle-assets.md) together. Refresh previews only when authorized. Review all generated changes.
-5. For the W140, review the [importer](backend/vehicles/management/commands/import_catalog.py) before choosing a data source. A new code in `armenia.json` without a photo reference currently requires an entry in `renders.json` at import time. Check counts and status assertions in [vehicle tests](backend/vehicles/tests.py), [garage tests](backend/garage/tests.py) and [browser batches](backend/vehicles/browser.py). Replacing an existing prototype can change classification without increasing the number of variants.
+5. For additions like the W140, include a render record or reference photo for the [importer](backend/vehicles/management/commands/import_catalog.py) and exercise selection, counts, paint and [browser batches](backend/vehicles/browser.py). Preserve the original priority order.
 
 ## Acceptance checks
 

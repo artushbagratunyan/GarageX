@@ -28,7 +28,7 @@ Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/al
 GarageX changes include static mesh preparation, named component bindings, Meshopt compression and optional custom paint and plate overlays. Removed the studio plane and adjusted lens, glazing and tire factors.
 Redistribute with creator, title, source, license and change notices.
 Source SHA-256 28efb2e0cd593d8b02103fd051a826b5eb35e0314baa3f4a5df8c58de561080b
-Studio SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7
+Earlier studio SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7
 
 skyline-r34/studio.glb
 Nissan Skyline R34 GT-R by Lexyc16 (https://sketchfab.com/Lexyc16)
@@ -297,7 +297,7 @@ Keep author, title, source, license and changes with redistributed versions.
 Source SHA-256 1c938900f43e9ea7faf23ea2d187283d023405a9ac642dea05a8af59e91bc7fc
 Studio SHA-256 622d6921d72fb9da0868391ab11e55f484ed09befe59344a510ab21ecef7d4d6
 GarageX derivative adds door seals, window surrounds, handles, glazing, wheel arch trim, seats and dashboard.
-Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
+Earlier detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
 
 
 /models/m3-e46/studio.glb
@@ -322,3 +322,21 @@ Static GLB, component names, tread leveling, material and lens tuning, simplifie
 Keep author, title, source, license and changes with redistributed versions.
 Source SHA-256 081122f62ccfd03c4068fd64b2b3f15bbb7932b6f1d3351335db6db39dc0a3be
 Studio SHA-256 0509beab71d1c84c28a94a0fd6493dcabe9d13c54baa63caffb8c0c1c7b3b5ad
+
+Wave 5.6 · Exterior models and matching studio images · 31 December 2026
+Mercedes-Benz E-class W124 (unfinished) by OverLord · CC BY 4.0
+https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2
+New wheels, trim, lens and body details, shading normals and PBR adjustments.
+Detailed SHA-256 4068bad6bfdbc10ba7a713625a9fca0cbd4bbfb7711faeab11416c9088d3b83d
+Mercedes Benz AMG GT by Yan Carvalho · CC BY 4.0
+https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9
+Corrected wheel alignment, glass, lighting, cockpit, normals and plate placement.
+Studio SHA-256 0c7dded778c7571d8c5fc7042757d4f586dc8d9f8727ee6b4f38d1db8cb0cd35
+https://creativecommons.org/licenses/by/4.0/
+Source records and changes in /models/e-class-w124/CREDITS.txt and /models/amg-gt-c190/CREDITS.txt.
+
+1997 S 600 long wheelbase (W140 family) · GarageX original prototype.
+See /models/studies/mercedes-s-class-w140-1997-s600.CREDITS.txt.
+
+BMW 530i E39 2002. GarageX original non-Sport exterior prototype.
+See /models/studies/bmw-5-e39-2002-530i.CREDITS.txt for photo and dimension references.

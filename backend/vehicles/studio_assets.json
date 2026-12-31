@@ -33,23 +33,60 @@
   {
     "codes": ["mercedes-amg-gt-c190-2016"],
     "path": "/models/amg-gt-c190/studio.glb",
-    "version": "e0c582719b",
+    "version": "0c7dded778",
     "scale": 1,
     "rotation": [0, 1.343, 0],
     "position": [0, 0, 0],
     "ground": "wheels",
     "camera": [0.89, 0.155, 1],
     "cameraTarget": [0, 0.7, 0],
-    "original": {"color": "#85D7DE", "finish": "glossy"},
+    "original": {
+      "color": "#85D7DE",
+      "finish": "glossy"
+    },
     "groups": {
-      "paint": {"Paint1": ["Material_001"]},
-      "brakes": {"Brakes8": ["Material_012"]},
-      "wheels": {"Wheels10": ["Material_009"], "Wheels23": ["Material_023"]},
-      "glass": {"Glass31": ["Material"]}
+      "paint": {
+        "Paint1": ["Material_001"]
+      },
+      "brakes": {
+        "Brakes8": ["Material_012"]
+      },
+      "wheels": {
+        "Wheels10": ["Material_009"],
+        "Wheels23": ["Material_023"]
+      },
+      "glass": {
+        "Glass31": ["Material"]
+      },
+      "lights": {
+        "LampCover": ["ClearLens"],
+        "RubyLens": ["RearLens"],
+        "Detail27": ["LampHousing"],
+        "Detail13": ["RearEmitters"],
+        "Detail19": ["DRL"]
+      },
+      "trim": {
+        "Detail2": ["Dash"],
+        "Detail3": ["Upholstery"],
+        "Detail4": ["CabinTrim"],
+        "Detail7": ["Intakes"],
+        "Detail29": ["Roof"],
+        "Detail9": ["Suspension"]
+      }
     },
     "attachments": {
-      "plateFront": {"node": "root", "position": [0.019, 0.385, 2.399], "rotation": [0.02, 0, 0], "scale": 0.91},
-      "plateRear": {"node": "root", "position": [0.019, 0.441, -2.349], "rotation": [0.09, 3.14159265, 0], "scale": 0.87}
+      "plateFront": {
+        "node": "root",
+        "position": [0, 0.385, 2.399],
+        "rotation": [0.02, 0, 0],
+        "scale": 0.91
+      },
+      "plateRear": {
+        "node": "root",
+        "position": [0, 0.441, -2.349],
+        "rotation": [0.09, 3.14159265, 0],
+        "scale": 0.87
+      }
     },
     "capabilities": ["paint"],
     "credit": {
@@ -610,14 +647,19 @@
     "codes": ["mercedes-e-class-w124-1994-e320"],
     "unfinished": true,
     "path": "/models/e-class-w124/detailed.glb",
-    "version": "9e552a5ecd",
+    "version": "4068bad6bf",
     "scale": 1,
     "rotation": [0, 0, 0],
     "ground": "wheels",
     "camera": [0.89, 0.155, 1],
-    "original": {"color": "#454D59", "finish": "glossy"},
+    "original": {
+      "color": "#454D59",
+      "finish": "glossy"
+    },
     "groups": {
-      "exhaust": {"exhaust4": ["Exhaust"]},
+      "exhaust": {
+        "exhaust4": ["Exhaust"]
+      },
       "wheels": {
         "wheels14": ["Tire"],
         "wheels16": ["Rims"],
@@ -638,11 +680,44 @@
         "brakes72": ["Caliper"],
         "brakes78": ["Caliper"]
       },
-      "paint": {"paint58": ["CarPaint"]},
-      "glass": {"glass90": ["Windshield"]}
+      "paint": {
+        "paint58": ["CarPaint"]
+      },
+      "glass": {
+        "glass90": ["Windshield"]
+      },
+      "lights": {
+        "W124_RedLens": ["W124_RedLens"],
+        "W124_TailDetail": ["W124_TailDetail"],
+        "W124_Optics": ["W124_Optics"],
+        "W124_Clear": ["W124_Clear"],
+        "W124_Lens": ["W124_Lens"],
+        "W124_Amber": ["W124_Amber"]
+      },
+      "trim": {
+        "W124_DoorSeals": ["W124_DoorSeals"],
+        "W124_Brightwork": ["W124_Brightwork"],
+        "W124_Rubber": ["W124_Rubber"],
+        "W124_Cladding": ["W124_Cladding"],
+        "W124_Fins": ["W124_Fins"],
+        "W124_Fenders": ["W124_Fenders"]
+      },
+      "interior": {
+        "W124_Cabin": ["W124_Cabin"]
+      },
+      "alloys": {
+        "W124_Polish": ["W124_Polish"],
+        "W124_Socket": ["W124_Socket"],
+        "W124_AlloyCaps": ["W124_AlloyCaps"]
+      }
     },
     "attachments": {
-      "plateFront": {"node": "root", "position": [0, 0.39, 2.405], "rotation": [0, 0, 0], "scale": 0.91},
+      "plateFront": {
+        "node": "root",
+        "position": [0, 0.39, 2.405],
+        "rotation": [0, 0, 0],
+        "scale": 0.91
+      },
       "plateRear": {
         "node": "root",
         "position": [0, 0.65, -2.378],

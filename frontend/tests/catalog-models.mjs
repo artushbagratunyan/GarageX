@@ -105,10 +105,12 @@ for (const asset of catalog) test(asset.path + " floor, wheels, paint and plate 
       }
     });
     assert.ok(bottoms.every(y => Math.abs(y) < .001), String(bottoms));
-    instance.applyPaint({ color: "#DA1637", finish: "matte" });
-    for (const [mesh, original, color] of protectedSlots) {
-      assert.equal(mesh.material, original);
-      assert.equal(mesh.material.color.getHex(), color);
+    for (const finish of ["glossy", "metallic", "matte"]) {
+      instance.applyPaint({ color: "#DA1637", finish });
+      for (const [mesh, original, color] of protectedSlots) {
+        assert.equal(mesh.material, original);
+        assert.equal(mesh.material.color.getHex(), color);
+      }
     }
     for (const side of ["plateFront", "plateRear"]) {
       const mount = asset.attachments[side];

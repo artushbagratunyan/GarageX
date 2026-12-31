@@ -1,8 +1,8 @@
 # GarageX project status
 
-**2026-12-30 · Wave 5.6 · exterior studies, camera controls and TRELLIS.2 feasibility**
+**2026-12-31 · Wave 5.6 · exterior integration and browser verification**
 
-The first stable release target is **January 22, 2027**. Continue in the primary GarageX workspace on `feature/wave5-6-model-quality`. On December 30 the pre-change local and remote feature tip was `05cc7836f37f9a7e55c285a116efb7de57a66e6f` and GitHub `dev` matched the merge below. [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) cover the development rules and follow-up.
+The first stable release target is **January 22, 2027**. Continue in the primary GarageX workspace on `feature/wave5-6-model-quality`. At the start of the December 31 integration, local HEAD and the remote feature tip matched `90eb5b67aa54630f43319727eb3512d487a20b36`. Remote `dev` still matched the merge below. [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) cover the development rules and follow-up.
 
 ## Verified Git baseline
 
@@ -12,7 +12,7 @@ The first stable release target is **January 22, 2027**. Continue in the primary
 | Integration base | Local `dev`, `origin/dev` and GitHub `dev` matched [`6c9f4b74e9a748ba527f7e88288e638c81dbd9dd`](https://github.com/artushbagratunyan/GarageX/commit/6c9f4b74e9a748ba527f7e88288e638c81dbd9dd) |
 | Latest merge | [PR #4](https://github.com/artushbagratunyan/GarageX/pull/4) on 2026-12-27 joined `0ac8acb` and `8963c05`. [GarageX checks](https://github.com/artushbagratunyan/GarageX/actions/runs/52147110321) succeeded on the merge commit. |
 | Stable branch | Local and GitHub `main` were at `1d10d72`. The full `dev` history had 23 commits, 13 ahead of `main`. |
-| Working branch | Created [`feature/wave5-6-model-quality`](https://github.com/artushbagratunyan/GarageX/tree/feature/wave5-6-model-quality) from the clean `dev` tip. The user approved committing and pushing only the three handoff documents. No pull request or merge was authorized. |
+| Working branch | Created [`feature/wave5-6-model-quality`](https://github.com/artushbagratunyan/GarageX/tree/feature/wave5-6-model-quality) from the clean `dev` tip. The [integration evidence](docs/wave5-6-quality-progress.md) distinguishes changes for this feature branch from the private W211. Check the live remote for the current tip. |
 
 PR #1 (`c1fd716`) added the foundation. PR #2 (`2449a58`) added accounts. PR #3 (`0ac8acb`) included My Garage (`a253aa0`), 3D customization and plates. PR #4 included vehicle-specific models (`01c5ce5`), the unified studio and the Strict Mode loading fix (`8963c05`).
 
@@ -33,18 +33,18 @@ The [Wave 5](docs/wave5-progress.md) and [Wave 5.5](docs/wave5-5-progress.md) lo
 
 ## Repository inventory
 
-The following table reflects the primary local review setup. The shared catalog at the verified base has **19** artist codes across **17** binaries, **22** studies and **18** photo-only codes. Its E39 and W211 study files total 683,248 and 694,544 bytes respectively. The primary workspace already contained a bespoke E39 and a W211 restoration at the start of the TRELLIS.2 research. Neither should be inferred from the published code alone.
+This table describes the primary review workspace. The shareable feature branch uses the original W211 prototype in place of the private restoration. It has 19 artist codes across 17 binaries, 23 studies and the same 18 photo-only codes.
 
-The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 26 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **59 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides. A read-only local check found 59 catalog records. The pilot required no migration, account change, upload or catalog reimport.
+The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 27 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **60 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides. The primary database received only the new S600 after backup. No existing row changed.
 
 | Default coverage | Variant codes | Active GLBs |
 | --- | ---: | ---: |
 | [Artist models](backend/vehicles/studio_assets.json), including three unfinished | 20 | 18 |
-| [GarageX prototypes](backend/vehicles/studies.json) | 21 | 21 |
+| [GarageX prototypes](backend/vehicles/studies.json) | 22 | 22 |
 | Photo only | 18 | 0 |
-| Total | 59 | 39 |
+| Total | 60 | 40 |
 
-Three FK8 variants share one exterior. The 39 active binaries total 83,179,724 bytes. A 40th local GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
+Three FK8 variants share one exterior. The 40 active binaries total 84,960,552 bytes. A separate local GLB is the W124 input shell. There are 40 distinct model renders and 56 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
 
 ### Priority vehicles in this local checkout
 
@@ -55,9 +55,10 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 | [2021 BMW M4 Competition G82](frontend/public/studio/renders/bmw-m4-g82-2021-competition.webp) · `bmw-m4-g82-2021-competition` | `bmw-m4-g82/competition.glb` · `3b34dbb739` | Benchmark. Separate M Performance graphics. Saved paint uses the explicit ID `bmw-m4-g82-competition`. |
 | [2016 Audi R8 4S](frontend/public/studio/renders/audi-r8-4s-2016.webp) · `audi-r8-4s-2016` | `audi-r8-4s/studio.glb` · `d1cb9f7156` | Licensed, unfinished. Missing mirrors and simplified cockpit per [credits](frontend/public/models/audi-r8-4s/CREDITS.txt). |
 | [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `mercedes-w211/restored.glb` - `61c69960f7` | Unfinished W211. Sport trim, upstream rights and E320 accuracy require review. |
-| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `9e552a5ecd` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
-| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `7e44c3bbf3` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
-| Mercedes S-Class W140 S600 | No code, model or preview | An S600 photo trial yielded a distorted single-mesh exterior. No approved asset or verified exact market variant. |
+| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `4068bad6bf` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
+| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `99ec8fdfd1` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
+| [1997 Mercedes S600 LWB](frontend/public/studio/renders/mercedes-s-class-w140-1997-s600.webp) · `mercedes-s-class-w140-1997-s600` | `studies/mercedes-s-class-w140-1997-s600.glb` · `d74345257d` | New V140 long-wheelbase study in the W140 family. |
+| [2016 Mercedes-AMG GT](frontend/public/studio/renders/mercedes-amg-gt-c190-2016.webp) · `mercedes-amg-gt-c190-2016` | `amg-gt-c190/studio.glb` · `0c7dded778` | Revised wheels, glass, light covers and normals. |
 
 ## How the studio works
 
@@ -66,6 +67,12 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 - **Rendering.** In [the studio](frontend/app/garage/studio), `vehicle-presentation.tsx` owns drafts, mode switching and fallback. `car-3d-viewer.tsx` loads the selected local GLB with GLTFLoader and Meshopt, defers loading across React effect replay and aborts on cleanup. `model.ts` normalizes bounds, grounds wheels and clones paint slots. `scene.tsx` manages the camera, lighting, orbit, plates and in-memory still. `floor.ts` adds reflections on supported displays.
 - **Personalization.** [Plate editing](frontend/app/garage/studio/plate-editor.tsx) and `plate.ts` share the Armenian design with front and rear mounts and 2D overlays. The [garage serializer](backend/garage/serializers.py) validates plate updates and returns compatible paint. [SaveCustomization](backend/customization/views.py) checks ownership, asset ID and capabilities. A ready scene freezes the current camera, draft paint and confirmed plates privately. The fallback uses original artwork.
 - **Credits and previews.** All 18 artist manifests record CC BY 4.0 with model-specific `CREDITS.txt` and [public credits](frontend/public/catalog/credits.txt). [Photo references](backend/vehicles/references.json) have separate terms. Prototype dimension sources do not license artwork. [Preview synchronization](frontend/tools/sync-previews.mjs) ties GLB bytes, rendering inputs, WebPs, thumbnails and projected front mounts to revisions. See [asset sourcing and provenance limits](docs/vehicle-assets.md), including the M4's unavailable original listing.
+
+## 31 December exterior review
+
+[Current verification](docs/wave5-6-quality-progress.md) and the [60-code audit](docs/wave5-6-quality-audit.md) describe the integrated E39, W124, S600 and C190. Chrome loaded the expected hashes through the catalog and My Garage. The private local W211 remains on hold. Review each car before merging. No changes to showroom lighting, walls or camera limits.
+
+The owner discontinued TRELLIS.2 and Turbo following visual review. The independent research is archived locally. No generation, masks, retries, runtime hooks or catalog use. No remaining W211 request.
 
 ## Verification record
 

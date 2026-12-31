@@ -1,19 +1,21 @@
 # Armenian market coverage
 
-The [asset ledger](wave5-vehicle-assets.md) lists every published combination, including cars outside this request. Each requested family below maps to one representative combination where available. Expanding a family requires checking the exterior, generation, market, trim and body type separately. An entry here never creates a database record.
+The [asset ledger](wave5-vehicle-assets.md) lists every catalog combination, including cars outside this request. Each requested family below maps to one representative combination where available. Expanding a family requires checking the exterior, generation, market, trim and body type separately. An entry here never creates a database record.
 
-The first 25 priority entries have interactive geometry. W212 is a licensed facelift exterior. W124 is an unfinished licensed model. The pre-Highland Model 3 uses an artist model published in 2020. The remaining 22 are approximate GarageX prototypes. No entry has production sign-off. The [source rows](../backend/vehicles/armenia.json) include dimensions and evidence for these representative years.
+The first 25 priorities all have interactive geometry. The W212 is a licensed facelift exterior. The W124 is an unfinished licensed model. The pre-Highland Model 3 uses an artist model published in 2020. The primary review setup also uses an unfinished W211 restoration with unverified exact trim and upstream rights. Its restoration remains local. The remaining 21 are GarageX prototypes. The shared setup uses the original W211 study, bringing that count to 22. See the [source rows](../backend/vehicles/armenia.json) and the [quality audit](wave5-6-quality-audit.md) for the 20 cases still requiring replacement geometry.
+
+The new US 1997 S 600 represents the long-wheelbase V140 sedan in the W140 family. It extends the catalog beyond these 25 priorities. The numbered headings below preserve the historical request groups. They do not define additional development waves. Visual sign-off and exact trim review remain separate from technical integration.
 
 ## First batch
 
 | Priority | Representative vehicle | Year | Code | Status |
 |---|---|---|---|---|
-| 1 | Mercedes-Benz E-Class W211 E320 · Sedan | 2005 | mercedes-e-class-w211-2005-e320 | Original geometry created · Prototype · Integrated |
-| 2 | Mercedes-Benz E-Class W124 E320 · Sedan | 1994 | mercedes-e-class-w124-1994-e320 | Licensed exterior · Unfinished · Integrated |
+| 1 | Mercedes-Benz E-Class W211 E320 · Sedan | 2005 | mercedes-e-class-w211-2005-e320 | Original study in shared files · Unfinished restoration for local review only |
+| 2 | Mercedes-Benz E-Class W124 E320 · Sedan | 1994 | mercedes-e-class-w124-1994-e320 | Revised licensed exterior · Unfinished, awaiting review |
 | 3 | Mercedes-Benz E-Class W210 E320 · Sedan | 2000 | mercedes-e-class-w210-2000-e320 | Original geometry created · Prototype · Integrated |
 | 4 | Mercedes-Benz C-Class W203 C200 Kompressor · Sedan | 2004 | mercedes-c-class-w203-2004-c200 | Original geometry created · Prototype · Integrated |
 | 5 | Mercedes-Benz E-Class W212 E350 · Sedan | 2014 | mercedes-e-class-w212-2014-e350 | Licensed asset acquired · Integrated |
-| 6 | BMW 5 Series E39 530i · Sedan | 2002 | bmw-5-e39-2002-530i | Original geometry created · Prototype · Integrated |
+| 6 | BMW 5 Series E39 530i · Sedan | 2002 | bmw-5-e39-2002-530i | Revised 530i non-Sport study · Prototype, awaiting review |
 | 7 | BMW 3 Series E46 330i · Sedan | 2003 | bmw-3-e46-2003-330i | Original geometry created · Prototype · Integrated |
 | 8 | BMW 5 Series E60 530i · Sedan | 2005 | bmw-5-e60-2005-530i | Original geometry created · Prototype · Integrated |
 | 9 | BMW 5 Series F10 528i · Sedan | 2012 | bmw-5-f10-2012-528i | Original geometry created · Prototype · Integrated |
@@ -44,9 +46,9 @@ Elantra AD represents Avante in search. Check Forte/Cerato and Fit/Jazz market-s
 
 | Vehicle or family | Representative code | Status |
 |---|---|---|
-| MERCEDES-BENZ E-Class W124 | mercedes-e-class-w124-1994-e320 | Licensed exterior · Unfinished · Integrated |
+| MERCEDES-BENZ E-Class W124 | mercedes-e-class-w124-1994-e320 | Revised licensed exterior · Unfinished, awaiting review |
 | MERCEDES-BENZ E-Class W210 | mercedes-e-class-w210-2000-e320 | Original geometry created · Prototype · Integrated |
-| MERCEDES-BENZ E-Class W211 | mercedes-e-class-w211-2005-e320 | Original geometry created · Prototype · Integrated |
+| MERCEDES-BENZ E-Class W211 | mercedes-e-class-w211-2005-e320 | Original study in shared files · Unfinished restoration for local review only |
 | MERCEDES-BENZ E-Class W212 | mercedes-e-class-w212-2014-e350 | Licensed asset acquired · Integrated |
 | MERCEDES-BENZ E-Class W213 | mercedes-amg-e63-w213-2018 | Catalog data added · Temporary 2D fallback |
 | MERCEDES-BENZ E-Class W214 | — | Planned · Missing asset |
@@ -55,7 +57,7 @@ Elantra AD represents Avante in search. Check Forte/Cerato and Fit/Jazz market-s
 | MERCEDES-BENZ C-Class W204 | — | Planned · Missing asset |
 | MERCEDES-BENZ C-Class W205 | mercedes-amg-c63-w205-2016 | Catalog data added · Temporary 2D fallback |
 | MERCEDES-BENZ C-Class W206 | — | Planned · Missing asset |
-| MERCEDES-BENZ S-Class W140 | — | Planned · Missing asset |
+| MERCEDES-BENZ S-Class W140 | mercedes-s-class-w140-1997-s600 | 1997 S 600 V140 long wheelbase · New prototype, awaiting review |
 | MERCEDES-BENZ S-Class W220 | — | Planned · Missing asset |
 | MERCEDES-BENZ S-Class W221 | — | Planned · Missing asset |
 | MERCEDES-BENZ S-Class W222 | — | Planned · Missing asset |
@@ -74,7 +76,7 @@ Elantra AD represents Avante in search. Check Forte/Cerato and Fit/Jazz market-s
 | BMW 3 Series F30 | — | Planned · Missing asset |
 | BMW 3 Series G20 | — | Planned · Missing asset |
 | BMW 5 Series E34 | — | Planned · Missing asset |
-| BMW 5 Series E39 | bmw-5-e39-2002-530i | Original geometry created · Prototype · Integrated |
+| BMW 5 Series E39 | bmw-5-e39-2002-530i | Revised 530i non-Sport study · Prototype, awaiting review |
 | BMW 5 Series E60 | bmw-5-e60-2005-530i | Original geometry created · Prototype · Integrated |
 | BMW 5 Series F10 | bmw-5-f10-2012-528i | Original geometry created · Prototype · Integrated |
 | BMW 5 Series G30 | — | Planned · Missing asset |

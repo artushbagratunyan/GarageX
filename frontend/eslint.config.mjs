@@ -5,5 +5,6 @@ import typescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...typescript,
-  globalIgnores([".next/**", "out/**", "next-env.d.ts"]),
+  // Local model iterations live outside the versioned generator sources.
+  globalIgnores([".next/**", "out/**", "next-env.d.ts", "tools/.local/**"]),
 ]);

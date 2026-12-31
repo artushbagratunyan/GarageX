@@ -1,5 +1,6 @@
 """Opt-in camera regression on the real WebGL viewer and disposable browser DB."""
 
+import math
 import os
 from urllib.parse import urlsplit
 
@@ -19,6 +20,7 @@ OBSERVE_CAMERA = """
   const bind = gl.bindFramebuffer;
   const set = gl.uniformMatrix4fv;
   window.views = [];
+  window.renderedCanvases = new WeakSet();
   gl.getUniformLocation = function(program, name) {
     const location = find.apply(this, arguments);
     if (location && name === "viewMatrix") uniforms.add(location);
@@ -30,6 +32,7 @@ OBSERVE_CAMERA = """
   };
   gl.uniformMatrix4fv = function(location, transpose, value) {
     if (uniforms.has(location) && !targets.get(this) && this.canvas.closest?.(".studio-canvas")) {
+      renderedCanvases.add(this.canvas);
       const yaw = Math.atan2(value[2], value[10]);
       const last = window.views.at(-1);
       const delta = last ? yaw - last.yaw : 0;
@@ -54,6 +57,14 @@ class OrbitBrowser(GarageBrowserBase):
             arg=self.page.evaluate("views.at(-1).turn"), timeout=10000,
         )
 
+    def wait_for_camera(self):
+        # The canvas can be visible before the first WebGL render. Until then
+        # the most recent matrix may still belong to the previous vehicle.
+        self.page.wait_for_function(
+            "() => renderedCanvases.has(document.querySelector('.studio-canvas canvas'))",
+            timeout=15000,
+        )
+
     def paused(self):
         expect(self.page.get_by_role("button", name=self.play, exact=True)).to_be_visible()
         # A click updates controls synchronously, then Three renders on the next frame.
@@ -70,7 +81,14 @@ class OrbitBrowser(GarageBrowserBase):
         api = self.live_server_url + "/api/"
         headers = {"X-CSRFToken": page.request.get(api + "auth/csrf/").json()["csrfToken"]}
         variants = {v["code"]: v for v in page.request.get(api + "vehicles/variants/").json()}
-        codes = ["bmw-5-e39-2002-530i", "mercedes-e-class-w211-2005-e320", "bmw-m4-g82-2021-competition"]
+        codes = [
+            "bmw-5-e39-2002-530i",
+            "mercedes-e-class-w124-1994-e320",
+            "mercedes-s-class-w140-1997-s600",
+            "mercedes-amg-gt-c190-2016",
+            "mercedes-e-class-w211-2005-e320",
+            "bmw-m4-g82-2021-competition",
+        ]
         cars = {}
         for code in reversed(codes):
             response = page.request.post(api + "garage/vehicles/", headers=headers, data={
@@ -87,7 +105,7 @@ class OrbitBrowser(GarageBrowserBase):
         page.reload()
         canvas = page.locator(".studio-canvas canvas")
         canvas.wait_for()
-        page.wait_for_function("views.length")
+        self.wait_for_camera()
         tools = page.get_by_role("group", name="Camera controls")
         self.assertEqual(tools.locator("button,select").evaluate_all("els => els.map(e => e.ariaLabel)"),
                          ["Zoom out", "Zoom in", "Reset camera", self.play, "Camera view", "Fullscreen"])
@@ -157,7 +175,13 @@ class OrbitBrowser(GarageBrowserBase):
             active.select_option(cars[code])
             self.heading(code)
             canvas.wait_for()
+            self.wait_for_camera()
             self.paused()
+            asset = variants[code]["asset"]
+            x, _, z = asset["camera"]
+            if "cameraPosition" in asset:
+                x, _, z = (a - b for a, b in zip(asset["cameraPosition"], asset["cameraTarget"]))
+            self.assertAlmostEqual(page.evaluate("views.at(-1).yaw"), math.atan2(x, z), places=4)
             self.click(self.play)
             self.moving()
             self.click(self.pause)

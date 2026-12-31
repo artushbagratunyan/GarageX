@@ -1,0 +1,25 @@
+BMW 530i E39, 2002 facelift sedan, non-Sport exterior study
+Original GarageX geometry and procedural materials. 2026-12-29
+The GLB, transparent render and thumbnail were made from the same
+vehicle-specific generator in frontend/tools/e39. No external mesh,
+photograph, texture or extracted component is embedded.
+
+The E39 is an approximation for visual review. BMW names and insignia
+belong to their owners. No affiliation, endorsement, factory certification
+or third-party redistribution license for the original study is claimed.
+
+Visual references only, excluded from the distributed model and stills
+https://bringatrailer.com/listing/2002-bmw-530i-16/
+https://www.centuryu.com/uploads/1/4/4/6/144698822/2003_5_series_sedan.pdf#page=9
+https://www.hubcaphaven.com/p/2418/aly59350-bmw-525i-530i-540i-wheel-silver-36116751762.html
+https://www.bmwcarwheels.com/bmw/style-82
+https://eeuroparts.com/product/zimmermann-5494561-disc-brake-pad-and-rotor-kit-front-and-rear
+https://www.auto-data.net/en/bmw-5-series-e39-facelift-2000-530i-24v-231hp-9639
+
+The 2003 brochure cross-checks sedan dimensions. Photographs of the
+2002 car informed panel sections, chrome, glazing, twin lamps, grille,
+bumper and wheel details. All shapes remain estimates.
+
+31 December 2026 · GarageX revised the hood, intake, headlamp optics, taillights,
+window trim, doors, mirrors and Style 82 wheels. Includes the matching previews.
+Current SHA-256 99ec8fdfd1be1d8466ed48e969ded02d08d11d943c938befc68be6f1f033ee75
