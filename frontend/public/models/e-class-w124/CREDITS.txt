@@ -13,4 +13,8 @@ Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb39
 Wave 5.6 · 2026-12-31 · detailed.glb and derived studio WebPs
 Eight-hole alloy faces, rim valves, revised liners and brake finishes, hood and trunk seams, bumper ribs, cladding, glazing, lens optics, handles and brightwork. Corrected shading normals at rim and seal corners.
 Previous registered SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
-Current SHA-256 4068bad6bfdbc10ba7a713625a9fca0cbd4bbfb7711faeab11416c9088d3b83d
+December SHA-256 4068bad6bfdbc10ba7a713625a9fca0cbd4bbfb7711faeab11416c9088d3b83d
+
+Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
+Reshaped the shoulder and upper panels, added paintable B-pillar sashes, fitted weatherstrips, bright rails, quarter glass division, eight-hole rims, sidewalls, arch liners, bumper ends, and lens reflectors. Corrected corner normals after compression. The artist exterior remains unfinished.
+Current SHA-256 b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597

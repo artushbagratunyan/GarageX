@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { Box3, Vector3 } from "three";
+import { Box3, Raycaster, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
@@ -11,7 +11,7 @@ const manifest = async file => JSON.parse(await readFile(
 const models = [...await manifest("studies"), ...await manifest("studio_assets")];
 const stills = await manifest("renders");
 
-async function load(code) {
+async function decode(code) {
   const matches = models.filter(row => row.codes.includes(code));
   assert.equal(matches.length, 1);
   const [row] = matches;
@@ -23,12 +23,51 @@ async function load(code) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const { scene } = await loader.parseAsync(new Uint8Array(bytes).buffer, "");
   scene.updateMatrixWorld(true);
+  return { row, scene, sha };
+}
+
+async function load(code) {
+  const { row, scene, sha } = await decode(code);
   const wheels = Object.keys(row.groups.wheels).map(name =>
     new Box3().setFromObject(scene.getObjectByName(name), true));
   assert.equal(wheels.length, 4);
   for (const box of wheels) assert.ok(Math.abs(box.min.y - wheels[0].min.y) < 0.0001);
   return {row, scene, sha, wheels};
 }
+
+test("C190 preserves the artist mesh with subdued projector and brake materials", async () => {
+  // The C190 groups wheels by material across both axles.
+  const { scene, row } = await decode("mercedes-amg-gt-c190-2016");
+  const lamp = scene.getObjectByName("Detail16").material;
+  const disc = scene.getObjectByName("Wheels10").material;
+  assert.ok(Math.max(...lamp.emissive.toArray()) < 0.1);
+  assert.ok(disc.roughness >= 0.4 && Math.max(...disc.color.toArray()) < 0.25);
+  const bytes = await readFile(new URL("../public" + row.path, import.meta.url));
+  const binaryChunk = bytes.subarray(20 + bytes.readUInt32LE(12));
+  assert.equal(createHash("sha256").update(binaryChunk).digest("hex"),
+    "6016977e073016bdf50e22d2852149490681d57b080c2736a6878a51dd0fdda0");
+});
+
+test("E39 sunroof has a continuous pane in an actual opening, with no steel under the glass", async () => {
+  const { scene } = await load("bmw-5-e39-2002-530i");
+  const panel = scene.getObjectByName("RoofGlass");
+  const steel = scene.getObjectByName("Paint");
+  // Stay inside the weatherstrip. Include both long edges and the old fan's X.
+  const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0), 0, 0.3);
+  for (let x = -360; x <= 360; x += 60) {
+    for (let z = -380; z <= 40; z += 35) {
+      ray.ray.origin.set(x / 1000, 1.6, z / 1000);
+      const hits = ray.intersectObject(panel);
+      assert.ok(hits.length && hits[0].normal.y > 0.9, `glass at ${x}, ${z}`);
+      assert.equal(ray.intersectObject(steel).length, 0, `roof intrusion at ${x}, ${z}`);
+    }
+  }
+  for (const [x, z] of [[-445,-165],[445,-165],[0,-450],[0,125]]) {
+    ray.ray.origin.set(x / 1000, 1.6, z / 1000);
+    assert.ok(ray.intersectObject(steel).length, "retain the steel perimeter");
+    assert.equal(ray.intersectObject(panel).length, 0);
+  }
+});
 
 test("530i E39 preserves the facelift sedan envelope, axles and tire geometry", async () => {
   const { row, scene, wheels } = await load("bmw-5-e39-2002-530i");

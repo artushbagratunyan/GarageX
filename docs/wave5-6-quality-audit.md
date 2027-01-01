@@ -1,6 +1,6 @@
 # Wave 5.6 vehicle quality audit
 
-**31 December 2026 · `feature/wave5-6-model-quality` · working files based on `90eb5b67aa54630f43319727eb3512d487a20b36`**
+**1 January 2027 · `feature/wave5-6-model-quality` · working files based on `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`**
 
 The original audit covered 59 variants across 39 GLBs and 16 photos. One new model, the 1997 long-wheelbase Mercedes-Benz S 600, brings the primary review set to **60 variants, 40 GLBs and 16 photos**. The 530i, E320 W124 and AMG GT revisions reuse existing variant codes. The 20 earlier replacement cases remain open. See the [asset ledger](wave5-vehicle-assets.md) for file paths, credits, available modes and local differences, and [project status](../PROJECT_STATUS.md) for verification and publication status.
 
@@ -44,7 +44,7 @@ Across the baseline, all 39 file hashes matched the recorded ten-digit version p
 
 ## B. Acceptable models requiring minor improvements
 
-The FK8 shares one body across three catalog codes. Counts below sum stored mesh primitives once. The 40 local GLBs total 8,592,463 stored triangles. In the prepared scene, instancing raises the Aventador to 323,209 triangles, Challenger to 289,767 and Civic FK8 to 266,591.
+The FK8 shares one body across three catalog codes. Counts below sum stored mesh primitives once. The 40 local GLBs total 8,741,657 stored triangles. In the prepared scene, instancing raises the Aventador to 323,209 triangles, Challenger to 289,767 and Civic FK8 to 266,591.
 
 | Vehicle | Variant codes | GLB bytes | Triangles | Finding or next check |
 | --- | --- | ---: | ---: | --- |
@@ -62,26 +62,26 @@ The FK8 shares one body across three catalog codes. Counts below sum stored mesh
 
 | Vehicle | Variant codes | GLB bytes | Triangles | Finding or next check |
 | --- | --- | ---: | ---: | --- |
-| 2016 Mercedes-Benz AMG GT Coupe · C190 | `mercedes-amg-gt-c190-2016` | 1,543,668 | 175,529 | Front wheels realigned, separate optical covers and darker cabin. Review pale lamps, intake depth, tire detail and body reflections. |
+| 2016 Mercedes-Benz AMG GT Coupe · C190 | `mercedes-amg-gt-c190-2016` | 1,543,652 | 175,529 | Projector emission and bright brake reflections reduced without changing the binary mesh. Review intake depth, tire detail and remaining chrome reflections. |
 | 2000 Nissan Skyline GT-R Coupe · R34 | `nissan-skyline-gt-r-r34-2000` | 1,029,296 | 62,468 | Improve wheel curvature, lamp recesses and the hard transitions around the hood. |
 | 2012 Lamborghini Aventador LP 700-4 Coupe | `lamborghini-aventador-2012-lp700-4` | 1,876,052 | 298,902 | Raised doors interrupt the normal exterior comparison. Check a closed configuration and side glass. |
 | 1995 Toyota Supra Coupe · A80 (Mk IV) | `toyota-supra-a80-1995` | 4,832,884 | 435,654 | Revisit wheel offset, thick bezels and broad white glare on the bumper. |
 | 2018 Lexus LC 500 Coupe · URZ100 | `lexus-lc-500-2018` | 3,543,928 | 253,741 | Check the wide fenders, projecting lip and aftermarket-style wheels against the stock variant. |
-| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | `mercedes-e-class-w124-1994-e320` | 2,034,520 | 171,924 | Eight-hole rims and segmented rectangular lamps. Check roof corners, cladding, door seals and bumper returns. Keep unfinished label. |
+| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | `mercedes-e-class-w124-1994-e320` | 2,444,952 | 231,156 | Revised pillars, side glass, weatherstrips, shoulder, bumper returns, optics and eight-hole wheel machining. The arches and tires still have visible facets. Keep the unfinished label. |
 | 2021 Tesla Model 3 Standard Range Plus Sedan · Pre-Highland | `tesla-model-3-2021` | 183,756 | 26,942 | Round the faceted arches, improve windshield transitions and deepen the light assemblies. |
-| 2002 BMW 5 Series 530i Sedan · E39 | `bmw-5-e39-2002-530i` | 3,118,332 | 540,910 | Facelift non-Sport study. Check rear lens striping, door and fender highlights, mirror curvature and grille depth. |
-| 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | `mercedes-s-class-w140-1997-s600` | 1,914,300 | 344,750 | First S 600 study. Review lamp depth, bumper corners, lower cladding reflections and trunk recess against a long-wheelbase example. |
+| 2002 BMW 5 Series 530i Sedan · E39 | `bmw-5-e39-2002-530i` | 3,138,816 | 545,466 | The cut roof opening now carries a curved glass pane. Review panel reflections, cabin detail and lamp transitions. Keep the prototype label. |
+| 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | `mercedes-s-class-w140-1997-s600` | 2,373,212 | 430,156 | Improved bumper radius, body crown, cladding, lamp depth, six-hole alloys, visible dashboard and seats. Review the estimated contour transitions, script and cabin proportions on a phone. |
 
 ### Revisions since the baseline
 
 | Vehicle | Previous local bytes / triangles | Review SHA-256 prefix | Review bytes / triangles |
 | --- | ---: | --- | ---: |
-| 2016 Mercedes-Benz AMG GT Coupe · C190 | 1,365,396 / 175,529 | `0c7dded778` | 1,543,668 / 175,529 |
-| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | 2,632,280 / 73,984 | `4068bad6bf` | 2,034,520 / 171,924 |
-| 2002 BMW 5 Series 530i Sedan · E39 | 2,832,316 / 498,460 | `99ec8fdfd1` | 3,118,332 / 540,910 |
-| 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | New model | `d74345257d` | 1,914,300 / 344,750 |
+| 2016 Mercedes-Benz AMG GT Coupe · C190 | 1,365,396 / 175,529 | `5a4ac06060` | 1,543,652 / 175,529 |
+| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | 2,632,280 / 73,984 | `b1bae0606d` | 2,444,952 / 231,156 |
+| 2002 BMW 5 Series 530i Sedan · E39 | 2,832,316 / 498,460 | `587ccda2ea` | 3,138,816 / 545,466 |
+| 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | New model | `1a4b67bacf` | 2,373,212 / 430,156 |
 
-The S 600 has no earlier registration to restore. Compare its stance, glasshouse, wheelbase and brightwork with a [1997 S 600 photo set](https://bringatrailer.com/listing/1997-mercedes-benz-s600-5/) and the [US manual](https://manualzz.com/doc/65247668/mercedes-s-600-1997-owner-s-manual). The first draft `0c3d45f7e8` was refined into the optical revision `49b6b7ec65`. The local catalog export adds creator, title and source metadata without changing that revision’s geometry.
+The S 600 first entered the feature catalog on 31 December as a new vehicle. Compare its stance, glasshouse, wheelbase and brightwork with a [1997 S 600 photo set](https://bringatrailer.com/listing/1997-mercedes-benz-s600-5/) and the [US manual](https://manualzz.com/doc/65247668/mercedes-s-600-1997-owner-s-manual). The first draft `0c3d45f7e8` was refined into the optical revision `49b6b7ec65`. The first catalog model was d74345257d. January’s revision changes both the shell and the cabin.
 
 ## C. Poor models requiring replacement geometry
 

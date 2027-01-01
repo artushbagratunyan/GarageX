@@ -1,5 +1,42 @@
 # Wave 5.6 · Primary application integration
 
+## 1 January 2027 · feature/wave5-6-model-quality
+
+The primary application resumed from local commit `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2` over the remote starting point `90eb5b67aa54630f43319727eb3512d487a20b36`. The December record below is historical. Keep the [audit](wave5-6-quality-audit.md) labels until the owner reviews the cars. The January 22 release target still requires a separate release decision.
+
+| Catalog car | Previous version | Active file under frontend/public/models | SHA-256 | Bytes | Triangles |
+| --- | --- | --- | --- | ---: | ---: |
+| 2002 BMW 530i E39 | 99ec8fdfd1 | [studies/bmw-5-e39-2002-530i.glb](../frontend/public/models/studies/bmw-5-e39-2002-530i.glb) | `587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d` | 3,138,816 | 545,466 |
+| 1994 E 320 W124 | 4068bad6bf | [e-class-w124/detailed.glb](../frontend/public/models/e-class-w124/detailed.glb) | `b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597` | 2,444,952 | 231,156 |
+| 1997 S 600 V140 | d74345257d | [studies/mercedes-s-class-w140-1997-s600.glb](../frontend/public/models/studies/mercedes-s-class-w140-1997-s600.glb) | `1a4b67bacf6b354209d88f4e2a5f967b97539dac75444124104e3c7d72eba963` | 2,373,212 | 430,156 |
+| 2016 AMG GT C190 | 0c7dded778 | [amg-gt-c190/studio.glb](../frontend/public/models/amg-gt-c190/studio.glb) | `5a4ac06060aa1fd40252c2c3c32a5698a170c78e81e7e3d91ed833c7116c031d` | 1,543,652 | 175,529 |
+
+### Visual changes
+
+- The E39 sunroof fan cut through the curved steel beneath it. The preserved roof generator now cuts a real opening, fits a curved grid of glass and recesses the seal. The regression test casts rays through the pane and checks the surrounding steel. The old X was reproducible in Chrome. Three different elevated orbits showed uninterrupted dark glass after the change. Camera limits and lighting stayed fixed. The pane still looks very dark and the cabin is simplified.
+- Compared with the [1994 E 320 photograph](https://bringatrailer.com/wp-content/uploads/2020/12/1994_mercedes-benz_e320_161245644384c92L1000045.jpg), the W124 needed more defined painted sashes, quarter windows, seals and alloy recesses. The revised shoulder, bright rails, eight-hole rims, sidewalls, liners, bumper ends and optics retain the [original artist credit](../frontend/public/models/e-class-w124/CREDITS.txt). Facets in the arches and tires remain visible.
+- The [1997 S 600 reference](https://bringatrailer.com/listing/1997-mercedes-benz-s600-5/) guided the long-wheelbase V140 study. Changes include curved doors, hood and bumper returns, revised grille, lenses, mirror attachment, wheels, trunk details and a visible cabin with dashboard, console and seats. The side view confirms the earlier solid obstruction is gone. Seat contours, lamps and panel transitions still look modeled. No third-party V140 mesh or photo was included.
+- AMG GT retains the same geometry. Reduced excessive projector emission and bright brake and barrel reflections with material changes only. The [credit](../frontend/public/models/amg-gt-c190/CREDITS.txt) covers both images. The binary geometry fingerprint is tested.
+
+### W211 publication decision
+
+The [download listing](https://api.sketchfab.com/v3/models/bd7515d11ec349d68eefabe3ab01928f) names Merc_TV. The embedded author is szymonpasterczyk734. Both refer to the same model UID. An account rename is unconfirmed. The private credit file preserves both, the source, license and changes. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en) permits commercial sharing and adaptation of covered material with attribution, a license link and change notices. It grants only rights the licensor can provide.
+
+The [uploader profile](https://api.sketchfab.com/v3/users/@szymonpasterczyk) discusses importing game assets. That alone does not establish this car's origin. The records for 146 retained groups, including the body, cockpit and wheel assemblies, lack an upstream authorship or redistribution trail. Eight alternatives screened included different trims, noncommercial licenses and sources without adequate provenance or comparable detail. Obtain component permissions or independently clear replacements before sharing the restoration or its renders. Sport styling does not identify an exact trim.
+
+The primary checkout keeps its unchanged 10,370,536-byte, 715,419-triangle restoration. Shared checkouts retain the prior [W211 study](../frontend/public/models/studies/mercedes-e-class-w211-2005-e320.glb) at `04e352a07d77316db22cc7f29da44d5bc8d71884d9bb64325f0a68413f4d0274`, its stock images and a single existing E320 catalog entry. No production replacement has been approved.
+
+### Verification
+
+All four changed exports passed both raw and decoded validation with zero errors, warnings, collapsed triangles or reversed faces. The primary development services returned the expected bytes for all five GLBs and ten matching images. The shared inventory uses 40 GLBs totaling 76,174,372 bytes across 42 interactive variants. The local restoration accounts for the difference in the local inventory. No catalog import or user database edit was needed.
+
+The primary production build, TypeScript, lint, preview freshness, 57 frontend tests, Django system checks, migration drift, isolated migrations, OpenAPI validation and 48 backend tests passed. Private Chrome runs use disposable PostgreSQL and synthetic plates. Archived before views replay the earlier GLB and registry in that isolated test. Current views use the application's actual public files. No screenshots, private credentials or local model overrides belong in Git.
+
+
+Chrome selected all five variants, saved each to My Garage and compared the served GLB digests. Four stock 3D views and their frozen 2D captures matched pixel for pixel. The W124 stock capture differed on 0.0584% of pixels. Its frozen frame and the return to 3D matched exactly. Confirm and cancel, both plate mounts, three finishes, zoom, fullscreen, mode changes, vehicle changes and persistence after reload passed. A 390 × 844 viewport exercised the narrow layout. The Intel UHD Chrome GPU process sampled 158–438 MiB of shared memory across this sequence. These are process snapshots, not per-model allocations or a peak VRAM budget. Verify on physical phones before approval.
+
+## Historical integration
+
 **31 December 2026 · `feature/wave5-6-model-quality` · verified starting revision `90eb5b67aa54630f43319727eb3512d487a20b36`**
 
 The primary checkout used older E39, W124 and C190 files. The S 600 had no entry. Two verified snapshots retained 280 and 43 files before replacement. The four registered GLBs now match the accepted local exports. Only S 600 metadata changed between the candidate and the catalog export. The four public renders and four thumbnails were refreshed with stock paint and no plates. The studio, camera bounds, light rig and floor did not change.

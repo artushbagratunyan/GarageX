@@ -22,4 +22,8 @@ bumper and wheel details. All shapes remain estimates.
 
 31 December 2026 · GarageX revised the hood, intake, headlamp optics, taillights,
 window trim, doors, mirrors and Style 82 wheels. Includes the matching previews.
-Current SHA-256 99ec8fdfd1be1d8466ed48e969ded02d08d11d943c938befc68be6f1f033ee75
+December SHA-256 99ec8fdfd1be1d8466ed48e969ded02d08d11d943c938befc68be6f1f033ee75
+
+Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
+Replaced the fan over the solid roof with a cut opening, a grid of curved glass and a recessed seal. Kept the 2002 non-Sport sedan and all other material groups. Independent GarageX exterior study.
+Current SHA-256 587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d

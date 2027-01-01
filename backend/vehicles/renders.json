@@ -73,23 +73,23 @@
     "mount": [
       [
         0.140248,
-        0.619745
+        0.619764
       ],
       [
         0.20079,
-        0.637462
+        0.637481
       ],
       [
         0.201548,
-        0.692382
+        0.692402
       ],
       [
         0.14112,
-        0.672365
+        0.672384
       ]
     ],
-    "version": "99ec8fdfd1",
-    "revision": "228978c1f319f24a"
+    "version": "587ccda2ea",
+    "revision": "a17eb2e9abc9df7e"
   },
   "bmw-5-e60-2005-530i": {
     "image": "/studio/renders/bmw-5-e60-2005-530i.webp",
@@ -571,8 +571,8 @@
         0.693021
       ]
     ],
-    "version": "0c7dded778",
-    "revision": "9ecd4fc23005550d"
+    "version": "5a4ac06060",
+    "revision": "fdaacc69eb12364f"
   },
   "mercedes-c-class-w203-2004-c200": {
     "image": "/studio/renders/mercedes-c-class-w203-2004-c200.webp",
@@ -617,8 +617,8 @@
         0.690376
       ]
     ],
-    "version": "4068bad6bf",
-    "revision": "9a9ffcaea35921c3"
+    "version": "b1bae0606d",
+    "revision": "6e352ad7fc6874b9"
   },
   "mercedes-e-class-w210-2000-e320": {
     "image": "/studio/renders/mercedes-e-class-w210-2000-e320.webp",
@@ -693,24 +693,24 @@
     "image": "/studio/renders/mercedes-s-class-w140-1997-s600.webp",
     "mount": [
       [
-        0.139771,
-        0.630597
+        0.139757,
+        0.630604
       ],
       [
-        0.200004,
-        0.648712
+        0.19999,
+        0.64872
       ],
       [
-        0.200761,
-        0.703343
+        0.200746,
+        0.703352
       ],
       [
-        0.140641,
-        0.682952
+        0.140626,
+        0.68296
       ]
     ],
-    "version": "d74345257d",
-    "revision": "5ce2c157e9a1057c"
+    "version": "1a4b67bacf",
+    "revision": "d7bb6438ba7ec2cd"
   },
   "nissan-gt-r-r35-2008": {
     "image": "/studio/renders/nissan-gt-r-r35-2008.webp",

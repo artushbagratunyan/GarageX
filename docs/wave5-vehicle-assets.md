@@ -6,8 +6,8 @@ The 60 codes span 21 brands. Three Honda Civic FK8 codes share one exterior. The
 
 | Review configuration | Artist codes / GLBs | GarageX studies | Total GLB bytes | Largest GLB |
 | --- | ---: | ---: | ---: | --- |
-| Primary workspace with the local W211 | 20 / 18 | 22 | 84,960,552 | W211 · 10,370,536 |
-| Shared feature inventory with original W211 study | 19 / 17 | 23 | 75,284,560 | R35 · 10,318,024 |
+| Primary workspace with the local W211 | 20 / 18 | 22 | 85,850,364 | W211 · 10,370,536 |
+| Shared feature inventory with original W211 study | 19 / 17 | 23 | 76,174,372 | R35 · 10,318,024 |
 | Previous shared checkout at `90eb5b6` · 59 codes | 19 / 17 | 22 | 71,354,664 | R35 · 10,318,024 |
 
 The previous shared checkout has no W140 and contains older E39, W124 and C190 assets. All configurations use the same W211 code. A shared build must retain the [original study](https://github.com/artushbagratunyan/GarageX/blob/90eb5b67aa54630f43319727eb3512d487a20b36/frontend/public/models/studies/mercedes-e-class-w211-2005-e320.glb) at 694,544 bytes and its original render and thumbnail. The local W211 below is restricted. Its GLB, modified mapping, still and thumbnail must stay together and out of shared builds pending clearance.

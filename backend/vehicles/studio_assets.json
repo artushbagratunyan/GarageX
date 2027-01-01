@@ -33,7 +33,7 @@
   {
     "codes": ["mercedes-amg-gt-c190-2016"],
     "path": "/models/amg-gt-c190/studio.glb",
-    "version": "0c7dded778",
+    "version": "5a4ac06060",
     "scale": 1,
     "rotation": [0, 1.343, 0],
     "position": [0, 0, 0],
@@ -644,88 +644,189 @@
     }
   },
   {
-    "codes": ["mercedes-e-class-w124-1994-e320"],
+    "codes": [
+      "mercedes-e-class-w124-1994-e320"
+    ],
     "unfinished": true,
     "path": "/models/e-class-w124/detailed.glb",
-    "version": "4068bad6bf",
+    "version": "b1bae0606d",
     "scale": 1,
-    "rotation": [0, 0, 0],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
     "ground": "wheels",
-    "camera": [0.89, 0.155, 1],
+    "camera": [
+      0.89,
+      0.155,
+      1
+    ],
     "original": {
       "color": "#454D59",
       "finish": "glossy"
     },
     "groups": {
       "exhaust": {
-        "exhaust4": ["Exhaust"]
+        "exhaust4": [
+          "Exhaust"
+        ]
       },
       "wheels": {
-        "wheels14": ["Tire"],
-        "wheels16": ["Rims"],
-        "wheels34": ["Rims"],
-        "wheels36": ["Tire"],
-        "wheels66": ["Tire"],
-        "wheels68": ["Rims"],
-        "wheels82": ["Rims"],
-        "wheels84": ["Tire"]
+        "wheels14": [
+          "Tire"
+        ],
+        "wheels16": [
+          "Rims"
+        ],
+        "wheels34": [
+          "Rims"
+        ],
+        "wheels36": [
+          "Tire"
+        ],
+        "wheels66": [
+          "Tire"
+        ],
+        "wheels68": [
+          "Rims"
+        ],
+        "wheels82": [
+          "Rims"
+        ],
+        "wheels84": [
+          "Tire"
+        ]
       },
       "brakes": {
-        "brakes20": ["Caliper"],
-        "brakes26": ["Caliper"],
-        "brakes30": ["Caliper"],
-        "brakes44": ["Caliper"],
-        "brakes46": ["Caliper"],
-        "brakes50": ["Caliper"],
-        "brakes72": ["Caliper"],
-        "brakes78": ["Caliper"]
+        "brakes20": [
+          "Caliper"
+        ],
+        "brakes26": [
+          "Caliper"
+        ],
+        "brakes30": [
+          "Caliper"
+        ],
+        "brakes44": [
+          "Caliper"
+        ],
+        "brakes46": [
+          "Caliper"
+        ],
+        "brakes50": [
+          "Caliper"
+        ],
+        "brakes72": [
+          "Caliper"
+        ],
+        "brakes78": [
+          "Caliper"
+        ]
       },
       "paint": {
-        "paint58": ["CarPaint"]
+        "paint58": [
+          "CarPaint"
+        ],
+        "W124_Sashes": [
+          "W124_Sashes"
+        ]
       },
       "glass": {
-        "glass90": ["Windshield"]
+        "glass90": [
+          "Windshield"
+        ]
       },
       "lights": {
-        "W124_RedLens": ["W124_RedLens"],
-        "W124_TailDetail": ["W124_TailDetail"],
-        "W124_Optics": ["W124_Optics"],
-        "W124_Clear": ["W124_Clear"],
-        "W124_Lens": ["W124_Lens"],
-        "W124_Amber": ["W124_Amber"]
+        "W124_RedLens": [
+          "W124_RedLens"
+        ],
+        "W124_TailDetail": [
+          "W124_TailDetail"
+        ],
+        "W124_Optics": [
+          "W124_Optics"
+        ],
+        "W124_Clear": [
+          "W124_Clear"
+        ],
+        "W124_Lens": [
+          "W124_Lens"
+        ],
+        "W124_Amber": [
+          "W124_Amber"
+        ]
       },
       "trim": {
-        "W124_DoorSeals": ["W124_DoorSeals"],
-        "W124_Brightwork": ["W124_Brightwork"],
-        "W124_Rubber": ["W124_Rubber"],
-        "W124_Cladding": ["W124_Cladding"],
-        "W124_Fins": ["W124_Fins"],
-        "W124_Fenders": ["W124_Fenders"]
+        "W124_DoorSeals": [
+          "W124_DoorSeals"
+        ],
+        "W124_Brightwork": [
+          "W124_Brightwork"
+        ],
+        "W124_Rubber": [
+          "W124_Rubber"
+        ],
+        "W124_Cladding": [
+          "W124_Cladding"
+        ],
+        "W124_Fins": [
+          "W124_Fins"
+        ],
+        "W124_Fenders": [
+          "W124_Fenders"
+        ]
       },
       "interior": {
-        "W124_Cabin": ["W124_Cabin"]
+        "W124_Cabin": [
+          "W124_Cabin"
+        ]
       },
       "alloys": {
-        "W124_Polish": ["W124_Polish"],
-        "W124_Socket": ["W124_Socket"],
-        "W124_AlloyCaps": ["W124_AlloyCaps"]
+        "W124_Polish": [
+          "W124_Polish"
+        ],
+        "W124_Socket": [
+          "W124_Socket"
+        ],
+        "W124_AlloyCaps": [
+          "W124_AlloyCaps"
+        ]
       }
     },
     "attachments": {
       "plateFront": {
         "node": "root",
-        "position": [0, 0.39, 2.405],
-        "rotation": [0, 0, 0],
+        "position": [
+          0,
+          0.39,
+          2.405
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
         "scale": 0.91
       },
       "plateRear": {
         "node": "root",
-        "position": [0, 0.65, -2.378],
-        "rotation": [0.13, 3.141592653589793, 0],
+        "position": [
+          0,
+          0.65,
+          -2.378
+        ],
+        "rotation": [
+          0.13,
+          3.141592653589793,
+          0
+        ],
         "scale": 0.87
       }
     },
-    "capabilities": ["paint"],
+    "capabilities": [
+      "paint"
+    ],
     "credit": {
       "title": "Mercedes-Benz E-class W124 (unfinished)",
       "author": "OverLord",

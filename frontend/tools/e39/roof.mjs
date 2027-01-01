@@ -39,6 +39,43 @@ function cap(s,q,u,d=0){
   if(u===1&&t===1)return [uEdge[0],b+d,uEdge[2]];
   return [s*x1,y+d,z];
 }
+// Stations on the roof surface (mm). Cut the opening out of the steel.
+// A radial fan between the four corner arcs used to chord through the crown.
+const hatchStart = -403, hatchEnd = 73, corner = 48, halfWidth = 405;
+const hatchRows = [
+  ...samples(9, t => hatchStart + corner * (1 - cos(t * PI / 2))),
+  ...range(hatchStart + corner, hatchEnd - corner, 28).slice(1),
+  ...samples(9, t => hatchEnd - corner + corner * sin(t * PI / 2)).slice(1),
+];
+function opening(z) {
+  const dz = max(0, hatchStart + corner - z, z - hatchEnd + corner);
+  return halfWidth - corner + Math.sqrt(max(0, corner ** 2 - dz ** 2));
+}
+function glassPoint(t,z) {
+  return cap(Math.sign(t) || 1, z, abs(t) * opening(z) / outer(z), -1);
+}
+function roofPanel(s, u, a, b) {
+  // Regular stations across both long edges of the opening keep the surround
+  // and the pane on the same compound curve, including the front roll-off.
+  for (const [from,to] of [[a,hatchStart],[hatchEnd,b]]) {
+    sheet("Paint",u,range(from,to,Math.ceil((to-from)/14)),(x,z)=>cap(s,z,x),s>0);
+  }
+  const strip = [...range(0,.8,16),.86,.91,.95,.98,.994,1];
+  sheet("Paint",strip,hatchRows,(t,z)=>cap(s,z,mix(opening(z)/outer(z),1,t)),s>0);
+}
+function sunroof() {
+  const cols = range(-1,1,60);
+  sheet("RoofGlass",cols,hatchRows,glassPoint,true);
+  const rim = [
+    ...cols.map(t=>glassPoint(t,hatchStart)),
+    ...hatchRows.slice(1).map(z=>glassPoint(1,z)),
+    ...cols.slice(0,-1).reverse().map(t=>glassPoint(t,hatchEnd)),
+    ...hatchRows.slice(0,-1).reverse().map(z=>glassPoint(-1,z)),
+  ];
+  // Recess the gasket into the cut edge. Its top lip sits flush with the
+  // surrounding steel and does not increase the sedan's overall height.
+  wire("Seal",rim.map(([x,y,z])=>[x,y-2.1,z]),3.5,true,8);
+}
 export function roof(){
   for(const s of sides){
     const cab=(q,y,d)=>pillar(s,q,y,d);
@@ -83,7 +120,8 @@ export function roof(){
       const q=range(a,b,Math.ceil((b-a)/(mat==="Paint"?14:22))),glazing=mat!=="Paint";
       const limit=glazing?.933:1;
       const U=glazing?range(0,limit,25):[...range(0,.93,38),.952,.971,.984,.993,.998,1];
-      sheet(mat,U,q,(u,z)=>cap(s,z,u),s>0);
+      if (a === -937 && b === 224) roofPanel(s,U,a,b);
+      else sheet(mat,U,q,(u,z)=>cap(s,z,u),s>0);
       if(glazing){
         sheet("Paint",range(limit,1,4),q,(u,z)=>cap(s,z,u),s>0);
         wire("Seal",q.map(z=>cap(s,z,limit)),9);
@@ -162,11 +200,7 @@ export function roof(){
   box("Cabin",[0,1015,-1514],[1350,45,289],19);
   wire("Steering",samples(52,u=>[385+176*cos(2*PI*u),913+154*sin(2*PI*u),261+73*sin(2*PI*u)]),17,true,10);
   oval("Steering",[385,916,268],[102,82,53]);
-  // Glass roof panel with a recessed perimeter seal.
-  const hatch=round(0,-165,810,476,48,10);
-  const roofAt=(x,z,h)=>cap(Math.sign(x)||1,z,abs(x)/outer(z),h);
-  patch("RoofGlass",hatch,[0,-165],roofAt,1.6,25);
-  bead("Seal",hatch,roofAt,3,5);
+  sunroof();
 }
 export const topY=(s,u)=>cap(1,s*2300,u)[1];
 export const hoodAt=(q,u,d=0)=>cap(1,q,u,d);

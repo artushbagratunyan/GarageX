@@ -1,6 +1,6 @@
 # Wave 5.6 next tasks
 
-**Updated 2026-12-31 · Target launch January 22, 2027**
+**Updated 2027-01-01 · Target launch January 22, 2027**
 
 [Project status](PROJECT_STATUS.md) identifies the verified revision, catalog codes and stock renders. [AGENTS.md](AGENTS.md) defines the working rules. This is a proposed sequence for improving exterior realism. Interior View is postponed. Wave 6 remains out of scope.
 
@@ -16,6 +16,14 @@
 - [x] Permanently close TRELLIS.2 and Turbo, including the W211 retry. Preserve private research only.
 - [x] Use independent, vehicle-specific surfaces for local studies. Register the original long-wheelbase 1997 US S 600 as a prototype.
 
+## January 1 handoff
+
+- [x] Resume on `feature/wave5-6-model-quality` at `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. Preserve previous work, replace intersecting roof geometry, and refine W124, S600 and AMG GT assets. Refresh both public images per car. See [evidence and remaining issues](docs/wave5-6-quality-progress.md).
+- [x] Verify all five local vehicles in the primary production build and compare the E39 roof at three elevated angles. Primary checks passed on January 1. See the linked verification record.
+- [x] Trace the W211 source listing, author identities, retained components and eight alternatives. Keep the unchanged local restoration separate from the shared study.
+- [ ] Obtain the underlying component grants or find a comparable licensed W211. Confirm the exact trim separately. Preserve both author names and all modification notices.
+- [ ] Gather the owner's visual decisions and physical-device results before any release decision. Do not merge or begin Wave 6.
+
 ## 31 December handoff
 
 - [x] Check local and remote `feature/wave5-6-model-quality` at `90eb5b67aa54630f43319727eb3512d487a20b36`. Recover prior studies without changing any registration.
@@ -23,7 +31,7 @@
 - [x] Reproduce the old camera sampling race and require the current canvas to produce its own view matrix. See [verification](docs/wave5-6-quality-progress.md).
 - [x] Verify the primary feature checkout and all 323 backup entries. Integrate the E39, W124, W140 and C190 with matching transparent stills, thumbnails and revision hashes. Preserve the private W211 separately.
 - [x] Compare each vehicle through the catalog and My Garage in Chrome, including same-camera history where available, mobile viewport, switch consistency, plates, paint, fullscreen and reloads.
-- [ ] Get visual decisions on the four vehicles first. Check the E39 roof glass from above, W140 rear detail, W124 pillars and C190 lamp brightness. Check physical phones, verify trim and resolve commercial brand-use questions before release.
+- [ ] Get visual decisions on the four vehicles first. Review the repaired E39 roof, revised V140 cabin and body contours, W124 pillars and C190 lighting under real phone conditions. Check physical phones, verify trim and resolve commercial brand-use questions before release.
 - [ ] Keep the 20 historical replacement cases in the audit open. Assess each exterior separately.
 
 ## Vehicle priorities

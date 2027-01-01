@@ -39,3 +39,7 @@ surfaces have distinct named material slots. The development catalog includes th
 Additional optical pass on 31 December. Rounded lamp corners, new lens curvature and wiper relief, thinner grille bars, softer bumper returns, stamped rear deck pocket, plate depth recalibrated. GLB and derived previews. SHA-256 49b6b7ec65640c71837dbeddab3d97c738e48f994c737313a8f37ba3fe226adc
 For the catalog, added creator, title and dimension source to the metadata.
 Mesh and binary payload unchanged. Catalog SHA-256 d74345257d83d88ee2fa0ca8b20aaaa8289b88602a605c9a8c5f53fb19ce6271
+
+Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
+Opened the cabin by cutting the obstructing inner deck. Added sculpted seats, dashboard, wood trim, steering wheel, console, vents, rear lettering and revised wheel faces. Reshaped the sides, bumper returns, hood, grille, mirror mount and lamp surfaces. This original project study uses the 1997 US long-wheelbase V140 as its reference. Visual and commercial release review remain open.
+Current SHA-256 1a4b67bacf6b354209d88f4e2a5f967b97539dac75444124104e3c7d72eba963

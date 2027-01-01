@@ -340,3 +340,13 @@ See /models/studies/mercedes-s-class-w140-1997-s600.CREDITS.txt.
 
 BMW 530i E39 2002. GarageX original non-Sport exterior prototype.
 See /models/studies/bmw-5-e39-2002-530i.CREDITS.txt for photo and dimension references.
+
+Wave 5.6 · 1 January 2027 · Updated exterior models, renders and thumbnails
+mercedes-e-class-w124-1994-e320 · /models/e-class-w124/CREDITS.txt
+SHA-256 b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597
+mercedes-s-class-w140-1997-s600 · /models/studies/mercedes-s-class-w140-1997-s600.CREDITS.txt
+SHA-256 1a4b67bacf6b354209d88f4e2a5f967b97539dac75444124104e3c7d72eba963
+mercedes-amg-gt-c190-2016 · /models/amg-gt-c190/CREDITS.txt
+SHA-256 5a4ac06060aa1fd40252c2c3c32a5698a170c78e81e7e3d91ed833c7116c031d
+bmw-5-e39-2002-530i · /models/studies/bmw-5-e39-2002-530i.CREDITS.txt
+SHA-256 587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d

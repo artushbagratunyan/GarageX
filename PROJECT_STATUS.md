@@ -1,6 +1,6 @@
 # GarageX project status
 
-**2026-12-31 · Wave 5.6 · exterior integration and browser verification**
+**2027-01-01 · Wave 5.6 · vehicle refinements and browser verification**
 
 The first stable release target is **January 22, 2027**. Continue in the primary GarageX workspace on `feature/wave5-6-model-quality`. At the start of the December 31 integration, local HEAD and the remote feature tip matched `90eb5b67aa54630f43319727eb3512d487a20b36`. Remote `dev` still matched the merge below. [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) cover the development rules and follow-up.
 
@@ -44,7 +44,7 @@ The [catalog importer](backend/vehicles/management/commands/import_catalog.py) d
 | Photo only | 18 | 0 |
 | Total | 60 | 40 |
 
-Three FK8 variants share one exterior. The 40 active binaries total 84,960,552 bytes. A separate local GLB is the W124 input shell. There are 40 distinct model renders and 56 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
+Three FK8 variants share one exterior. The 40 active binaries total 85,850,364 bytes. A separate local GLB is the W124 input shell. There are 40 distinct model renders and 56 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
 
 ### Priority vehicles in this local checkout
 
@@ -55,10 +55,10 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 | [2021 BMW M4 Competition G82](frontend/public/studio/renders/bmw-m4-g82-2021-competition.webp) · `bmw-m4-g82-2021-competition` | `bmw-m4-g82/competition.glb` · `3b34dbb739` | Benchmark. Separate M Performance graphics. Saved paint uses the explicit ID `bmw-m4-g82-competition`. |
 | [2016 Audi R8 4S](frontend/public/studio/renders/audi-r8-4s-2016.webp) · `audi-r8-4s-2016` | `audi-r8-4s/studio.glb` · `d1cb9f7156` | Licensed, unfinished. Missing mirrors and simplified cockpit per [credits](frontend/public/models/audi-r8-4s/CREDITS.txt). |
 | [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `mercedes-w211/restored.glb` - `61c69960f7` | Unfinished W211. Sport trim, upstream rights and E320 accuracy require review. |
-| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `4068bad6bf` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
-| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `99ec8fdfd1` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
-| [1997 Mercedes S600 LWB](frontend/public/studio/renders/mercedes-s-class-w140-1997-s600.webp) · `mercedes-s-class-w140-1997-s600` | `studies/mercedes-s-class-w140-1997-s600.glb` · `d74345257d` | New V140 long-wheelbase study in the W140 family. |
-| [2016 Mercedes-AMG GT](frontend/public/studio/renders/mercedes-amg-gt-c190-2016.webp) · `mercedes-amg-gt-c190-2016` | `amg-gt-c190/studio.glb` · `0c7dded778` | Revised wheels, glass, light covers and normals. |
+| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `b1bae0606d` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
+| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `587ccda2ea` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
+| [1997 Mercedes S600 LWB](frontend/public/studio/renders/mercedes-s-class-w140-1997-s600.webp) · `mercedes-s-class-w140-1997-s600` | `studies/mercedes-s-class-w140-1997-s600.glb` · `1a4b67bacf` | New V140 long-wheelbase study in the W140 family. |
+| [2016 Mercedes-AMG GT](frontend/public/studio/renders/mercedes-amg-gt-c190-2016.webp) · `mercedes-amg-gt-c190-2016` | `amg-gt-c190/studio.glb` · `5a4ac06060` | Revised wheels, glass, light covers, normals, brake materials and projector intensity. |
 
 ## How the studio works
 
@@ -68,11 +68,11 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 - **Personalization.** [Plate editing](frontend/app/garage/studio/plate-editor.tsx) and `plate.ts` share the Armenian design with front and rear mounts and 2D overlays. The [garage serializer](backend/garage/serializers.py) validates plate updates and returns compatible paint. [SaveCustomization](backend/customization/views.py) checks ownership, asset ID and capabilities. A ready scene freezes the current camera, draft paint and confirmed plates privately. The fallback uses original artwork.
 - **Credits and previews.** All 18 artist manifests record CC BY 4.0 with model-specific `CREDITS.txt` and [public credits](frontend/public/catalog/credits.txt). [Photo references](backend/vehicles/references.json) have separate terms. Prototype dimension sources do not license artwork. [Preview synchronization](frontend/tools/sync-previews.mjs) ties GLB bytes, rendering inputs, WebPs, thumbnails and projected front mounts to revisions. See [asset sourcing and provenance limits](docs/vehicle-assets.md), including the M4's unavailable original listing.
 
-## 31 December exterior review
+## January 1 exterior review
 
-[Current verification](docs/wave5-6-quality-progress.md) and the [60-code audit](docs/wave5-6-quality-audit.md) describe the integrated E39, W124, S600 and C190. Chrome loaded the expected hashes through the catalog and My Garage. The private local W211 remains on hold. Review each car before merging. No changes to showroom lighting, walls or camera limits.
+[Current verification](docs/wave5-6-quality-progress.md) and the [60-code audit](docs/wave5-6-quality-audit.md) describe the integrated E39, W124, S600 and C190. Chrome loaded the expected hashes through the catalog and My Garage. The local parent is `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. The W211 source listing does not establish rights to the retained components. Its restoration is excluded from the shared branch. The primary production build, 57 frontend tests, 48 backend tests and five-car Chrome run passed with isolated test data. Review each car before merging. No changes to showroom lighting, walls or camera limits.
 
-The owner discontinued TRELLIS.2 and Turbo following visual review. The independent research is archived locally. No generation, masks, retries, runtime hooks or catalog use. No remaining W211 request.
+The owner discontinued TRELLIS.2 and Turbo following visual review. The independent research is archived locally. No generation, masks, retries, runtime hooks or catalog use. The W211 commercial redistribution evidence remains outstanding.
 
 ## Verification record
 
