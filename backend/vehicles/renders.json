@@ -689,29 +689,6 @@
     "version": "cfa91901b4",
     "revision": "d9f1d08137219101"
   },
-  "mercedes-s-class-w140-1997-s600": {
-    "image": "/studio/renders/mercedes-s-class-w140-1997-s600.webp",
-    "mount": [
-      [
-        0.139757,
-        0.630604
-      ],
-      [
-        0.19999,
-        0.64872
-      ],
-      [
-        0.200746,
-        0.703352
-      ],
-      [
-        0.140626,
-        0.68296
-      ]
-    ],
-    "version": "1a4b67bacf",
-    "revision": "d7bb6438ba7ec2cd"
-  },
   "nissan-gt-r-r35-2008": {
     "image": "/studio/renders/nissan-gt-r-r35-2008.webp",
     "mount": [

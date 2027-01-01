@@ -1,19 +1,19 @@
 # Wave 5.6 vehicle quality audit
 
-**1 January 2027 · `feature/wave5-6-model-quality` · working files based on `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`**
+**1 January 2027 · `feature/wave5-6-model-quality` · inventory after retiring the S600 from `c597260`**
 
-The original audit covered 59 variants across 39 GLBs and 16 photos. One new model, the 1997 long-wheelbase Mercedes-Benz S 600, brings the primary review set to **60 variants, 40 GLBs and 16 photos**. The 530i, E320 W124 and AMG GT revisions reuse existing variant codes. The 20 earlier replacement cases remain open. See the [asset ledger](wave5-vehicle-assets.md) for file paths, credits, available modes and local differences, and [project status](../PROJECT_STATUS.md) for verification and publication status.
+The review set covers **59 variants, 39 GLBs and 16 photos**. The 530i, E320 W124 and AMG GT revisions reuse existing variant codes. The 20 earlier replacement cases remain open. See the [asset ledger](wave5-vehicle-assets.md) for file paths, credits, available modes and local differences, and [project status](../PROJECT_STATUS.md) for verification and publication status.
 
 | Present condition | Variants | Distinct presentations |
 | --- | ---: | ---: |
 | A · Realistic local references | 2 | 2 |
 | B · Acceptable with minor improvements | 11 | 9 |
-| Further review needed before grading A or B | 9 | 9 |
+| Further review needed before grading A or B | 8 | 8 |
 | C · Replacement geometry required | 20 | 20 |
 | D · Photo only | 18 | 16 |
-| Total | 60 | 56 |
+| Total | 59 | 55 |
 
-The separate review group preserves the earlier eight major-refinement cases and adds the first S 600. A revised candidate can warrant further work without requiring wholesale replacement. E and F describe overlapping future needs and release risks. Neither adds catalog entries.
+The separate review group preserves the earlier eight major-refinement cases. A revised candidate can warrant further work without requiring wholesale replacement. E and F describe overlapping future needs and release risks. Neither adds catalog entries.
 
 Grades reflect visual review of the 55 original unplated studio images and stock photos, candidate comparisons, decoded geometry and material checks. A single image cannot verify hidden sides, factory equipment or exact trim. Keep prototype and unfinished labels until review. Scores refer to the primary local workspace. The restored W211 in A is restricted. The original shared W211 study has no benchmark grade.
 
@@ -44,7 +44,7 @@ Across the baseline, all 39 file hashes matched the recorded ten-digit version p
 
 ## B. Acceptable models requiring minor improvements
 
-The FK8 shares one body across three catalog codes. Counts below sum stored mesh primitives once. The 40 local GLBs total 8,741,657 stored triangles. In the prepared scene, instancing raises the Aventador to 323,209 triangles, Challenger to 289,767 and Civic FK8 to 266,591.
+The FK8 shares one body across three catalog codes. Counts below sum stored mesh primitives once. The 39 remaining local GLBs total 8,311,501 stored triangles. In the prepared scene, instancing raises the Aventador to 323,209 triangles, Challenger to 289,767 and Civic FK8 to 266,591.
 
 | Vehicle | Variant codes | GLB bytes | Triangles | Finding or next check |
 | --- | --- | ---: | ---: | --- |
@@ -70,7 +70,6 @@ The FK8 shares one body across three catalog codes. Counts below sum stored mesh
 | 1994 Mercedes-Benz E-Class E320 Sedan · W124 | `mercedes-e-class-w124-1994-e320` | 2,444,952 | 231,156 | Revised pillars, side glass, weatherstrips, shoulder, bumper returns, optics and eight-hole wheel machining. The arches and tires still have visible facets. Keep the unfinished label. |
 | 2021 Tesla Model 3 Standard Range Plus Sedan · Pre-Highland | `tesla-model-3-2021` | 183,756 | 26,942 | Round the faceted arches, improve windshield transitions and deepen the light assemblies. |
 | 2002 BMW 5 Series 530i Sedan · E39 | `bmw-5-e39-2002-530i` | 3,138,816 | 545,466 | The cut roof opening now carries a curved glass pane. Review panel reflections, cabin detail and lamp transitions. Keep the prototype label. |
-| 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | `mercedes-s-class-w140-1997-s600` | 2,373,212 | 430,156 | Improved bumper radius, body crown, cladding, lamp depth, six-hole alloys, visible dashboard and seats. Review the estimated contour transitions, script and cabin proportions on a phone. |
 
 ### Revisions since the baseline
 
@@ -80,8 +79,6 @@ The FK8 shares one body across three catalog codes. Counts below sum stored mesh
 | 1994 Mercedes-Benz E-Class E320 Sedan · W124 | 2,632,280 / 73,984 | `b1bae0606d` | 2,444,952 / 231,156 |
 | 2002 BMW 5 Series 530i Sedan · E39 | 2,832,316 / 498,460 | `587ccda2ea` | 3,138,816 / 545,466 |
 | 1997 Mercedes-Benz S-Class S 600 Sedan · W140 · V140 long wheelbase | New model | `1a4b67bacf` | 2,373,212 / 430,156 |
-
-The S 600 first entered the feature catalog on 31 December as a new vehicle. Compare its stance, glasshouse, wheelbase and brightwork with a [1997 S 600 photo set](https://bringatrailer.com/listing/1997-mercedes-benz-s600-5/) and the [US manual](https://manualzz.com/doc/65247668/mercedes-s-600-1997-owner-s-manual). The first draft `0c3d45f7e8` was refined into the optical revision `49b6b7ec65`. The first catalog model was d74345257d. January’s revision changes both the shell and the cabin.
 
 ## C. Poor models requiring replacement geometry
 
@@ -145,6 +142,6 @@ Future evaluation must accept arbitrary vehicles outside these lists, including 
 - The restored W211 remains private. Preserve Merc_TV and szymonpasterczyk734 and the CC BY 4.0 change record. Verify the origins and redistribution terms of the underlying body and wheels before any publication.
 - The revised AMG GT derives from [Yan Carvalho's credited model](../frontend/public/models/amg-gt-c190/CREDITS.txt). The [public asset metadata](https://api.sketchfab.com/v3/models/661dcab94455463784651a3ebc63cfb9) confirmed the author, download availability and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) on 31 December. This license permits commercial redistribution and adaptation with attribution, a license reference and change notices. Retain the Objaverse source chain. Separate brand rights and exact trim still need review. Check exact trim against [Thesupermat's 2015 reference](https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg), CC BY-SA 4.0. The reference image is separate from the model.
 - Preserve [OverLord's W124 attribution](../frontend/public/models/e-class-w124/CREDITS.txt) and change notes with all derivatives. The [source metadata](https://api.sketchfab.com/v3/models/4b468dbe4b6d4ca994bc7066b90781e2) covers the licensed exterior. Check exact trim and separate brand rights before release.
-- The E39 and new S 600 are GarageX studies. See the [feature branch provenance review](wave5-6-quality-progress.md#publication-boundary). Keep commercial use of marks on the release checklist. The [third-party W140 listing](https://api.sketchfab.com/v3/models/5aa79c5c1b674f359e71921ef3999f64) provided no redistributable model. It supplied no geometry.
+- The E39 is a GarageX study. See the [feature branch provenance review](wave5-6-quality-progress.md#publication-boundary). Keep commercial use of marks on the release checklist. The [third-party W140 listing](https://api.sketchfab.com/v3/models/5aa79c5c1b674f359e71921ef3999f64) provided no redistributable model. It supplied no geometry.
 - The screened GR86 model had noncommercial terms. The screened BRZ conversion had unresolved provenance and year. Both stay excluded. The separate [BRZ and GR86 photos](CATALOG.md#image-credits) retain their CC BY-SA 3.0 notices. Preserve each remaining photo's CC BY-SA 4.0 credits and adaptation notices in the [ledger](wave5-vehicle-assets.md).
 - Review [asset onboarding](vehicle-assets.md) and [visual checks](vehicle-visual-qa.md) before approving a release. Check the actual source terms for each model and derived image. Mask any source-photo registrations before sharing comparisons.

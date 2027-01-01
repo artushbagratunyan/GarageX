@@ -54,7 +54,7 @@ class VehicleSerializer(serializers.ModelSerializer):
     photo_id = serializers.UUIDField(write_only=True, required=False)
     variant = VariantSerializer(read_only=True)
     variant_id = serializers.PrimaryKeyRelatedField(
-        queryset=VehicleVariant.objects.all(), source="variant", required=False, write_only=True,
+        queryset=VehicleVariant.catalog(), source="variant", required=False, write_only=True,
     )
     plate_country = serializers.ChoiceField(choices=["AM", "RU", "US"], allow_blank=True, required=False)
     plate_state = serializers.ChoiceField(choices=US_STATES, allow_blank=True, required=False)

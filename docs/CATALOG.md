@@ -2,7 +2,7 @@
 
 ## Wave 5 additions
 
-The Wave 5.6 import has 60 stable codes, including the 1997 US S600 LWB (`mercedes-s-class-w140-1997-s600`). [Armenian priority data](../backend/vehicles/armenia.json) adds 26 records to the original 34 and supplies dimensions for the existing Camry XV70. Each row cites its source. Dimensions are length, width, height and wheelbase in millimeters. The E46 sedan and M3 coupe are separate. Avante and Li Xiang searches resolve to Elantra and Li Auto. The Highland and pre-Highland Model 3 have independent coverage. See the [vehicle ledger](wave5-vehicle-assets.md).
+The Wave 5.6 import has 59 stable codes. [Armenian priority data](../backend/vehicles/armenia.json) adds 25 records to the original 34 and supplies dimensions for the existing Camry XV70. Each row cites its source. Dimensions are length, width, height and wheelbase in millimeters. The E46 sedan and M3 coupe are separate. Avante and Li Xiang searches resolve to Elantra and Li Auto. The Highland and pre-Highland Model 3 have independent coverage. See the [vehicle ledger](wave5-vehicle-assets.md).
 
 ## Wave 4 additions
 

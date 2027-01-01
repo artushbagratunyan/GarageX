@@ -22,11 +22,11 @@ class GarageTests(APITestCase):
         call_command("import_catalog")
         self.assertEqual(self.client.get(self.catalog).data, self.variants)
         codes = {item["code"] for item in self.variants}
-        self.assertEqual(len(codes), 60)
+        self.assertEqual(len(codes), 59)
         for model in ("brz", "gr86"):
             for gearbox in ("manual", "automatic"):
                 self.assertIn(f"us-2022-{model}-{gearbox}", codes)
-        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 42)
+        self.assertEqual(sum(bool(item["asset"]) for item in self.variants), 41)
         self.assertTrue(all(item["image"] for item in self.variants))
         detail = self.catalog + str(self.details["variant_id"]) + "/"
         self.assertEqual(self.client.get(detail).data, self.variants[0])

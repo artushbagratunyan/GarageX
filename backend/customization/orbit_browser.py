@@ -84,7 +84,7 @@ class OrbitBrowser(GarageBrowserBase):
         codes = [
             "bmw-5-e39-2002-530i",
             "mercedes-e-class-w124-1994-e320",
-            "mercedes-s-class-w140-1997-s600",
+            "mercedes-e-class-w210-2000-e320",
             "mercedes-amg-gt-c190-2016",
             "mercedes-e-class-w211-2005-e320",
             "bmw-m4-g82-2021-competition",

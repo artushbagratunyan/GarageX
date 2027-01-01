@@ -9,6 +9,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 
 # Exact variant codes only. A similar model name or a user-supplied label is insufficient.
+# Older imports may still have these rows referenced by saved garage vehicles.
+RETIRED_CODES = frozenset({"mercedes-s-class-w140-1997-s600"})
 DIRECTORY = Path(__file__).parent
 REFERENCES = json.loads((DIRECTORY / "references.json").read_text(encoding="utf-8"))
 ASSETS = {}
@@ -118,7 +120,7 @@ def validate_asset(asset, code=None):
 
 
 def asset_for(variant):
-    if not variant:
+    if not variant or variant.code in RETIRED_CODES:
         return None
     config = variant.asset_config if variant.asset_config is not None else ASSETS.get(variant.code)
     if config is None:

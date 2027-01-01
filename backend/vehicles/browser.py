@@ -12,7 +12,7 @@ from garage.browser import GarageBrowserBase
 from vehicles.registry import ASSETS
 
 
-CATALOG_SIZE = 60
+CATALOG_SIZE = 59
 BATCH_SIZE = 6
 
 

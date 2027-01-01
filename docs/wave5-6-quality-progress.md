@@ -1,6 +1,10 @@
 # Wave 5.6 · Primary application integration
 
-## 1 January 2027 · feature/wave5-6-model-quality
+## 1 January 2027 · S600 retirement
+
+The owner retired the W140/V140 after the review below. The catalog now has 59 variants, including 41 with 3D and 18 with photos only. The W210 replaces the S600 in orbit coverage. Earlier measurements and model links refer to the pre-removal revision.
+
+## 1 January 2027 · feature/wave5-6-model-quality before retirement
 
 The primary application resumed from local commit `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2` over the remote starting point `90eb5b67aa54630f43319727eb3512d487a20b36`. The December record below is historical. Keep the [audit](wave5-6-quality-audit.md) labels until the owner reviews the cars. The January 22 release target still requires a separate release decision.
 
@@ -8,7 +12,7 @@ The primary application resumed from local commit `0f8c6b3b8793dcf16ba445ff6d73c
 | --- | --- | --- | --- | ---: | ---: |
 | 2002 BMW 530i E39 | 99ec8fdfd1 | [studies/bmw-5-e39-2002-530i.glb](../frontend/public/models/studies/bmw-5-e39-2002-530i.glb) | `587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d` | 3,138,816 | 545,466 |
 | 1994 E 320 W124 | 4068bad6bf | [e-class-w124/detailed.glb](../frontend/public/models/e-class-w124/detailed.glb) | `b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597` | 2,444,952 | 231,156 |
-| 1997 S 600 V140 | d74345257d | [studies/mercedes-s-class-w140-1997-s600.glb](../frontend/public/models/studies/mercedes-s-class-w140-1997-s600.glb) | `1a4b67bacf6b354209d88f4e2a5f967b97539dac75444124104e3c7d72eba963` | 2,373,212 | 430,156 |
+| 1997 S 600 V140 | d74345257d | [studies/mercedes-s-class-w140-1997-s600.glb](https://github.com/artushbagratunyan/GarageX/blob/c597260eccf297f5f94fd3b6c7fa14a52e5cce44/frontend/public/models/studies/mercedes-s-class-w140-1997-s600.glb) | `1a4b67bacf6b354209d88f4e2a5f967b97539dac75444124104e3c7d72eba963` | 2,373,212 | 430,156 |
 | 2016 AMG GT C190 | 0c7dded778 | [amg-gt-c190/studio.glb](../frontend/public/models/amg-gt-c190/studio.glb) | `5a4ac06060aa1fd40252c2c3c32a5698a170c78e81e7e3d91ed833c7116c031d` | 1,543,652 | 175,529 |
 
 ### Visual changes
@@ -49,7 +53,7 @@ Paths start at `frontend/public/models/`. Chrome checked the response bytes agai
 | --- | --- | --- | --- | ---: | ---: |
 | BMW 530i E39 | `7e44c3bbf3` | [studies/bmw-5-e39-2002-530i.glb](../frontend/public/models/studies/bmw-5-e39-2002-530i.glb) | `99ec8fdfd1` | 3,118,332 | 540,910 |
 | Mercedes-Benz E320 W124 | `9e552a5ecd` | [e-class-w124/detailed.glb](../frontend/public/models/e-class-w124/detailed.glb) | `4068bad6bf` | 2,034,520 | 171,924 |
-| Mercedes-Benz S600 LWB, W140 family | New | [studies/mercedes-s-class-w140-1997-s600.glb](../frontend/public/models/studies/mercedes-s-class-w140-1997-s600.glb) | `d74345257d` | 1,914,300 | 344,750 |
+| Mercedes-Benz S600 LWB, W140 family | New | [studies/mercedes-s-class-w140-1997-s600.glb](https://github.com/artushbagratunyan/GarageX/blob/c597260eccf297f5f94fd3b6c7fa14a52e5cce44/frontend/public/models/studies/mercedes-s-class-w140-1997-s600.glb) | `d74345257d` | 1,914,300 | 344,750 |
 | Mercedes-AMG GT C190 | `e0c582719b` | [amg-gt-c190/studio.glb](../frontend/public/models/amg-gt-c190/studio.glb) | `0c7dded778` | 1,543,668 | 175,529 |
 
 - **530i**. The revised hood and intake, deeper optics, rear lenses, mirror curvature, door seams, chrome and Style 82 wheels improve identification. The mirror measurement now falls within 1 mm of the 1,981 mm target. Elevated views still show an X-shaped interruption in the glass roof panel, also visible in the previous primary version. Inspect the glass-to-roof clearance before sign-off. Other seams remain conspicuously crisp. Preserve the prototype label.

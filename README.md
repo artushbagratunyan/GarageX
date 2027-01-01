@@ -6,7 +6,7 @@ A digital garage for visual customization, verified vehicle specifications, main
 
 ## Wave 5.6 studio preview
 
-See the [exterior integration report](docs/wave5-6-quality-progress.md) for E39, W124, S600 LWB and C190 revisions. The shared catalog keeps the original W211 study. A separate local restoration is under rights review.
+See the [exterior integration report](docs/wave5-6-quality-progress.md) for E39, W124 and C190 revisions. The shared catalog keeps the original W211 study. A separate local restoration is under rights review.
 
 The BMW M4 G82 is the visual benchmark. After the model loads, **2D image** freezes the current view with its paint, finish, graphics and confirmed plates. **3D view** restores the orbit. Only **Save customization** persists paint. If WebGL or the asset fails, GarageX can still show the original transparent preview. Private snapshots stay in the active page's memory. See the [visual review](docs/vehicle-visual-qa.md).
 
@@ -16,7 +16,7 @@ In [My Garage](http://127.0.0.1:3000/garage), add the **2021 BMW M4 Competition*
 
 Wave 4.5 adds **Edit plate → Confirm plate**, calibrated BMW front and rear plates, image framing and perspective placement on private cutouts. Run the database migrations before starting an upgraded checkout. See [framing and plate controls](docs/GARAGE.md#framing-and-plates) and [coverage by asset](docs/vehicle-assets.md#plate-mounts-and-image-coverage).
 
-Search 60 catalog combinations across 21 brands by name, year, engine, `3D`, `prototype` or `2D`. Alternatively select Brand → Model → Generation → Year → Engine and confirm the trim and body. Nineteen combinations use 17 licensed artist models. Another 23 have approximate GarageX exterior prototypes. The other 18 have temporary 2D previews. All have transparent studio images. Private cutouts remain available. See the [inventory and accuracy limits](docs/wave5-vehicle-assets.md), [Armenian market backlog](docs/wave5-armenia-catalog.md), [catalog sources](docs/CATALOG.md) and [asset installation instructions](docs/vehicle-assets.md).
+Search 59 catalog combinations across 21 brands by name, year, engine, `3D`, `prototype` or `2D`. Alternatively select Brand → Model → Generation → Year → Engine and confirm the trim and body. Nineteen combinations use 17 licensed artist models. Another 22 have approximate GarageX exterior prototypes. The other 18 have temporary 2D previews. All have transparent studio images. Private cutouts remain available. See the [inventory and accuracy limits](docs/wave5-vehicle-assets.md), [Armenian market backlog](docs/wave5-armenia-catalog.md), [catalog sources](docs/CATALOG.md) and [asset installation instructions](docs/vehicle-assets.md).
 
 Authorized staff can manage variants and their local GLB or glTF manifests at [Django admin](http://127.0.0.1:8000/admin/). For a first local administrator, run `backend\.venv\Scripts\python.exe backend\manage.py createsuperuser` interactively. Administration is optional for normal garage use.
 

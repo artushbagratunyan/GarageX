@@ -374,7 +374,7 @@ const licensed = new Set(JSON.parse(readFileSync(new URL("studio_assets.json", v
 // where only some of the dedicated studies have joined the catalog.
 const dedicated = new Map();
 const current = JSON.parse(readFileSync(new URL("studies.json", vehicles)));
-for (const code of ["bmw-5-e39-2002-530i", "mercedes-s-class-w140-1997-s600"]) {
+for (const code of ["bmw-5-e39-2002-530i"]) {
   if (licensed.has(code) || !data.some(row => row.code === code)) continue;
   const entry = current.find(asset => asset.codes.includes(code));
   const source = readFileSync(new URL(code + ".glb", target));

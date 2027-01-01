@@ -31,20 +31,26 @@ The [Wave 5](docs/wave5-progress.md) and [Wave 5.5](docs/wave5-5-progress.md) lo
 - The restored W211 is linked to the existing E320 code in the local feature checkout. Keep the unfinished label. Confirm upstream geometry rights and exact trim before release. See [review notes](docs/wave5-6-e39-w211.md).
 - The [exterior checkpoint](docs/wave5-6-e39-w211.md) distinguishes the earlier E39 and W211 local work from the W124 trial. The [TRELLIS.2 study](docs/wave5-6-trellis.md) is independent of all registered assets. Keep its inputs, comparison gallery, model outputs and validation captures private. The generated vehicles failed visual review. Interior View and Wave 6 remain deferred.
 
+## 1 January 2027 · S600 retirement
+
+On `feature/wave5-6-model-quality`, starting from verified `c597260`, removed the W140/V140 from new imports, catalog results, selection and shipped assets. Existing databases may retain the old row for saved vehicles. No migration, reset or user data deletion is needed. The gallery and prior test reports below predate this change.
+
+Static checks verified the remaining mappings, preview versions, orbit fixture codes and Python and JavaScript syntax. This workspace used the GitHub connector without a full checkout or Django dependencies. Check CI for suite results and review the primary Windows checkout separately.
+
 ## Repository inventory
 
-This table describes the primary review workspace. The shareable feature branch uses the original W211 prototype in place of the private restoration. It has 19 artist codes across 17 binaries, 23 studies and the same 18 photo-only codes.
+The table projects the inventory after applying the removal to the primary review workspace. The shareable feature branch uses the original W211 prototype in place of the private restoration. It has 19 artist codes across 17 binaries, 22 studies and the same 18 photo-only codes.
 
-The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 27 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **60 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides. The primary database received only the new S600 after backup. No existing row changed.
+The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 26 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **59 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides.
 
 | Default coverage | Variant codes | Active GLBs |
 | --- | ---: | ---: |
 | [Artist models](backend/vehicles/studio_assets.json), including three unfinished | 20 | 18 |
-| [GarageX prototypes](backend/vehicles/studies.json) | 22 | 22 |
+| [GarageX prototypes](backend/vehicles/studies.json) | 21 | 21 |
 | Photo only | 18 | 0 |
-| Total | 60 | 40 |
+| Total | 59 | 39 |
 
-Three FK8 variants share one exterior. The 40 active binaries total 85,850,364 bytes. A separate local GLB is the W124 input shell. There are 40 distinct model renders and 56 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
+Three FK8 variants share one exterior. The 39 active binaries total 83,477,152 bytes. A separate local GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
 
 ### Priority vehicles in this local checkout
 
@@ -57,7 +63,6 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 | [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `mercedes-w211/restored.glb` - `61c69960f7` | Unfinished W211. Sport trim, upstream rights and E320 accuracy require review. |
 | [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `b1bae0606d` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
 | [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `587ccda2ea` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
-| [1997 Mercedes S600 LWB](frontend/public/studio/renders/mercedes-s-class-w140-1997-s600.webp) · `mercedes-s-class-w140-1997-s600` | `studies/mercedes-s-class-w140-1997-s600.glb` · `1a4b67bacf` | New V140 long-wheelbase study in the W140 family. |
 | [2016 Mercedes-AMG GT](frontend/public/studio/renders/mercedes-amg-gt-c190-2016.webp) · `mercedes-amg-gt-c190-2016` | `amg-gt-c190/studio.glb` · `5a4ac06060` | Revised wheels, glass, light covers, normals, brake materials and projector intensity. |
 
 ## How the studio works
@@ -68,9 +73,9 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 - **Personalization.** [Plate editing](frontend/app/garage/studio/plate-editor.tsx) and `plate.ts` share the Armenian design with front and rear mounts and 2D overlays. The [garage serializer](backend/garage/serializers.py) validates plate updates and returns compatible paint. [SaveCustomization](backend/customization/views.py) checks ownership, asset ID and capabilities. A ready scene freezes the current camera, draft paint and confirmed plates privately. The fallback uses original artwork.
 - **Credits and previews.** All 18 artist manifests record CC BY 4.0 with model-specific `CREDITS.txt` and [public credits](frontend/public/catalog/credits.txt). [Photo references](backend/vehicles/references.json) have separate terms. Prototype dimension sources do not license artwork. [Preview synchronization](frontend/tools/sync-previews.mjs) ties GLB bytes, rendering inputs, WebPs, thumbnails and projected front mounts to revisions. See [asset sourcing and provenance limits](docs/vehicle-assets.md), including the M4's unavailable original listing.
 
-## January 1 exterior review
+## January 1 exterior review before retirement
 
-[Current verification](docs/wave5-6-quality-progress.md) and the [60-code audit](docs/wave5-6-quality-audit.md) describe the integrated E39, W124, S600 and C190. Chrome loaded the expected hashes through the catalog and My Garage. The local parent is `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. The W211 source listing does not establish rights to the retained components. Its restoration is excluded from the shared branch. The primary production build, 57 frontend tests, 48 backend tests and five-car Chrome run passed with isolated test data. Review each car before merging. No changes to showroom lighting, walls or camera limits.
+[Earlier verification](docs/wave5-6-quality-progress.md) describes the integrated E39, W124, S600 and C190. Chrome loaded the expected hashes through the catalog and My Garage. The local parent is `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. The W211 source listing does not establish rights to the retained components. Its restoration is excluded from the shared branch. The primary production build, 57 frontend tests, 48 backend tests and five-car Chrome run passed with isolated test data. Review each car before merging. No changes to showroom lighting, walls or camera limits.
 
 The owner discontinued TRELLIS.2 and Turbo following visual review. The independent research is archived locally. No generation, masks, retries, runtime hooks or catalog use. The W211 commercial redistribution evidence remains outstanding.
 

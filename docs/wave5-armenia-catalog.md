@@ -4,7 +4,7 @@ The [asset ledger](wave5-vehicle-assets.md) lists every catalog combination, inc
 
 The first 25 priorities all have interactive geometry. The W212 is a licensed facelift exterior. The W124 is an unfinished licensed model. The pre-Highland Model 3 uses an artist model published in 2020. The primary review setup also uses an unfinished W211 restoration with unverified exact trim and upstream rights. Its restoration remains local. The remaining 21 are GarageX prototypes. The shared setup uses the original W211 study, bringing that count to 22. See the [source rows](../backend/vehicles/armenia.json) and the [quality audit](wave5-6-quality-audit.md) for the 20 cases still requiring replacement geometry.
 
-The new US 1997 S 600 represents the long-wheelbase V140 sedan in the W140 family. It extends the catalog beyond these 25 priorities. The numbered headings below preserve the historical request groups. They do not define additional development waves. Visual sign-off and exact trim review remain separate from technical integration.
+The numbered headings below preserve the historical request groups. They do not define additional development waves. Visual sign-off and exact trim review remain separate from technical integration.
 
 ## First batch
 
@@ -57,7 +57,6 @@ Elantra AD represents Avante in search. Check Forte/Cerato and Fit/Jazz market-s
 | MERCEDES-BENZ C-Class W204 | — | Planned · Missing asset |
 | MERCEDES-BENZ C-Class W205 | mercedes-amg-c63-w205-2016 | Catalog data added · Temporary 2D fallback |
 | MERCEDES-BENZ C-Class W206 | — | Planned · Missing asset |
-| MERCEDES-BENZ S-Class W140 | mercedes-s-class-w140-1997-s600 | 1997 S 600 V140 long wheelbase · New prototype, awaiting review |
 | MERCEDES-BENZ S-Class W220 | — | Planned · Missing asset |
 | MERCEDES-BENZ S-Class W221 | — | Planned · Missing asset |
 | MERCEDES-BENZ S-Class W222 | — | Planned · Missing asset |

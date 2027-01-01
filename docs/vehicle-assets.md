@@ -56,9 +56,9 @@ The public render uses the same GLB, paint bindings, eye, target, field of view 
 
 ## Wave 5.6 exterior revisions
 
-See the [integration report](wave5-6-quality-progress.md). Retain existing paint IDs and explicit administrator overrides. New databases receive the long-wheelbase S 600 during catalog import. No schema migration is needed. The reviewed primary database already has this row.
+See the [integration report](wave5-6-quality-progress.md). Retain existing paint IDs and explicit administrator overrides. The 1997 S600 is retired. Existing installations retain the row for garage history, but it is unavailable for selection. No schema migration is needed.
 
-For future E39 changes, `node frontend/tools/e39/export.mjs` requires a matching registered GLB and updates that file and its dedicated study entry. The S 600 is a separate authored export. Do not run modeling tools during normal startup. If a model changes, refresh and validate both derived images, mount projections, materials and credit notices as described above.
+For future E39 changes, `node frontend/tools/e39/export.mjs` requires a matching registered GLB and updates that file and its dedicated study entry. Do not run modeling tools during normal startup. If a model changes, refresh and validate both derived images, mount projections, materials and credit notices as described above.
 
 The local W211 uses the exact restored exterior export. Keep the source credits,
 the modification record and the unfinished flag. Do not substitute a raw source,

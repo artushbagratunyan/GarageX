@@ -123,28 +123,3 @@ test("the W211 has one verified mapping, with the original study in shared check
   for (const name of ["Merc_TV", "szymonpasterczyk734"]) assert.ok(row.credit.author.includes(name));
   assert.equal(row.credit.license_url, "https://creativecommons.org/licenses/by/4.0/");
 });
-
-const s600 = "mercedes-s-class-w140-1997-s600";
-test("S600 long wheelbase preserves track, tire dimensions, cabin and optics", async () => {
-  const { row, scene, wheels } = await load(s600);
-  assert.equal(row.prototype, true);
-  assert.deepEqual(row.groups.paint, { Paint: ["Paint"] });
-  for (const name of ["Seat", "Cabin", "Alloy", "Reflector", "Lens", "SideGlass"]) {
-    assert.equal(scene.getObjectByName(name)?.material.name, name);
-  }
-  const mm = (value, target) => assert.ok(Math.abs(value * 1000 - target) < 1, value + " m vs " + target + " mm");
-  const size = new Box3().setFromObject(scene, true).getSize(new Vector3());
-  mm(size.z, 5213);
-  mm(size.y, 1482);
-  for (const wheel of wheels) {
-    const tire = wheel.getSize(new Vector3());
-    mm(tire.x, 235);
-    mm(tire.y, 688.4);
-    mm(wheel.min.y, 0);
-  }
-  const [fl, fr, rl, rr] = wheels.map(box => box.getCenter(new Vector3())).sort((a, b) => b.z - a.z);
-  mm(fl.z - rl.z, 3140);
-  mm(fr.z - rr.z, 3140);
-  mm(Math.abs(fl.x - fr.x), 1606);
-  mm(Math.abs(rl.x - rr.x), 1579);
-});
