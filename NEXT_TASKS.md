@@ -18,7 +18,7 @@
 
 ## January 1 handoff
 
-- [x] Retire the 1997 S600 on `feature/wave5-6-model-quality` from `c597260`. Static catalog and syntax checks passed. Old garage records remain intact.
+- [x] Retire the 1997 S600 on `feature/wave5-6-model-quality` from `c597260`. Static catalog and syntax checks passed. The follow-up to `f2f10ae` uses the API error envelope in the saved-record regression test.
 - [ ] Check CI and sync the primary workspace while preserving local W211 files. Confirm the old catalog row is hidden and saved entries still open. The Windows checkout was not tested here.
 
 - [x] Resume on `feature/wave5-6-model-quality` at `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. Preserve previous work, replace intersecting roof geometry, and refine W124, S600 and AMG GT assets. Refresh both public images per car. See [evidence and remaining issues](docs/wave5-6-quality-progress.md).

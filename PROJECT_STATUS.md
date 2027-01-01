@@ -35,7 +35,7 @@ The [Wave 5](docs/wave5-progress.md) and [Wave 5.5](docs/wave5-5-progress.md) lo
 
 On `feature/wave5-6-model-quality`, starting from verified `c597260`, removed the W140/V140 from new imports, catalog results, selection and shipped assets. Existing databases may retain the old row for saved vehicles. No migration, reset or user data deletion is needed. The gallery and prior test reports below predate this change.
 
-Static checks verified the remaining mappings, preview versions, orbit fixture codes and Python and JavaScript syntax. This workspace used the GitHub connector without a full checkout or Django dependencies. Check CI for suite results and review the primary Windows checkout separately.
+Static checks verified the remaining mappings, preview versions, orbit fixture codes and Python and JavaScript syntax. This workspace used the GitHub connector without a full checkout or Django dependencies. The first CI run on `f2f10ae` caught an incorrect assertion in the retirement test. The API rejected the retired ID as expected. The corrected assertion checks the existing `errors.variant_id` response. Check the follow-up CI run and review the primary Windows checkout separately.
 
 ## Repository inventory
 

@@ -198,7 +198,7 @@ class CatalogTests(APITestCase):
         self.assertEqual(self.client.get(f"/api/vehicles/variants/{old.pk}/").status_code, 404)
         response = self.client.post("/api/garage/vehicles/", {"variant_id": old.pk}, format="json")
         self.assertEqual(response.status_code, 400)
-        self.assertIn("variant_id", response.data)
+        self.assertIn("variant_id", response.data["errors"])
         car = self.client.get(f"/api/garage/vehicles/{saved.pk}/").json()
         self.assertEqual(car["nickname"], "Saved")
         self.assertEqual(car["variant"]["code"], S600)
