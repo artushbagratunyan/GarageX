@@ -17,4 +17,12 @@ December SHA-256 4068bad6bfdbc10ba7a713625a9fca0cbd4bbfb7711faeab11416c9088d3b83
 
 Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
 Reshaped the shoulder and upper panels, added paintable B-pillar sashes, fitted weatherstrips, bright rails, quarter glass division, eight-hole rims, sidewalls, arch liners, bumper ends, and lens reflectors. Corrected corner normals after compression. The artist exterior remains unfinished.
-Current SHA-256 b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597
+1 January SHA-256 b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597
+
+Wave 5.6 · 2 January 2027 · detailed.glb and both derived WebP views
+GarageX retained OverLord's original source file and adapted its exterior under
+the CC BY 4.0 terms above. Revised arch lips and liners, wheel alignment, tire
+shoulders, eight-hole alloys, brake and suspension finishes, glazing, body
+highlights, moldings, grille, lamps, bumpers and visible seating. The exterior
+remains unfinished. These changes do not imply endorsement by the artist.
+Current SHA-256 b0d0bc8634fd3abf50a61dac846460867c6593143d561053b4e60cc3f6eee0fb

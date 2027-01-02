@@ -69,6 +69,38 @@ test("E39 sunroof has a continuous pane in an actual opening, with no steel unde
   }
 });
 
+test("E39 mirror caps curve smoothly on both sides and the trim clears the glass", async () => {
+  const { scene } = await load("bmw-5-e39-2002-530i");
+  const paint = scene.getObjectByName("Paint");
+  const assembly = ["Mirror", "Post", "Paint", "Seal"].map(name => scene.getObjectByName(name));
+  const front = new Raycaster(new Vector3(), new Vector3(0, 0, -1), 0, 0.23);
+  const rear = new Raycaster(new Vector3(), new Vector3(0, 0, 1), 0, 0.23);
+  // Sample the caps at 8 mm intervals across the old crease, inside the rolled lip.
+  for (const side of [-1, 1]) {
+    for (const y of [950, 967, 985, 1003, 1020]) {
+      let previous, lastStep;
+      for (let x = 859; x <= 955; x += 8) {
+        const at = `${side * x}, ${y} mm`;
+        front.ray.origin.set(side * x / 1000, y / 1000, 0.827);
+        const [hit] = front.intersectObject(paint);
+        assert.ok(hit, `missing mirror cap at ${at}`);
+        hit.normal.transformDirection(paint.matrixWorld);
+        if (previous) {
+          const step = hit.point.z - previous.point.z;
+          assert.ok(previous.normal.angleTo(hit.normal) < 0.18, `normal discontinuity at ${at}`);
+          if (lastStep !== undefined) {
+            assert.ok(Math.abs(step - lastStep) < 0.0015, `mirror crease at ${at}`);
+          }
+          lastStep = step;
+        }
+        previous = hit;
+        rear.ray.origin.set(side * x / 1000, y / 1000, 0.5);
+        assert.equal(rear.intersectObjects(assembly)[0]?.object.name, "Mirror", `occlusion at ${at}`);
+      }
+    }
+  }
+});
+
 test("530i E39 preserves the facelift sedan envelope, axles and tire geometry", async () => {
   const { row, scene, wheels } = await load("bmw-5-e39-2002-530i");
   assert.equal(row.prototype, true);
@@ -94,6 +126,48 @@ test("530i E39 preserves the facelift sedan envelope, axles and tire geometry", 
   mm(fr.z - rr.z, 2830);
   mm(Math.abs(fl.x - fr.x), 1512);
   mm(Math.abs(rl.x - rr.x), 1526);
+});
+
+test("W124 tires have smooth grounded outlines and the suspension stays neutral", async t => {
+  // GLTFLoader needs a bitmap decoder for the embedded maps. Geometry tests only use the bindings.
+  const { self, createImageBitmap } = globalThis;
+  t.after(() => Object.assign(globalThis, { self, createImageBitmap }));
+  globalThis.self = globalThis;
+  globalThis.createImageBitmap = async () => ({ width: 1, height: 1 });
+  const { scene } = await decode("mercedes-e-class-w124-1994-e320");
+  const tires = [], suspension = [];
+  scene.traverse(mesh => {
+    if (mesh.material?.name === "Tire") tires.push(mesh);
+    if (mesh.material?.name === "Suspension") suspension.push(mesh);
+  });
+  assert.equal(suspension.length, 4);
+  for (const { material, name } of suspension) {
+    const rgb = material.color.toArray();
+    assert.equal(material.map, null, `blue suspension texture on ${name}`);
+    assert.ok(Math.max(...rgb) < 0.1 && Math.max(...rgb) - Math.min(...rgb) < 0.02, name);
+  }
+  assert.equal(tires.length, 4);
+  const ground = [];
+  for (const tire of tires) {
+    const box = new Box3().setFromObject(tire, true);
+    ground.push(box.min.y);
+    const center = box.getCenter(new Vector3());
+    const radius = box.max.y - center.y;
+    const positions = tire.geometry.getAttribute("position");
+    const point = new Vector3(), angles = [];
+    // Restrict to the outer tread so rim and sidewall vertices cannot mask a flat spot.
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(tire.matrixWorld).sub(center);
+      if (Math.hypot(point.y, point.z) > 0.996 * radius) angles.push(Math.atan2(point.z, point.y));
+    }
+    assert.ok(angles.length, tire.name);
+    angles.sort((a, b) => a - b);
+    angles.push(angles[0] + Math.PI * 2);
+    for (let i = 1; i < angles.length; i++) {
+      assert.ok(angles[i] - angles[i - 1] <= 0.056, `coarse tread segment on ${tire.name}`);
+    }
+  }
+  assert.ok(Math.max(...ground) - Math.min(...ground) < 0.001, "all tires meet one plane");
 });
 
 test("the W211 has one verified mapping, with the original study in shared checkouts", async () => {

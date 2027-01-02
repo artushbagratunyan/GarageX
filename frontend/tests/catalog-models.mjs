@@ -7,6 +7,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { prepareVehicle, projectedBounds, releaseSource, showroom, showroomEye, SHOWROOM_DISTANCE } from "../app/garage/studio/model.ts";
 import { fitPhoto, showroomScale } from "../app/garage/studio/photo-geometry.ts";
+import { plateFaceDepth, plateSize } from "../app/garage/studio/plate.ts";
 
 const stills = JSON.parse(await readFile(new URL("../../backend/vehicles/renders.json", import.meta.url)));
 
@@ -118,8 +119,11 @@ for (const asset of catalog) test(asset.path + " floor, wheels, paint and plate 
       const normal = new Vector3(0, 0, 1).applyEuler(angles);
       assert.ok(normal.z * (side === "plateFront" ? 1 : -1) > .9);
       const gaps = [];
-      for (const x of [0, -.24, .24, -.135, .135, -.265, .265]) for (const y of [0, -.078, .078, -.089, .089]) {
-        const origin = new Vector3(x, y, .004).multiplyScalar(mount.scale ?? 1)
+      // Sample the narrower AM top and bottom edges as well as the original clearance envelope.
+      const edge = plateSize("AM").height / 2;
+      for (const x of [0, -.24, .24, -.135, .135, -.265, .265]) for (const y of [0, -edge, edge, -.078, .078, -.089, .089]) {
+        const depth = Math.abs(y) === edge ? plateFaceDepth("AM") : .004;
+        const origin = new Vector3(x, y, depth).multiplyScalar(mount.scale ?? 1)
           .applyEuler(angles).add(new Vector3(...mount.position)).addScaledVector(normal, .15);
         const ray = new Raycaster(origin, normal.clone().negate(), 0, .45);
         const hit = ray.intersectObject(instance.model)[0];

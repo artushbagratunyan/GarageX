@@ -1,5 +1,5 @@
 import {PI,abs,cos,sin,mix,blend,guide,sides,range,samples,sheet,wire,ellipse,round,bead,patch,surround,box,skin} from "./geometry.mjs";
-import {face,side} from "./panels.mjs";
+import {face,side,endNormal} from "./panels.mjs";
 import {topY,hoodAt} from "./roof.mjs";
 // Cut apertures into each fascia. A common section defines both paint boundaries
 // and the lens/surround perimeter, including the outer corner return.
@@ -28,28 +28,30 @@ function closure(end,s,F,holes){
       const left=cuts[j-1]?.g??(()=>0),right=cuts[j]?.f??(()=>830);
       const count=Math.ceil(Math.max(...y.map(h=>right(h)-left(h)))/17);
       if(!count)continue;
-      sheet("Paint",count,y,(t,h)=>F(mix(left(h),right(h),t),h,0),end*s<0);
+      sheet("Paint",count,y,(t,h)=>F(mix(left(h),right(h),t),h,0),end*s<0,false,
+        (t,h)=>endNormal(end,s,mix(left(h),right(h),t),h));
     }
   }
-  sheet("Paint",68,5,(u,t)=>F(830*u,mix(Y.at(-1),topY(end,u),t),0),end*s<0);
+  sheet("Paint",68,5,(u,t)=>F(830*u,mix(Y.at(-1),topY(end,u),t),0),end*s<0,false,
+    (u,t)=>endNormal(end,s,830*u,mix(Y.at(-1),topY(end,u),t)));
   sheet("Liner",68,4,(u,t)=>blend(F(830*u,ymin,0),[s*650*u,200,end*1815],t));
 }
 function kidney(F){
   const loop=kidneys.ring, c=[125,620];
-  surround("Chrome",loop,c,F,[[1.019,1.028,-3],[1.016,1.026,8],[1,1,15],[.967,.97,17.5],[.93,.91,16],[.902,.88,11],[.893,.866,2],[.88,.85,-18]]);
+  surround("Chrome",loop,c,F,[[1.023,1.032,-3],[1.018,1.029,7],[1.007,1.016,14],[.988,.986,18],[.956,.951,19],[.926,.906,17],[.899,.877,10],[.888,.86,2],[.875,.837,-16]]);
   surround("Grille",loop,c,F,[[.89,.865,2],[.875,.84,-25],[.84,.8,-64]]);
   patch("Void",loop,c,F,-65);
   for(let i=0;i<11;i++){
     const x=35+i*19.1;
     const valid=kidneys.y.filter(y=>kidneys.f(y)<=x && kidneys.g(y)>=x);
-    const edge=round(0,-11,7,43,3,2);
+    const edge=round(0,-17,7,43,3,2);
     sheet("Grille",edge.length-1,7,(_,v,k)=>{
       const [dx,d]=edge[k];const h=mix(valid[0]+1,valid.at(-1)-1,v);
       return F(x+dx+(i-5)*.84*(v-.5),h,d+1.3*sin(PI*v));
     },false,true);
     // Polished leading edge on each individually recessed slat.
-    sheet("Chrome",4,12,(u,t)=>F(x+2.85*(u-.5)+(i-5)*.84*(t-.5),mix(valid[0]+10,valid.at(-1)-10,t),11+1.9*sin(PI*u)+.9*sin(PI*t)));
-    wire("Slat",samples(12,t=>F(x+(i-5)*.84*(t-.5),mix(valid[0]+12,valid.at(-1)-12,t),10.1+1.2*sin(PI*t))),.84);
+    sheet("Chrome",4,12,(u,t)=>F(x+1.5*(u-.5)+(i-5)*.84*(t-.5),mix(valid[0]+10,valid.at(-1)-10,t),4.65+.95*sin(PI*u)+.8*sin(PI*t)));
+    wire("Slat",samples(12,t=>F(x+(i-5)*.84*(t-.5),mix(valid[0]+12,valid.at(-1)-12,t),3.95+.98*sin(PI*t))),.84);
   }
 }
 function projector(F,x,y,r,outer){
@@ -57,7 +59,7 @@ function projector(F,x,y,r,outer){
   // Cup, machined lip, inner reflector facets and an annular light guide.
   radial("Optic",[[1.03,-45],[1.03,-20],[.96,-13],[.91,-10],[.84,-19],[.67,-41],[.45,-58],[.01,-67]]);
   radial("Seal",[[1.1,-42],[1.07,-16],[1.015,-10],[.98,-10]]);
-  radial("Halo",[[.977,-14],[.977,-8],[.965,-5],[.90,-5],[.887,-9],[.898,-14]]);
+  radial("Halo",[[.977,-14],[.977,-8],[.956,-5],[.922,-5],[.89,-9],[.898,-14]]);
   radial("Grille",[[1.016,-21],[1.012,-9],[.987,-8.7],[.975,-14]]);
   radial("Reflector",[[.905,-13],[.902,-8],[.886,-8.1],[.875,-15]]);
   // Scalloped high-beam reflector bowl and Fresnel facets, not a painted circle.
@@ -94,10 +96,14 @@ function lights(F){
     const a=2*PI*j/21;
     wire("Reflector",samples(5,u=>F(677+(15+22*u)*cos(a),615+(17+20*u)*sin(a),-48+32*u)),1.15);
   }
-  const right=guide([[563,720],[580,788],[611,811],[654,797],[668,775],[680,753]]);
-  const left=h=>708-9*((h-622)/60)**2;
-  sheet("Amber",16,20,(u,v)=>{const h=mix(565,678,v);return F(mix(left(h),right(h),u),h,-5)});
-  for(let k=0;k<13;k++)wire("Flute",samples(10,t=>{const h=mix(569,678,t);return F(mix(left(h),right(h),k/13),h,-3)}),.85);
+  const right=guide([[563,720],[580,788],[611,811],[654,797],[668,775],[680,752]]);
+  const left=h=>717-9*((h-622)/60)**2;
+  sheet("Amber",28,24,(u,v)=>{
+    const h=mix(565,678,v);
+    return F(mix(left(h),right(h),u),h,-7+3.5*sin(PI*u)*sin(PI*v));
+  });
+  wire("Grille",range(566,678,20).map(y=>F(left(y)-1,y,-4)),2.3);
+  for(let k=0;k<13;k++)wire("Flute",samples(10,t=>{const h=mix(569,678,t);return F(mix(left(h),right(h),k/13),h,-3)}),.65);
   wire("Reflector",samples(45,u=>F(mix(299,716,u),559+2*sin(PI*u),-2)),2.6);
   // Continuous molded polycarbonate rather than a triangle fan pinched at the optical axis.
   sheet("Lens",58,head.y,(u,h)=>F(mix(head.f(h),head.g(h),u),h,2.2+12*sin(u*PI)*sin(PI*(h-head.a)/(head.b-head.a))));
@@ -125,13 +131,13 @@ function intake(F,s){
     const x=75+i*121;
     sheet("Grille",3,5,(u,v)=>F(x+u*5+v*7,297+v*92,-18+2*u));
   }
-  const fog=(x,y,d)=>F(x,y,.78*d-23);
+  const fog=(x,y,d)=>F(x,y,.78*d-28);
   const ring=ellipse(674,344,47,46);
   surround("Grille",ring,[674,344],fog,[[1.04,1.02,-68],[1.038,1,0],[.92,.91,2],[.84,.85,-13]]);
-  patch("Optic",ellipse(674,344,41,40),[674,344],fog,t=>-49+37*t);
+  patch("Optic",ellipse(674,344,41,40),[674,344],fog,t=>-49+37*t*t,8);
   bead("Reflector",ellipse(674,344,37,37),fog,-8,2.1);
   patch("Beam",ellipse(674,344,20,20),[674,344],fog,t=>-14-8*t*t);
-  patch("Crystal",ellipse(674,344,40,39),[674,344],fog,t=>1-8*t*t);
+  patch("Crystal",ellipse(674,344,40,39),[674,344],fog,t=>1-8*t*t,9);
   for(let i=0;i<6;i++)wire("Prism",[-27,0,27].map(k=>fog(651+i*9,344+k,-6)),1);
   wire("Trim",samples(54,u=>F(830*u,256,1)),1.1);
   const w=round(555,526,51,12,4);
@@ -174,7 +180,22 @@ function rearLight(F){
   for(let j=0;j<6;j++)wire("Prism",samples(33,t=>lamp(t,848+j*7,8.65)),1.28);
   // Molded lens over the reflector cells, continuous to the quarter panel.
   wire("Seal",samples(38,t=>lamp(t,841,10)),1.65);
-  sheet("TailCover",42,19,(u,v)=>lamp(u,mix(710,897,v),11.8+6*sin(PI*u)*sin(PI*v)));
+  // Keep the clear reversing pocket and the direction-indicator strip
+  // outside the red optical cover, even on steep rear-quarter views.
+  const cover=(mat,a,b,left=()=>0,right=()=>1,steps=36)=>{
+    const H=range(a,b,Math.ceil((b-a)/6));
+    sheet(mat,steps,H,(t,h)=>{
+      const u=mix(left(h),right(h),t);
+      return lamp(u,h,11.8+6*sin(PI*u)*sin(PI*(h-710)/187));
+    });
+  };
+  const cut=x=>h=>(x-lamps.f(h))/(lamps.g(h)-lamps.f(h));
+  cover("TailCover",710,735);
+  cover("TailCover",735,791,()=>0,cut(516),9);
+  cover("Crystal",735,791,cut(516),cut(616),10);
+  cover("TailCover",735,791,cut(616),()=>1,19);
+  cover("TailCover",791,843);
+  cover("Crystal",843,897);
   const first=loop.findIndex(([x])=>x>=829);
   const last=loop.findLastIndex(([x])=>x>=829);
   wire("Seal",[...loop.slice(last,-1),...loop.slice(0,first+1)].map(([x,y])=>F(x,y,5)),2.6);
@@ -194,6 +215,8 @@ export function fascia(){
     closure(end,s,F,f?[kidneys,head,duct]:[lamps]);
     if(f){
       kidney(F);lights(F);intake(F,s);
+      // Continue the hood shut line to the top of each headlamp.
+      wire("Gap",samples(8,t=>F(622.5+t,mix(topY(1,.75),686,t),1)),1.82);
     }else{
       rearLight(F);
       // Turn the lamp into the rear quarter.
@@ -205,17 +228,22 @@ export function fascia(){
           return blend(at(q,h,4),F(830,h,4),u**6);
         });
       }
-      sheet("TailCover",14,14,(u,v)=>{const h=mix(721,880,v);return blend(at(mix(low(h),2300,u),h,9),F(830,h,11),u**6)});
+      for(const [a,b,cover] of [[721,843,"TailCover"],[843,880,"Crystal"]]){
+        sheet(cover,14,12,(u,v)=>{
+          const h=mix(a,b,v);
+          return blend(at(mix(low(h),2300,u),h,9),F(830,h,11.8),u**6);
+        });
+      }
       wire("Seal",range(721,880,35).map(y=>at(low(y),y,4)),2);
       for(let j=0;j<9;j++){
         const y=722+13*j;
         wire(j%3===0?"BrightRed":"DarkRed",[...range(low(y),2300,10).map(q=>at(q,y,6)),F(830,y,9)],j%3===0?2:1);
       }
-      wire("Gap",[[452,975],[441,928],[440,898],[433,830],[418,779],[409,722],[393,679],[365,661],[324,658]].map(([x,y])=>F(x,y,2)),2.1);
+      wire("Gap",[[452,topY(-1,.545)],[452,975],[441,928],[440,898],[433,830],[418,779],[409,722],[393,679],[365,661],[324,658]].map(([x,y])=>F(x,y,2)),2.1);
       wire("Gap",samples(41,u=>F(u*324,658,2)),2.1);
       wire("Trim",samples(36,u=>F(u*830,375,1)),1.15);
       // Trunk lid lip curling into the outer shoulder.
-      wire("Paint",samples(36,t=>F(458*t,973-6*t*t,2)),2.2);
+      wire("Paint",samples(36,t=>F(450*t,973-6*t*t,1.1)),1.55);
       if(s<0)bead("Trim",round(625,459,68,54,11),F,2,1.1);
     }
     const val=f?479:558;
@@ -252,9 +280,9 @@ export function fascia(){
   });
   wire("Trim",samples(46,u=>face(-1,mix(-268,268,u),845,12)),1.5);
   // Stock six-cylinder downturned outlet, mostly concealed by the rear valance.
-  const outlet=(y,z,r,angle)=>samples(28,t=>[523+r*cos(2*PI*t),y+r*sin(2*PI*t)*cos(angle),z-r*sin(2*PI*t)*sin(angle)]);
-  skin("Trim",[outlet(296,-1930,34,0),outlet(278,-2131,34,.23),outlet(250,-2196,34,.57),outlet(244,-2195,34,.91),outlet(244,-2195,31,.91)]);
-  skin("Void",[outlet(244,-2195,31,.91),outlet(265,-2175,24,.55),outlet(272,-2145,0,0)]);
+  const outlet=(y,z,r,angle)=>samples(40,t=>[523+r*cos(2*PI*t),y+r*sin(2*PI*t)*cos(angle),z-r*sin(2*PI*t)*sin(angle)]);
+  skin("Trim",[outlet(296,-1930,34,0),outlet(278,-2131,34,.23),outlet(260,-2182,34,.52),outlet(250,-2192,34,.74),outlet(244,-2195,34,.91),outlet(242,-2197,33.7,.91),outlet(241,-2198,32.1,.91),outlet(244,-2195,30,.91)]);
+  skin("Void",[outlet(244,-2195,30,.91),outlet(265,-2175,24,.55),outlet(272,-2145,0,0)]);
   badge((x,y,d)=>{const p=hoodAt(2145-y,abs(x)/825,d+2);return [Math.sign(x)*p[0],p[1],p[2]]});
   badge((x,y,d)=>face(-1,x,918+y,d));
 }

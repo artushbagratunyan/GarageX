@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compact, convex, groupAM, plateLabel, projection, validAM } from "../app/garage/studio/plate.ts";
+import { compact, convex, groupAM, plateFaceDepth, plateHeightFraction, plateLabel, plateSize, projection, validAM } from "../app/garage/studio/plate.ts";
 import { fitPhoto, photoMounts, references, tireContacts } from "../app/garage/studio/photo-geometry.ts";
 import { readFileSync } from "node:fs";
 
@@ -30,14 +30,45 @@ test("AM grouping preserves zeroes and does not alter legacy, RU or US text", ()
   assert.equal(plateLabel({plate_country:"AM",plate_text:"old-1"}),"old-1");
 });
 
+test("only the AM passenger plate uses 520 by 112 proportions", () => {
+  assert.equal(plateFaceDepth("RU"), .004);
+  assert.equal(plateFaceDepth("US"), .004);
+  assert.equal(plateFaceDepth("AM"), .005);
+  assert.deepEqual(plateSize("AM"), { width: .556, height: .556 * 112 / 520, pixelWidth: 1440, pixelHeight: 310 });
+  assert.ok(Math.abs(plateHeightFraction("AM") * .556 / 3 - .556 * 112 / 520) < 1e-12);
+  assert.deepEqual(plateSize("RU"), { width: .556, height: .122, pixelWidth: 1440, pixelHeight: 320 });
+  assert.equal(plateHeightFraction("RU"), 1);
+  assert.deepEqual(plateSize("US"), { width: .376, height: .177, pixelWidth: 1440, pixelHeight: 700 });
+  assert.equal(plateHeightFraction("US"), 1);
+});
+
+test("the long plate stays centered on a perspective mount in the vehicle plane", () => {
+  const points = [[.3,.3],[.7,.28],[.74,.44],[.33,.51]];
+  const project = (matrix, u, v) => {
+    const x = u * 1440, y = v * 310;
+    const w = matrix[3]*x + matrix[7]*y + matrix[15];
+    return [0,1].map(i => (matrix[i]*x + matrix[i+4]*y + matrix[i+12]) / w);
+  };
+  const mount = projection(points, 1344, 820, 1440, 310);
+  for (const country of ["AM", "RU", "US"]) {
+    const fraction = plateHeightFraction(country);
+    const face = projection(points, 1344, 820, 1440, 310, fraction);
+    for (const u of [0, .5, 1]) for (const v of [0, .5, 1]) {
+      const actual = project(face, u, v);
+      const expected = project(mount, u, .5 + (v - .5) * fraction);
+      assert.ok(actual.every((value, i) => Math.abs(value - expected[i]) < 1e-7));
+    }
+  }
+});
+
 test("projective mapping hits all four source corners after scaling", () => {
   const points = [[.3,.3],[.7,.28],[.74,.44],[.33,.51]];
   assert.ok(convex(points));
   assert.equal(convex([points[0],points[2],points[1],points[3]]),false);
   assert.equal(convex(Array(4).fill(points[0])),false);
   for (const [w,h] of [[342,202],[1460,900],[3400,2100]]) {
-    const m = projection(points,w,h,1440,480);
-    [[0,0],[1440,0],[1440,480],[0,480]].forEach(([x,y],i) => {
+    const m = projection(points,w,h,1440,320);
+    [[0,0],[1440,0],[1440,320],[0,320]].forEach(([x,y],i) => {
       const divisor = x*m[3]+y*m[7]+m[15];
       assert.ok(Math.abs((x*m[0]+y*m[4]+m[12])/divisor-points[i][0]*w)<1e-7);
       assert.ok(Math.abs((x*m[1]+y*m[5]+m[13])/divisor-points[i][1]*h)<1e-7);

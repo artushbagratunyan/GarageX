@@ -1,4 +1,6 @@
-import {abs,max,mix,ramp,guide,range,sides,samples,sheet,wire,round,box,oval,bead,patch,PI,cos,sin} from "./geometry.mjs";
+import {abs,max,mix,ramp,guide,range,sides,samples,sheet,skin,wire,box,oval,PI,cos,sin} from "./geometry.mjs";
+import {seats,dashboard} from "./cabin.mjs";
+import {doorMirror} from "./mirrors.mjs";
 import {side,belt,face} from "./panels.mjs";
 
 // Stations through the roof rails. Keep the narrow, rounded Hofmeister return
@@ -27,8 +29,8 @@ function cap(s,q,u,d=0){
   const roll=1-Math.sqrt(max(0,1-u**14));
   const lift=mix(u**2.45,.54*u**2+.46*roll,t);
   const ridgeU=mix(.891,.312,ramp(754,2490,q));
-  const ridge=6.25*ramp(ridgeU-.085,ridgeU+.045,u)*ramp(ridgeU+.32,ridgeU+.045,u)*ramp(875,1200,q)*ramp(2290,2030,q);
-  const y=mix(c,edge,lift)-ridge + 7.5*ramp(860,1380,q)*ramp(2275,1995,q)*(1-u*u)**2;
+  const ridge=4.4*ramp(ridgeU-.117,ridgeU+.045,u)*ramp(ridgeU+.32,ridgeU+.045,u)*ramp(875,1200,q)*ramp(2290,2030,q);
+  const y=mix(c,edge,lift)-ridge + 9*ramp(860,1380,q)*ramp(2275,1995,q)*(1-u*u)**2;
   const end=Math.sign(q);
   const z0=face(end,830*u,y);
   const blend=Math.max(0,(abs(q)-1910)/390)**1.32;
@@ -106,14 +108,27 @@ export function roof(){
     const turn=[[-1260,1025],[-1258,1002],[-1247,982],[-1228,969],[-1195,lower(-1195)+4],[-1134,lower(-1134)]];
     const kink=guide(turn.map(([q,h])=>[q,h]));
     sheet("Paint",range(-1260,-1134,24),4,(q,v)=>cab(q,mix(lower(q),kink(q),v),1.8));
-    const upper=samples(135,t=>{const q=mix(-1260,685,t);return [q,glassTop(q)]});
-    const lowerLine=samples(60,t=>{const q=mix(685,-1134,t);return [q,lower(q)]});
-    const loop=[...upper,...lowerLine,...turn.slice(0,-1).reverse()];
-    const mapped=d=>loop.map(([q,y])=>cab(q,y,d));
-    wire("Seal",mapped(1),9.6,true);
-    wire("Chrome",mapped(8),6.1,true,10);
-    wire("Trim",upper.map(([q,y])=>cab(q,y-10,2)),3.7);
-    wire("Chrome",lowerLine.map(([q,y])=>cab(q,y-5,6.4)),2.95);
+    // Sweep the weatherstrip and bright channel around the complete aperture.
+    // Sample the corner returns in place. Resampling the whole perimeter by
+    // arc length missed the small-radius turn underneath the mirror.
+    const upper=samples(139,t=>{const q=mix(-1260,661,t);return [q,glassTop(q)]});
+    const returnFront=[[667,947],[672,938],[677,928],[679,922],[679,916],
+      [677,911],[673,908],[667,906.5],[657,lower(657)]];
+    const lowerLine=samples(94,t=>{const q=mix(650,-1134,t);return [q,lower(q)]});
+    const loop=[...upper,...returnFront,...lowerLine,...turn.slice(0,-1).reverse()];
+    const sweep=(name,profile)=>{
+      const n=loop.length-1;
+      const rings=loop.map(([q,h],index)=>{
+        const [p,a]=loop[(index+n-1)%n], [r,b]=loop[(index+1)%n];
+        const length=Math.hypot(r-p,b-a);
+        return profile.map(([d,o])=>cab(q-o*(b-a)/length,h+o*(r-p)/length,d));
+      });
+      skin(name,rings,s<0);
+    };
+    sweep("Seal",[[10,0],[9,7],[7,10],[4,11],[-2,10],[-5,5],[-5,-7],[-2,-11],
+      [4,-12],[7,-11],[9,-9],[10,0]]);
+    sweep("Chrome",[[13,0],[12.8,3],[11,5.8],[9,6],[6,4],[6,-5],[9,-7],
+      [11,-7],[12.8,-5],[13,0]]);
 
     // Windshield, backlight and roof follow one continuous longitudinal guide.
     for(const [a,b,mat] of [[-2300,-1680,"Paint"],[-1680,-937,"BackGlass"],[-937,224,"Paint"],[224,862,"Screen"],[862,2300,"Paint"]]){
@@ -152,43 +167,16 @@ export function roof(){
     }
     // Short seal at the feet of the C and A pillars.
     for(const z of [-1680,862])wire("Gap",samples(12,t=>cab(z,mix(belt(z),railY(z),t))),1.9);
-    // Door mirror pedestal, trailing glass, folded return and shaped cap.
-    const mount=[[650,882],[819,891],[736,948],[654,976],[650,882]];
-    patch("Post",mount,[738,916],(z,y,d)=>[s*(805+d),y,z],12);
-    oval("Seal",[s*827,928,704],[66,25,50],-.12*s);
-    const mirror=round(902,979,167.6,123,33,8);
-    const rim=(x,y,d)=>[s*x,y,632-.24*(x-902)+d];
-    sheet("Paint",mirror.length-1,15,(_,u,i)=>{
-      const [x,y]=mirror[i],a=u*PI*.5;
-      return rim(mix(906,x,cos(a)),mix(986,y,cos(a)),7+121*sin(a));
-    },false,true);
-    bead("Paint",mirror,rim,8,4.6);
-    bead("Gap",mirror,rim,16,1.35);
-    bead("Seal",mirror,rim,3,3.6);
-    bead("Trim",mirror,rim,6.4,2.6);
-    patch("Mirror",mirror,[908,975],rim,t=>1.4-1.3*t*t);
-    // A compact dark cabin, visible through the glass.
-    box("Seats",[s*381,789,-454],[508,551,158],55,[-.17,0,0]);
-    // Slim posts seen through the glazing, independent of the dark upholstery.
-    for(const x of [-71,71])wire("Trim",[[s*381+x,1024,-491],[s*381+x,1096,-511]],6);
-    box("Headrests",[s*381,1150,-510],[261,171,124],58,[-.11,0,0]);
-    box("Headrests",[s*393,1124,-1374],[259,136,141],48);
-    box("Seats",[s*485,649,-45],[510,179,660],58);
-    box("Cabin",[s*776,620,-207],[102,532,2020],28);
-    wire("Post",samples(18,u=>[s*(694+32*u),873-10*u,595-1510*u]),9);
+    doorMirror(s,cab);
+    seats(s);
     const blade=t=>cap(s,784+27*sin(t*PI),.04+.82*t,9);
     wire("Seal",samples(32,blade),5);
     wire("Trim",samples(24,t=>cap(s,790+28*sin(t*PI),.23+.44*t,15)),3.2);
     wire("Trim",[cap(s,844,.72,4),cap(s,829,.60,10),cap(s,814,.5,14)],5.5);
     oval("Post",cap(s,844,.72,7),[13,5,8]);
-    // Door casings and seat shoulder bolsters visible through the glazing.
-    for(const z of [-885,255])box("Seats",[s*764,808,z],[93,158,750],45);
-    for(const dx of [-190,190])box("Seats",[s*381+dx,809,-385],[96,421,98],32,[-.158,0,0]);
-    wire("Trim",[[s*317,1105,-502],[s*317,1072,-492]],4.4);
-
     oval("Seal",cap(s,1038,.49,2),[14,4,11]);
   }
-  box("Cabin",[0,830,603],[1490,247,474],78);
+  dashboard();
   box("Seats",[0,786,-1294],[1410,606,251],90);
   box("Cabin",[0,452,-40],[1480,175,2880],48);
   box("Seal",[0,1239,219],[220,69,43],19);
@@ -196,10 +184,7 @@ export function roof(){
 
   box("Post",[0,1033,-1588],[312,48,92],15);
   box("DarkRed",[0,1040,-1636],[248,23,9],4);
-  oval("Post",[375,937,523],[237,103,172]);
   box("Cabin",[0,1015,-1514],[1350,45,289],19);
-  wire("Steering",samples(52,u=>[385+176*cos(2*PI*u),913+154*sin(2*PI*u),261+73*sin(2*PI*u)]),17,true,10);
-  oval("Steering",[385,916,268],[102,82,53]);
   sunroof();
 }
 export const topY=(s,u)=>cap(1,s*2300,u)[1];

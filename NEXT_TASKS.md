@@ -1,8 +1,17 @@
 # Wave 5.6 next tasks
 
-**Updated 2027-01-01 · Target launch January 22, 2027**
+**Updated 2027-01-02 · Target launch January 22, 2027**
 
 [Project status](PROJECT_STATUS.md) identifies the verified revision, catalog codes and stock renders. [AGENTS.md](AGENTS.md) defines the working rules. This is a proposed sequence for improving exterior realism. Interior View is postponed. Wave 6 remains out of scope.
+
+## January 2 handoff
+
+- [x] Verify the remote baseline `53a10c9520fa93bf6e7fb1c49de4ae1fbacb7a56` on `feature/wave5-6-model-quality` and preserve existing work.
+- [x] Check the E39 (`a5823c0190`) and W124 (`b0d0bc8634`) versions, the four derived WebPs and the original shared W211 mapping in a separate checkout.
+- [x] Confirm the 520 × 112 AM ratio, RS6 clearance, unchanged RU and US artwork and saved plate placements. Review the [verification results](docs/wave5-6-quality-progress.md).
+- [x] Record owner visual approval of the refinements following the 106-pair comparison.
+- [ ] Review the pull request and required GitHub checks against `dev`. Keep merge and deployment subject to separate approval.
+- [ ] Repeat on physical phones before release. The restored W211 requires documented component rights and exact trim verification before any publication.
 
 ## Handoff
 
@@ -19,7 +28,10 @@
 ## January 1 handoff
 
 - [x] Retire the 1997 S600 on `feature/wave5-6-model-quality` from `c597260`. Static catalog and syntax checks passed. The follow-up to `f2f10ae` uses the API error envelope in the saved-record regression test.
-- [ ] Check CI and sync the primary workspace while preserving local W211 files. Confirm the old catalog row is hidden and saved entries still open. The Windows checkout was not tested here.
+- [x] On 2027-01-01, verify all three [CI jobs](https://github.com/artushbagratunyan/GarageX/actions/runs/53074301881) and fast-forward the primary Windows checkout on `feature/wave5-6-model-quality` to `53a10c9520fa93bf6e7fb1c49de4ae1fbacb7a56`. Back up local changes and PostgreSQL, preserve the restored W211 and confirm 59 selectable variants, 41 interactive, 18 photo-only and 21 makes. Verify the retired ID is rejected for new selections and saved entries remain readable. See [local checks](PROJECT_STATUS.md#2027-01-01--primary-windows-checkout).
+- [x] Check preview freshness, 55 frontend tests, 48 Django tests and the live Chrome catalog. Confirm W140, V140 and S600 searches return zero. Verify camera controls, My Garage, 3D/2D switching and paint persistence on the four remaining review cars with isolated test data. Open the existing private gallery.
+- [x] Repeat four consecutive mouse saves with normal motion in Chrome on isolated data. All four succeeded in the original order. The earlier timeout did not recur. Watch for delays during device review.
+- [ ] Review E39, W124, local W211 and AMG GT separately on desktop and a physical phone. Ignore the historical S600 in the private comparison. Production rebuild and physical-device checks were skipped during synchronization. Keep W211 private pending component rights and E320 trim verification.
 
 - [x] Resume on `feature/wave5-6-model-quality` at `0f8c6b3b8793dcf16ba445ff6d73cc332d3fded2`. Preserve previous work, replace intersecting roof geometry, and refine W124, S600 and AMG GT assets. Refresh both public images per car. See [evidence and remaining issues](docs/wave5-6-quality-progress.md).
 - [x] Verify all five local vehicles in the primary production build and compare the E39 roof at three elevated angles. Primary checks passed on January 1. See the linked verification record.

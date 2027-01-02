@@ -1,6 +1,6 @@
 # Wave 5.6 vehicle quality audit
 
-**1 January 2027 · `feature/wave5-6-model-quality` · inventory after retiring the S600 from `c597260`**
+**2 January 2027 · `feature/wave5-6-model-quality` · local review over `53a10c9`**
 
 The review set covers **59 variants, 39 GLBs and 16 photos**. The 530i, E320 W124 and AMG GT revisions reuse existing variant codes. The 20 earlier replacement cases remain open. See the [asset ledger](wave5-vehicle-assets.md) for file paths, credits, available modes and local differences, and [project status](../PROJECT_STATUS.md) for verification and publication status.
 
@@ -67,11 +67,13 @@ The FK8 shares one body across three catalog codes. Counts below sum stored mesh
 | 2012 Lamborghini Aventador LP 700-4 Coupe | `lamborghini-aventador-2012-lp700-4` | 1,876,052 | 298,902 | Raised doors interrupt the normal exterior comparison. Check a closed configuration and side glass. |
 | 1995 Toyota Supra Coupe · A80 (Mk IV) | `toyota-supra-a80-1995` | 4,832,884 | 435,654 | Revisit wheel offset, thick bezels and broad white glare on the bumper. |
 | 2018 Lexus LC 500 Coupe · URZ100 | `lexus-lc-500-2018` | 3,543,928 | 253,741 | Check the wide fenders, projecting lip and aftermarket-style wheels against the stock variant. |
-| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | `mercedes-e-class-w124-1994-e320` | 2,444,952 | 231,156 | Revised pillars, side glass, weatherstrips, shoulder, bumper returns, optics and eight-hole wheel machining. The arches and tires still have visible facets. Keep the unfinished label. |
+| 1994 Mercedes-Benz E-Class E320 Sedan · W124 | `mercedes-e-class-w124-1994-e320` | 2,910,192 | 269,386 | Finer arch lips and grounded tires, revised eight-hole wheels, neutral suspension and revised optical and trim details. The rear opening still has a flatter upper section. Simplified pillars and seats remain. Keep the unfinished label. |
 | 2021 Tesla Model 3 Standard Range Plus Sedan · Pre-Highland | `tesla-model-3-2021` | 183,756 | 26,942 | Round the faceted arches, improve windshield transitions and deepen the light assemblies. |
-| 2002 BMW 5 Series 530i Sedan · E39 | `bmw-5-e39-2002-530i` | 3,138,816 | 545,466 | The cut roof opening now carries a curved glass pane. Review panel reflections, cabin detail and lamp transitions. Keep the prototype label. |
+| 2002 BMW 5 Series 530i Sedan · E39 | `bmw-5-e39-2002-530i` | 3,330,492 | 584,018 | Smooth cap highlights, revised mounts and trim, rebuilt seat shapes and separate lamp details. Roof glass remains clear of steel. Review highlights at the shoulder and rear lamps. Keep the prototype label. |
 
-### Revisions since the baseline
+### Historical comparison through 1 January, before S600 retirement
+
+See the [2 January measurements](wave5-6-quality-progress.md) for the local E39 and W124 revisions.
 
 | Vehicle | Previous local bytes / triangles | Review SHA-256 prefix | Review bytes / triangles |
 | --- | ---: | --- | ---: |

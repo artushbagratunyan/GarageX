@@ -26,4 +26,10 @@ December SHA-256 99ec8fdfd1be1d8466ed48e969ded02d08d11d943c938befc68be6f1f033ee7
 
 Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
 Replaced the fan over the solid roof with a cut opening, a grid of curved glass and a recessed seal. Kept the 2002 non-Sport sedan and all other material groups. Independent GarageX exterior study.
-Current SHA-256 587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d
+1 January SHA-256 587ccda2ea07cf40bf8f786eeb5d86cfddd6cadb465ed8afa1f123cea964726d
+
+Wave 5.6 · 2 January 2027 · GLB and both derived WebP views
+GarageX revised the mirror caps, seals and mounting trim, body highlights,
+handles, lamp internals, bumpers and visible cabin. This remains an original
+2002 non-Sport prototype with the existing sunroof and Style 82 wheels.
+Current SHA-256 a5823c0190e6a13c2910ed9b18060cd9bbcf61816395d9ffa6e1cd08690b961d

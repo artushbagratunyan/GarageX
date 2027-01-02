@@ -1,6 +1,6 @@
 // E39 only. No sweep, regeneration, UV edits or re-serialization of other studies.
 import { createHash } from "node:crypto";
-import {readFileSync,writeFileSync} from "node:fs";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import * as T from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -28,14 +28,14 @@ const digest=data=>createHash("sha256").update(data).digest("hex");
 if(digest(readFileSync(target)).slice(0,10)!==row.version)throw Error("E39 source bytes do not match registry");
 const materials={
   Paint:["B8BDC6",.76,.291],Liner:["101114",0,.91],Gap:["080A0C",.09,.54],Seal:["101216",.08,.59],
-  Recess:["575B63",.29,.40],Post:["12151a",.14,.27],Trim:["424750",.6,.35],Chrome:["c3c9ce",.91,.157],
-  SideGlass:["152431",.29,.089,.62],Screen:["192937",.35,.086,.52],BackGlass:["141f2a",.23,.109,.67],
-  RoofGlass:["101620",.28,.10],Mirror:["ccd1dc",1,.06],Seats:["222328",0,.64],Headrests:["2a2b2f",0,.65],Steering:["202124",.07,.49],Cabin:["23262b",0,.75],
+  Recess:["71767e",.42,.46],Post:["12151a",.14,.27],Trim:["424750",.6,.35],Chrome:["c3c9ce",.91,.157],
+  SideGlass:["162432",.27,.089,.565],Screen:["192937",.35,.086,.48],BackGlass:["141f2a",.23,.109,.67],
+  RoofGlass:["101620",.28,.10],Mirror:["a7b8cb",.83,.128],Seats:["76797C",0,.76],Headrests:["727578",0,.74],Steering:["202124",.07,.49],Cabin:["23262b",0,.75],
   Void:["08090c",.02,.84],Grille:["16191c",.27,.39],Slat:["424752",.45,.34],Optic:["999eac",.93,.19],
-  Reflector:["adafb6",.89,.226],Halo:["d6dedc",.44,.23,1,"504930"],Prism:["bbbdc1",.79,.27],
-  Beam:["253c50",.52,.073],Lens:["344751",.25,.09,.27],Crystal:["9cabbf",.42,.125,.45],
-  Amber:["934618",.37,.23],Flute:["b06b30",.54,.19],TailCover:["a00b15",.21,.104,.35],Ruby:["940911",.42,.2,1,"260206"],
-  DarkRed:["5c0511",.35,.22],BrightRed:["C50818",.45,.17,1,"260409"],ClearTail:["949CA3",.83,.18],
+  Reflector:["adafb6",.89,.226],Halo:["c2cacc",.47,.236,1,"282425"],Prism:["bbbdc1",.79,.27],
+  Beam:["253c50",.52,.073],Lens:["334047",.27,.088,.375],Crystal:["9cabbf",.42,.125,.45],
+  Amber:["763f20",.38,.27],Flute:["985e2c",.52,.25],TailCover:["990e15",.23,.092,.27],Ruby:["940911",.42,.2,1,"260206"],
+  DarkRed:["5c0511",.35,.22],BrightRed:["C50818",.45,.17,1,"260409"],ClearTail:["A7AEB5",.67,.193],
   Badge:["0e1014",.34,.26],BadgeWhite:["efefef",.3,.27],BadgeBlue:["157ecd",.28,.32],BadgeRim:["cdd2de",.95,.19],
   ...wheelMaterials,
 };
@@ -96,7 +96,7 @@ const data=await new GLTFExporter().parseAsync(model,{binary:true});
 await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({"meshopt.encoder":MeshoptEncoder,"meshopt.decoder":MeshoptDecoder});
 const doc=await io.readBinary(new Uint8Array(data));
-doc.getRoot().getAsset().extras={creator:"GarageX",prototype:true,reference:row.credit.url,description:"2002 530i E39 sedan. Original section and panel study, Style 82 wheels."};
+doc.getRoot().getAsset().extras={creator:"GarageX",prototype:true,reference:row.credit.url,description:"2002 530i E39 sedan. Revised door mirrors, lights, bumpers and cabin. Original section and panel study, Style 82 wheels."};
 await doc.transform(weld(),meshopt({encoder:MeshoptEncoder,level:"medium",quantizePosition:16,quantizeNormal:12}));
 // Quantization can merge adjacent coordinates at the tips of revolved
 // surfaces. Test in the final attribute space, after the meshopt transform.
@@ -134,6 +134,14 @@ const mount=(y,z)=>({node:"root",position:[0,y*k,(z-center)*k],rotation:[0,z>0?0
 const entry={...row,original:{color:"#B8BDC6",finish:"metallic"},version:digest(bytes).slice(0,10),groups,attachments:{plateFront:mount(.448,2.392),plateRear:mount(.754,-2.285)}};
 const updated=raw.replace(/^[ \t]*\{"codes":\["bmw-5-e39-2002-530i"\].*$/m,m=>"  "+JSON.stringify(entry)+(m.trimEnd().endsWith(",")?",":""));
 if(JSON.stringify(JSON.parse(updated))!==JSON.stringify(entries.map(e=>e===row?entry:e)))throw Error("Unexpected registry change");
-writeFileSync(target,bytes);
-writeFileSync(registry,updated);
+// The review export never touches the installed GLB, studies or previews.
+if (process.argv.length===3 && process.argv[2]==="--candidate") {
+  const folder=new URL("../../../.local/wave56/final-refinement/e39/",import.meta.url);
+  mkdirSync(folder,{recursive:true});
+  writeFileSync(new URL("candidate.glb",folder),bytes);
+  writeFileSync(new URL("candidate.json",folder),JSON.stringify(entry,null,2)+"\n");
+} else if (process.argv.length===2) {
+  writeFileSync(target,bytes);
+  writeFileSync(registry,updated);
+} else throw Error("Usage: node tools/e39/export.mjs [--candidate]");
 console.log(code,digest(bytes),bytes.length,tris,"triangles",nodes.size,"nodes");

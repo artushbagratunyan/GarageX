@@ -38,13 +38,14 @@ export function add(name,geo){
 }
 // Calculate normals only after the full compound curvature has been applied.
 // Join the normals at the closing edge of a wrapped surface.
-export function sheet(name,U,V,fn,flip=false,wrap=false){
+export function sheet(name,U,V,fn,flip=false,wrap=false,normalAt=null){
   if(typeof U==="number")U=range(0,1,U);
   if(typeof V==="number")V=range(0,1,V);
   const w=U.length, h=V.length;
-  const p=[],index=[],uv=[];
+  const p=[],index=[],uv=[],normals=[];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     p.push(...fn(U[i],V[j],i,j));uv.push(i/(w-1),j/(h-1));
+    if(normalAt)normals.push(...normalAt(U[i],V[j],i,j));
     const k=j*w+i;
     if(i&&j)index.push(k-w-1,k-w,k,k-w-1,k,k-1);
   }
@@ -52,7 +53,9 @@ export function sheet(name,U,V,fn,flip=false,wrap=false){
   const geo=new T.BufferGeometry();
   geo.setAttribute("position",new T.Float32BufferAttribute(p,3));
   geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
-  geo.setIndex(index);geo.computeVertexNormals();
+  geo.setIndex(index);
+  if(normalAt)geo.setAttribute("normal",new T.Float32BufferAttribute(normals,3));
+  else geo.computeVertexNormals();
   if(wrap){
     const n=geo.attributes.normal;
     for(let j=0;j<h;j++){

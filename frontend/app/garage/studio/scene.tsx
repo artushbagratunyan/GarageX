@@ -7,7 +7,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { addReflection } from "./floor";
 import { createAutoOrbit } from "./auto-orbit";
 import { showroomScale } from "./photo-geometry";
-import { drawPlate, type Plate } from "./plate";
+import { drawPlate, plateFaceDepth, plateSize, type Plate } from "./plate";
 import { projectedBounds, showroom, showroomEye, SHOWROOM_DISTANCE, type VehicleInstance } from "./model";
 import type { Paint, ViewerAsset } from "./types";
 
@@ -100,14 +100,15 @@ function MountedPlates({ asset, plate }: { asset: ViewerAsset; plate: Plate }) {
     invalidate();
     return () => map.dispose();
   }, [plate_country, plate_text, plate_state, asset, invalidate, renderer]);
-  const width = plate_country === "US" ? .376 : .556;
-  const height = plate_country === "AM" ? width / 3 : plate_country === "RU" ? .122 : .177;
+  const { width, height } = plateSize(plate_country);
+  const face = plateFaceDepth(plate_country);
+  const backing = face - .001;
   return mounts.map(({ position, rotation, scale = 1 }, i) => <group key={i} position={position} rotation={rotation} scale={scale}>
-    <mesh position={[0,0,-.009]}>
-      <boxGeometry args={[width+.012, height+.012, .024]} />
+    <mesh position={[0,0,(backing - .021) / 2]}>
+      <boxGeometry args={[width+.012, height+.012, backing + .021]} />
       <meshStandardMaterial color="#141414" roughness={.65} />
     </mesh>
-    <mesh ref={node => { faces.current[i] = node; }} position={[0,0,.004]}>
+    <mesh ref={node => { faces.current[i] = node; }} position={[0,0,face]}>
       <planeGeometry args={[width, height]} />
       <shaderMaterial vertexShader={printVertex} fragmentShader={printFragment} toneMapped={false} />
     </mesh>

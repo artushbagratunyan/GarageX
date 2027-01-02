@@ -1,6 +1,12 @@
 # GarageX project status
 
-**2027-01-01 · Wave 5.6 · vehicle refinements and browser verification**
+**2027-01-02 · Wave 5.6 · owner-approved exterior and plate refinements**
+
+The owner approved the E39, W124 and Armenian plate results for publication on `feature/wave5-6-model-quality`. The verified starting revision is `53a10c9520fa93bf6e7fb1c49de4ae1fbacb7a56`. The [verification record](docs/wave5-6-quality-progress.md) covers model versions, clearances, preview matching and browser checks. The shared catalog retains the original W211 study. The S600 remains retired.
+
+The release target is January 22, 2027. A physical-phone review, integration approval and release validation remain separate steps.
+
+### Earlier context
 
 The first stable release target is **January 22, 2027**. Continue in the primary GarageX workspace on `feature/wave5-6-model-quality`. At the start of the December 31 integration, local HEAD and the remote feature tip matched `90eb5b67aa54630f43319727eb3512d487a20b36`. Remote `dev` still matched the merge below. [AGENTS.md](AGENTS.md) and [NEXT_TASKS.md](NEXT_TASKS.md) cover the development rules and follow-up.
 
@@ -35,24 +41,38 @@ The [Wave 5](docs/wave5-progress.md) and [Wave 5.5](docs/wave5-5-progress.md) lo
 
 On `feature/wave5-6-model-quality`, starting from verified `c597260`, removed the W140/V140 from new imports, catalog results, selection and shipped assets. Existing databases may retain the old row for saved vehicles. No migration, reset or user data deletion is needed. The gallery and prior test reports below predate this change.
 
-Static checks verified the remaining mappings, preview versions, orbit fixture codes and Python and JavaScript syntax. This workspace used the GitHub connector without a full checkout or Django dependencies. The first CI run on `f2f10ae` caught an incorrect assertion in the retirement test. The API rejected the retired ID as expected. The corrected assertion checks the existing `errors.variant_id` response. Check the follow-up CI run and review the primary Windows checkout separately.
+The first CI run on `f2f10ae` caught an incorrect assertion in the retirement test. The API rejected the retired ID as expected. The corrected assertion checks the existing `errors.variant_id` response. [GitHub Actions](https://github.com/artushbagratunyan/GarageX/actions/runs/53074301881) passed all three jobs on the follow-up revision.
+
+### 2027-01-01 · Primary Windows checkout
+
+Verified `feature/wave5-6-model-quality` against GitHub and fast-forwarded from `c597260` to `53a10c9520fa93bf6e7fb1c49de4ae1fbacb7a56`. Backed up tracked and untracked changes and verified the PostgreSQL dump before updating. Preserved the local W211 mapping, credits, GLB and both previews. The shared branch still supplies the original study. The local restoration remains restricted. No commit, push or integration into `dev` or `main`.
+
+Read-only checks on the primary database found 60 stored variants and 59 selectable variants across 21 makes, including 41 interactive and 18 photo-only entries. Search and options excluded W140. Its direct detail returned 404 and garage selection rejected its ID. Existing garage records serialized successfully. All 14 table fingerprints matched the backup. No import, migration or draft purge ran against the primary database.
+
+The preview check required zero updates. All 55 frontend tests passed, including the E39 sunroof, C190 materials and model clearances. Django checks and migration status passed. Chrome verified all 12 served model, render and thumbnail files for E39, W124, local W211 and AMG GT against their local hashes. The retired model and both previews returned 404.
+
+All 48 Django tests passed in two isolated runs (43 core and five photo tests). Chrome used the running development frontend and a separate Django test server with synthetic data. The catalog showed 59 variants, 41 in 3D and 18 in 2D. W140, V140 and S600 each returned zero. Orbit controls passed. All four cars loaded in My Garage, drew detailed WebGL frames, switched between 3D and 2D, and retained metallic paint after reopening.
+
+An initial script missed the catalog button's longer accessible name. A subsequent fourth save timed out waiting for a stable button. A full repeat passed in reverse order with reduced motion and mouse and keyboard activation. Repeating the original order with normal motion activated all four save buttons by mouse in 416–513 ms each. The earlier timeout remains unexplained. No production rebuild or physical phone review in this pass.
+
+The primary app and both existing private review pages opened in Chrome. The gallery predates retirement and includes historical S600 views. The full exterior review includes the local W211. Visual approval remains open. The supplemental archive excluded 29 online-only files from an old Wave 4.5 Turbopack cache. Those placeholders were left intact.
 
 ## Repository inventory
 
-The table projects the inventory after applying the removal to the primary review workspace. The shareable feature branch uses the original W211 prototype in place of the private restoration. It has 19 artist codes across 17 binaries, 22 studies and the same 18 photo-only codes.
+This inventory covers the shared checkout after retirement of the S600. The W211 uses the original GarageX study. Local experiments and unregistered source files do not count toward the totals.
 
 The [catalog importer](backend/vehicles/management/commands/import_catalog.py) defines four US combinations, reads 30 rows from [variants.csv](backend/vehicles/variants.csv) and processes 26 [Armenian market records](backend/vehicles/armenia.json). One enriches the existing Camry XV70. This yields **59 unique variant codes across 21 brands** from source files. An installation can have other records and admin overrides.
 
 | Default coverage | Variant codes | Active GLBs |
 | --- | ---: | ---: |
-| [Artist models](backend/vehicles/studio_assets.json), including three unfinished | 20 | 18 |
-| [GarageX prototypes](backend/vehicles/studies.json) | 21 | 21 |
+| [Artist models](backend/vehicles/studio_assets.json), including two unfinished | 19 | 17 |
+| [GarageX prototypes](backend/vehicles/studies.json) | 22 | 22 |
 | Photo only | 18 | 0 |
 | Total | 59 | 39 |
 
-Three FK8 variants share one exterior. The 39 active binaries total 83,477,152 bytes. A separate local GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
+Three FK8 variants share one exterior. The 39 active binaries total 74,458,076 bytes. A separate source GLB is the W124 input shell. There are 39 distinct model renders and 55 public thumbnails. The [full inventory](docs/wave5-vehicle-assets.md) details other vehicles.
 
-### Priority vehicles in this local checkout
+### Priority vehicles in the shared checkout
 
 Vehicle links open the local stock renders. Paths below are relative to [frontend/public/models](frontend/public/models). Versions are the first ten hexadecimal characters of each active GLB's SHA-256.
 
@@ -60,9 +80,9 @@ Vehicle links open the local stock renders. Paths below are relative to [fronten
 | --- | --- | --- |
 | [2021 BMW M4 Competition G82](frontend/public/studio/renders/bmw-m4-g82-2021-competition.webp) · `bmw-m4-g82-2021-competition` | `bmw-m4-g82/competition.glb` · `3b34dbb739` | Benchmark. Separate M Performance graphics. Saved paint uses the explicit ID `bmw-m4-g82-competition`. |
 | [2016 Audi R8 4S](frontend/public/studio/renders/audi-r8-4s-2016.webp) · `audi-r8-4s-2016` | `audi-r8-4s/studio.glb` · `d1cb9f7156` | Licensed, unfinished. Missing mirrors and simplified cockpit per [credits](frontend/public/models/audi-r8-4s/CREDITS.txt). |
-| [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `mercedes-w211/restored.glb` - `61c69960f7` | Unfinished W211. Sport trim, upstream rights and E320 accuracy require review. |
-| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `b1bae0606d` | Unfinished OverLord derivative. [Detail tool](frontend/tools/detail-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
-| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `587ccda2ea` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
+| [2005 Mercedes E320 W211](frontend/public/studio/renders/mercedes-e-class-w211-2005-e320.webp) · `mercedes-e-class-w211-2005-e320` | `studies/mercedes-e-class-w211-2005-e320.glb` · `04e352a07d` | Original GarageX prototype. Keep this version until an alternative has verified rights and trim. |
+| [1994 Mercedes E320 W124](frontend/public/studio/renders/mercedes-e-class-w124-1994-e320.webp) · `mercedes-e-class-w124-1994-e320` | `e-class-w124/detailed.glb` · `b0d0bc8634` | Unfinished OverLord derivative. [Refinement tool](frontend/tools/refine-w124.mjs) uses `studio.glb` · `622d6921d7`. Review wheel openings, doors and trim. |
+| [2002 BMW 530i E39](frontend/public/studio/renders/bmw-5-e39-2002-530i.webp) · `bmw-5-e39-2002-530i` | `studies/bmw-5-e39-2002-530i.glb` - `a5823c0190` | Non-Sport 530i prototype. Review shoulder reflections, rear optics and seams. |
 | [2016 Mercedes-AMG GT](frontend/public/studio/renders/mercedes-amg-gt-c190-2016.webp) · `mercedes-amg-gt-c190-2016` | `amg-gt-c190/studio.glb` · `5a4ac06060` | Revised wheels, glass, light covers, normals, brake materials and projector intensity. |
 
 ## How the studio works
