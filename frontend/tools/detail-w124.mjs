@@ -1,6 +1,6 @@
 // Non-destructive trim pass for OverLord's unfinished W124. Always start
 // from the preserved, attributed Wave 5 shell, never from an earlier pass.
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
@@ -105,5 +105,8 @@ for (const [name,parts,color,metal] of [
   scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(primitive)));
 }
 const output = await io.writeBinary(doc);
-await writeFile(new URL("detailed.glb",dir),output);
+// This earlier study is useful for comparisons. Never replace the registered refinement.
+const review = new URL("../../.local/wave56/", import.meta.url);
+await mkdir(review, {recursive:true});
+await writeFile(new URL("w124-comparison.glb",review),output,{flag:"wx"});
 console.log(hash(output),output.length);

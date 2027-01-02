@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Maximize, Minimize } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { convex, defaults, drawPlate, projection, type Plate, type Point, type Studio } from "./plate";
+import { convex, defaults, drawPlate, plateHeightFraction, projection, type Plate, type Point, type Studio } from "./plate";
 import { fitPhoto, measureImage, photoMounts, references, type Geometry } from "./photo-geometry";
 
 type Size = {width:number; height:number};
@@ -16,7 +16,8 @@ function Overlay({ plate, points, size }: { plate: Plate; points: Point[]; size:
     const span = Math.max(...points.map(([x]) => x)) - Math.min(...points.map(([x]) => x));
     const density = Math.min(1, Math.max(1/16, span * size.width * window.devicePixelRatio * 2 / 1440));
     drawPlate(canvas, plate, false, density);
-    canvas.style.transform = "matrix3d(" + projection(points, size.width, size.height, canvas.width, canvas.height).join(",") + ")";
+    const fraction = plateHeightFraction(plate.plate_country);
+    canvas.style.transform = "matrix3d(" + projection(points, size.width, size.height, canvas.width, canvas.height, fraction).join(",") + ")";
   }, [plate, points, size]);
   return <canvas ref={ref} aria-hidden className="gx-projection" />;
 }

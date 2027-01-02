@@ -7,3 +7,12 @@ GarageX changes include static mesh preparation, named component bindings, Mesho
 Redistribute with creator, title, source, license and change notices.
 Source SHA-256 28efb2e0cd593d8b02103fd051a826b5eb35e0314baa3f4a5df8c58de561080b
 Studio SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7
+
+Wave 5.6 · 2026-12-31 · studio.glb and derived studio WebPs
+Aligned the steering angle, wheels, brake hardware and spokes. Separated optical covers from glazing. Revised cabin and trim materials, corrected isolated normals and centered both plate mounts.
+Previous registered SHA-256 e0c582719b5b7dd05f493db34a3077bb19041682dba8304da5f49bd6b31753a7
+December SHA-256 0c7dded778c7571d8c5fc7042757d4f586dc8d9f8727ee6b4f38d1db8cb0cd35
+
+Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
+Reduced projector emission and adjusted rotor, inner wheel and caliper finishes. The entire binary geometry chunk is unchanged.
+Current SHA-256 5a4ac06060aa1fd40252c2c3c32a5698a170c78e81e7e3d91ed833c7116c031d

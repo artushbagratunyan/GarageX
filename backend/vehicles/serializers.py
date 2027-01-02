@@ -3,7 +3,7 @@ from rest_framework import serializers
 from django.core.exceptions import ValidationError
 
 from .models import VehicleVariant, validate_performance
-from .registry import ASSETS, REFERENCES, RENDERS, asset_for
+from .registry import ASSETS, REFERENCES, RENDERS, RETIRED_CODES, asset_for
 
 IDENTITY = ("make", "model", "year", "generation", "engine", "fuel", "transmission")
 
@@ -35,6 +35,13 @@ class VariantSerializer(serializers.ModelSerializer):
     asset = serializers.SerializerMethodField()
     performance = serializers.SerializerMethodField()
     studio_preview = serializers.SerializerMethodField()
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # Preserve saved garage details and any custom photo, but omit retired stock art.
+        if instance.code in RETIRED_CODES and instance.image == f"/studio/renders/{instance.code}.webp":
+            data["image"] = ""
+        return data
 
     def get_studio_preview(self, variant) -> dict | None:
         reference = REFERENCES.get(variant.code, {})

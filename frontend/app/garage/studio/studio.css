@@ -3,10 +3,6 @@
   color: #eee; background: #292b30; border: var(--line); border-radius: 7px;
   font: inherit; font-size: 13px; width: 78px; height: 40px; padding: 0 5px;
 }
-@media (max-width: 400px) {
-  .studio .studio-tools { gap: 1px; }
-  .studio .studio-tools button { width: 34px; }
-}
 .studio .studio-note { margin-bottom: 16px; }
 .studio-bar, .studio-tools, .studio-toggle, .studio-foot, .paint-summary, .paint-head, .paint-hex, .finish-selector > div {
   display: flex; align-items: center; gap: 10px;
@@ -98,11 +94,12 @@
   .studio { margin-inline: -10px; }
   .studio-toggle { flex: 1; }
   .studio .studio-toggle button { flex: 1; padding-inline: 6px; white-space: nowrap; }
-  .studio-tools { bottom: 7px; gap: 1px; }
+  .studio-tools { bottom: 7px; gap: 1px; width: min(calc(100% - 8px), 293px); }
   .studio-stage { --camera-inset: 42px; }
   .studio-bar { align-content: flex-start; min-height: 106px; }
   .studio-bar > .paint-summary { width: 100%; min-height: 46px; }
-  .studio .studio-tools button { width: 40px; }
+  .studio .studio-tools button { flex: 1; min-width: 0; padding: 0; }
+  .studio .studio-tools select { flex: 0 0 74px; width: 74px; }
   .studio-bar .g-actions { width: 100%; justify-content: space-between; }
   .studio-bar .paint-summary { font-size: 12px; }
   .studio-bar .g-primary { padding: 9px; }

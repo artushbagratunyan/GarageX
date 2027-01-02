@@ -28,7 +28,7 @@ def catalog(request):
     filters = dict(params.validated_data)
     search = filters.pop("q", "")
     search = re.sub(r"\bAvante\b", "Elantra", search, flags=re.I)
-    rows = VehicleVariant.objects.all()
+    rows = VehicleVariant.catalog()
     li_auto = r"\bLi[\s-]+(?:Xiang|Auto)\b"
     if re.search(li_auto, search, re.I):
         rows = rows.filter(make__iexact="Li Auto")
@@ -78,4 +78,4 @@ class VariantOptions(AuthView):
 class VariantDetail(AuthView):
     @extend_schema(responses=VariantSerializer)
     def get(self, request, pk):
-        return Response(VariantSerializer(get_object_or_404(VehicleVariant, pk=pk)).data)
+        return Response(VariantSerializer(get_object_or_404(VehicleVariant.catalog(), pk=pk)).data)

@@ -4,7 +4,9 @@
 
 A digital garage for visual customization, verified vehicle specifications, maintenance and ownership costs.
 
-## Wave 5.5 studio preview
+## Wave 5.6 studio preview
+
+See the [exterior integration report](docs/wave5-6-quality-progress.md) for E39, W124 and C190 revisions. The shared catalog keeps the original W211 study. A separate local restoration is under rights review.
 
 The BMW M4 G82 is the visual benchmark. After the model loads, **2D image** freezes the current view with its paint, finish, graphics and confirmed plates. **3D view** restores the orbit. Only **Save customization** persists paint. If WebGL or the asset fails, GarageX can still show the original transparent preview. Private snapshots stay in the active page's memory. See the [visual review](docs/vehicle-visual-qa.md).
 

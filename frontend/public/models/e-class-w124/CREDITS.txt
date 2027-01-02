@@ -9,3 +9,20 @@ Source SHA-256 1c938900f43e9ea7faf23ea2d187283d023405a9ac642dea05a8af59e91bc7fc
 Studio SHA-256 622d6921d72fb9da0868391ab11e55f484ed09befe59344a510ab21ecef7d4d6
 GarageX derivative detailed.glb adds door seals, window surrounds, handles, glazing, wheel arch trim, seats and dashboard.
 Detailed SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
+
+Wave 5.6 · 2026-12-31 · detailed.glb and derived studio WebPs
+Eight-hole alloy faces, rim valves, revised liners and brake finishes, hood and trunk seams, bumper ribs, cladding, glazing, lens optics, handles and brightwork. Corrected shading normals at rim and seal corners.
+Previous registered SHA-256 9e552a5ecd0eb4259e3c16d34d89b9493f76738953482c9e4bec57020c8eb399
+December SHA-256 4068bad6bfdbc10ba7a713625a9fca0cbd4bbfb7711faeab11416c9088d3b83d
+
+Wave 5.6 · 1 January 2027 · GLB and both derived WebP views
+Reshaped the shoulder and upper panels, added paintable B-pillar sashes, fitted weatherstrips, bright rails, quarter glass division, eight-hole rims, sidewalls, arch liners, bumper ends, and lens reflectors. Corrected corner normals after compression. The artist exterior remains unfinished.
+1 January SHA-256 b1bae0606da774a049fbb5627b45a717ac8e951fffd27616b87b6866cc877597
+
+Wave 5.6 · 2 January 2027 · detailed.glb and both derived WebP views
+GarageX retained OverLord's original source file and adapted its exterior under
+the CC BY 4.0 terms above. Revised arch lips and liners, wheel alignment, tire
+shoulders, eight-hole alloys, brake and suspension finishes, glazing, body
+highlights, moldings, grille, lamps, bumpers and visible seating. The exterior
+remains unfinished. These changes do not imply endorsement by the artist.
+Current SHA-256 b0d0bc8634fd3abf50a61dac846460867c6593143d561053b4e60cc3f6eee0fb

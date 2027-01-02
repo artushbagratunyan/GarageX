@@ -2,7 +2,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator, URLValidator
 from django.db import models
 
-from .registry import validate_asset
+from .registry import RETIRED_CODES, validate_asset
 
 
 def validate_performance(value):
@@ -47,6 +47,10 @@ class VehicleVariant(models.Model):
     asset_config = models.JSONField(blank=True, null=True, help_text=(
         "Reviewed model manifest. Leave blank for the built-in mapping. See docs/vehicle-assets.md."
     ))
+
+    @classmethod
+    def catalog(cls):
+        return cls.objects.exclude(code__in=RETIRED_CODES)
 
     def clean(self):
         if self.asset_config is not None:

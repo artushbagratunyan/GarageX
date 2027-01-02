@@ -72,24 +72,24 @@
     "image": "/studio/renders/bmw-5-e39-2002-530i.webp",
     "mount": [
       [
-        0.141279,
-        0.649776
+        0.140248,
+        0.619764
       ],
       [
-        0.201759,
-        0.6688
+        0.20079,
+        0.637481
       ],
       [
-        0.202513,
-        0.723544
+        0.201548,
+        0.692402
       ],
       [
-        0.142147,
-        0.702234
+        0.14112,
+        0.672384
       ]
     ],
-    "version": "a58ee0c08d",
-    "revision": "1475943a111b70f9"
+    "version": "a5823c0190",
+    "revision": "23672cf7f6b7af1c"
   },
   "bmw-5-e60-2005-530i": {
     "image": "/studio/renders/bmw-5-e60-2005-530i.webp",
@@ -555,24 +555,24 @@
     "image": "/studio/renders/mercedes-amg-gt-c190-2016.webp",
     "mount": [
       [
-        0.140551,
-        0.638848
+        0.138288,
+        0.638131
       ],
       [
-        0.203783,
-        0.658879
+        0.201301,
+        0.658092
       ],
       [
-        0.205173,
-        0.716391
+        0.202696,
+        0.715505
       ],
       [
-        0.142065,
-        0.693828
+        0.139806,
+        0.693021
       ]
     ],
-    "version": "e0c582719b",
-    "revision": "ece41a3b0dd8eb09"
+    "version": "5a4ac06060",
+    "revision": "fdaacc69eb12364f"
   },
   "mercedes-c-class-w203-2004-c200": {
     "image": "/studio/renders/mercedes-c-class-w203-2004-c200.webp",
@@ -601,24 +601,24 @@
     "image": "/studio/renders/mercedes-e-class-w124-1994-e320.webp",
     "mount": [
       [
-        0.137507,
-        0.63576
+        0.137498,
+        0.635275
       ],
       [
-        0.20052,
-        0.655621
+        0.200512,
+        0.655114
       ],
       [
-        0.201339,
-        0.713261
+        0.201332,
+        0.712757
       ],
       [
-        0.138454,
-        0.690858
+        0.138446,
+        0.690376
       ]
     ],
-    "version": "9e552a5ecd",
-    "revision": "9dd64b0955f9de70"
+    "version": "b0d0bc8634",
+    "revision": "73db6636b4a79958"
   },
   "mercedes-e-class-w210-2000-e320": {
     "image": "/studio/renders/mercedes-e-class-w210-2000-e320.webp",

@@ -37,6 +37,29 @@ class PlateBrowser(StudioBrowserBase):
         expect(field).to_have_attribute("aria-invalid","true")
         field.fill("35aa555")
         self.check_layout("45-plate-editor")
+        # Check the actual ink, including font fallback, independently of the
+        # editor's CSS size. Exclude the inset border from both sampling areas.
+        sample = page.locator(".gx-sample canvas")
+        expect(sample).to_have_attribute("height", "310")
+        expect(sample).to_have_attribute("width", "1440")
+        ink = sample.evaluate("""canvas => {
+            const ctx = canvas.getContext('2d');
+            function bounds(left, width) {
+                const pixels = ctx.getImageData(left, 36, width, canvas.height - 72).data;
+                let top = canvas.height, bottom = -1;
+                for (let i = 0; i < pixels.length; i += 4) {
+                    if (Math.min(pixels[i], pixels[i+1], pixels[i+2]) >= 90) continue;
+                    const y = 36 + Math.floor(i / (4 * width));
+                    top = Math.min(top, y);
+                    bottom = Math.max(bottom, y);
+                }
+                return [top, bottom];
+            }
+            return [bounds(50, 185), bounds(250, 1140)];
+        }""")
+        for top, bottom in ink:
+            self.assertGreater(bottom - top, 90)
+            self.assertAlmostEqual((top + bottom) / 2, 154.5, delta=3)
         self.click("Save vehicle")
         self.heading("2021 BMW M4 Competition")
         page.get_by_text("AM · 35 AA 555", exact=True).wait_for()

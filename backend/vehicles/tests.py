@@ -17,6 +17,7 @@ from vehicles.registry import ASSETS, M4, REFERENCES, asset_for, validate_asset
 from vehicles.serializers import VariantSerializer
 
 PUBLIC = Path(__file__).resolve().parents[2] / "frontend" / "public"
+S600 = "mercedes-s-class-w140-1997-s600"
 
 
 class CatalogTests(APITestCase):
@@ -106,7 +107,11 @@ class CatalogTests(APITestCase):
                                              .exclude(code__startswith="us-").values_list("code", flat=True)))
         self.assertEqual(len(ASSETS), 41)
         self.assertEqual(len({a["path"] for a in ASSETS.values()}), 39)
-        self.assertEqual(sum(bool(a.get("prototype")) for a in ASSETS.values()), 22)
+        # The shared W211 study has a separate unfinished artist version in local review.
+        w211 = ASSETS["mercedes-e-class-w211-2005-e320"]
+        self.assertNotEqual(bool(w211.get("prototype")), bool(w211.get("unfinished")))
+        expected_studies = 22 if w211.get("prototype") else 21
+        self.assertEqual(sum(bool(a.get("prototype")) for a in ASSETS.values()), expected_studies)
         self.assertFalse(ASSETS["tesla-model-3-2021"].get("prototype"))
         self.assertNotIn("tesla-model-3-highland-2024", ASSETS)
         for row in VariantSerializer(VehicleVariant.objects.all(), many=True).data:
@@ -177,6 +182,29 @@ class CatalogTests(APITestCase):
             vehicle = VehicleVariant.objects.get(code=code)
             vehicle.asset_config = ASSETS["tesla-model-3-2021"]
             self.assertIsNone(asset_for(vehicle))
+
+    def test_retired_s600_is_unavailable_even_after_an_earlier_import(self):
+        self.assertFalse(VehicleVariant.objects.filter(code=S600).exists())
+        self.assertNotIn(S600, ASSETS)
+        old = VehicleVariant.objects.create(
+            code=S600, make="Mercedes-Benz", model="S-Class", generation="W140", year=1997,
+            image=f"/studio/renders/{S600}.webp",
+        )
+        saved = GarageVehicle.objects.create(owner=self.staff, variant=old, nickname="Saved")
+        call_command("import_catalog")
+        self.assertEqual(self.client.get("/api/vehicles/variants/", {"q": "W140"}).json(), [])
+        options = self.client.get("/api/vehicles/options/", {"make": "Mercedes-Benz"}).json()
+        self.assertNotIn("W140", options["generation"])
+        self.assertEqual(self.client.get(f"/api/vehicles/variants/{old.pk}/").status_code, 404)
+        response = self.client.post("/api/garage/vehicles/", {"variant_id": old.pk}, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("variant_id", response.data["errors"])
+        car = self.client.get(f"/api/garage/vehicles/{saved.pk}/").json()
+        self.assertEqual(car["nickname"], "Saved")
+        self.assertEqual(car["variant"]["code"], S600)
+        self.assertEqual(car["variant"]["image"], "")
+        self.assertIsNone(car["variant"]["asset"])
+        self.assertIsNone(car["variant"]["studio_preview"])
 
     def test_release_controls_and_safe_import(self):
         car = VehicleVariant.objects.get(code="bmw-m3-g80-2021-competition")

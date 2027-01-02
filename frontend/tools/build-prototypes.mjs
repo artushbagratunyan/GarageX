@@ -369,8 +369,27 @@ function build(row, params) {
 const entries=[];
 const licensed = new Set(JSON.parse(readFileSync(new URL("studio_assets.json", vehicles)))
   .flatMap(asset=>asset.codes));
+// Bespoke studies must retain their authored geometry, paint bindings and mounts.
+// Validate them before writing any generic studies, including on a checkout
+// where only some of the dedicated studies have joined the catalog.
+const dedicated = new Map();
+const current = JSON.parse(readFileSync(new URL("studies.json", vehicles)));
+for (const code of ["bmw-5-e39-2002-530i"]) {
+  if (licensed.has(code) || !data.some(row => row.code === code)) continue;
+  const entry = current.find(asset => asset.codes.includes(code));
+  const source = readFileSync(new URL(code + ".glb", target));
+  if (!entry?.prototype || createHash("sha256").update(source).digest("hex").slice(0,10) !== entry.version) {
+    throw Error("Check the dedicated study for " + code + " before regenerating other prototypes");
+  }
+  dedicated.set(code, entry);
+}
 for(const row of data) {
-  if (licensed.has(row.code) || !profiles[row.generation]) continue;
+  if (licensed.has(row.code)) continue;
+  if (dedicated.has(row.code)) {
+    entries.push(dedicated.get(row.code));
+    continue;
+  }
+  if (!profiles[row.generation]) continue;
   const params=profiles[row.generation];
   const {group,groups,attachments}=build(row,params);
   const raw=new Uint8Array(await new GLTFExporter().parseAsync(group,{binary:true}));
