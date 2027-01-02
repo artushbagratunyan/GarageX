@@ -1,0 +1,2 @@
+# Optional end-to-end suite uses an installed Chrome browser.
+playwright==1.66.1

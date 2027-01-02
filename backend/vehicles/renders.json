@@ -1,0 +1,945 @@
+{
+  "audi-r8-4s-2016": {
+    "image": "/studio/renders/audi-r8-4s-2016.webp",
+    "mount": [
+      [
+        0.142737,
+        0.588795
+      ],
+      [
+        0.203815,
+        0.605828
+      ],
+      [
+        0.206546,
+        0.66095
+      ],
+      [
+        0.145573,
+        0.641583
+      ]
+    ],
+    "version": "d1cb9f7156",
+    "revision": "c427f59e82b370e5"
+  },
+  "audi-rs6-c8-2020": {
+    "image": "/studio/renders/audi-rs6-c8-2020.webp",
+    "mount": [
+      [
+        0.143658,
+        0.613776
+      ],
+      [
+        0.206077,
+        0.632335
+      ],
+      [
+        0.205444,
+        0.689576
+      ],
+      [
+        0.143162,
+        0.668506
+      ]
+    ],
+    "version": "0c1ede97c2",
+    "revision": "e20ee160286f6dac"
+  },
+  "bmw-3-e46-2003-330i": {
+    "image": "/studio/renders/bmw-3-e46-2003-330i.webp",
+    "mount": [
+      [
+        0.141331,
+        0.653949
+      ],
+      [
+        0.201802,
+        0.673156
+      ],
+      [
+        0.202556,
+        0.727878
+      ],
+      [
+        0.142199,
+        0.706387
+      ]
+    ],
+    "version": "a110e88b82",
+    "revision": "01148896843e45d7"
+  },
+  "bmw-5-e39-2002-530i": {
+    "image": "/studio/renders/bmw-5-e39-2002-530i.webp",
+    "mount": [
+      [
+        0.140248,
+        0.619764
+      ],
+      [
+        0.20079,
+        0.637481
+      ],
+      [
+        0.201548,
+        0.692402
+      ],
+      [
+        0.14112,
+        0.672384
+      ]
+    ],
+    "version": "a5823c0190",
+    "revision": "23672cf7f6b7af1c"
+  },
+  "bmw-5-e60-2005-530i": {
+    "image": "/studio/renders/bmw-5-e60-2005-530i.webp",
+    "mount": [
+      [
+        0.141313,
+        0.652828
+      ],
+      [
+        0.201786,
+        0.671986
+      ],
+      [
+        0.20254,
+        0.726714
+      ],
+      [
+        0.142181,
+        0.705272
+      ]
+    ],
+    "version": "11bd978597",
+    "revision": "34330a6b6cb1aa69"
+  },
+  "bmw-5-f10-2012-528i": {
+    "image": "/studio/renders/bmw-5-f10-2012-528i.webp",
+    "mount": [
+      [
+        0.141307,
+        0.651462
+      ],
+      [
+        0.201784,
+        0.67056
+      ],
+      [
+        0.202537,
+        0.725294
+      ],
+      [
+        0.142175,
+        0.703911
+      ]
+    ],
+    "version": "a8db2f9c1b",
+    "revision": "378ff8d018ced76a"
+  },
+  "bmw-m3-e46-2003": {
+    "image": "/studio/renders/bmw-m3-e46-2003.webp",
+    "mount": [
+      [
+        0.136278,
+        0.623339
+      ],
+      [
+        0.200703,
+        0.643063
+      ],
+      [
+        0.201541,
+        0.702082
+      ],
+      [
+        0.13725,
+        0.679695
+      ]
+    ],
+    "version": "bb7af6a631",
+    "revision": "b1ea735909f7a670"
+  },
+  "bmw-m4-g82-2021-competition": {
+    "image": "/studio/renders/bmw-m4-g82-2021-competition.webp",
+    "mount": [
+      [
+        0.136166,
+        0.609769
+      ],
+      [
+        0.205501,
+        0.630292
+      ],
+      [
+        0.202819,
+        0.694481
+      ],
+      [
+        0.133671,
+        0.670801
+      ]
+    ],
+    "version": "3b34dbb739",
+    "revision": "07e7cef79ea05ede"
+  },
+  "bmw-x5-e70-2008": {
+    "image": "/studio/renders/bmw-x5-e70-2008.webp",
+    "mount": [
+      [
+        0.141783,
+        0.680217
+      ],
+      [
+        0.202197,
+        0.700569
+      ],
+      [
+        0.202949,
+        0.755153
+      ],
+      [
+        0.142649,
+        0.732528
+      ]
+    ],
+    "version": "f7e285cc77",
+    "revision": "4d24a0806ceeeca9"
+  },
+  "deepal-s07-2025": {
+    "image": "/studio/renders/deepal-s07-2025.webp",
+    "mount": [
+      [
+        0.140115,
+        0.66102
+      ],
+      [
+        0.200562,
+        0.680552
+      ],
+      [
+        0.201319,
+        0.735283
+      ],
+      [
+        0.140986,
+        0.713466
+      ]
+    ],
+    "version": "79c7d09a8d",
+    "revision": "ca79789b02faeeff"
+  },
+  "dodge-challenger-iii-hellcat-2016": {
+    "image": "/studio/renders/dodge-challenger-iii-hellcat-2016.webp",
+    "mount": [
+      [
+        0.137106,
+        0.606728
+      ],
+      [
+        0.195314,
+        0.623813
+      ],
+      [
+        0.200607,
+        0.67513
+      ],
+      [
+        0.142471,
+        0.655995
+      ]
+    ],
+    "version": "0e36cf0c17",
+    "revision": "9235b8e4a46e4804"
+  },
+  "honda-civic-fk8-2018-306": {
+    "image": "/studio/renders/honda-civic-fk8-2018-320.webp",
+    "mount": [
+      [
+        0.139002,
+        0.611337
+      ],
+      [
+        0.204873,
+        0.630871
+      ],
+      [
+        0.205716,
+        0.691121
+      ],
+      [
+        0.139985,
+        0.668815
+      ]
+    ],
+    "version": "8537d22800",
+    "revision": "296abae60afa8e12"
+  },
+  "honda-civic-fk8-2018-320": {
+    "image": "/studio/renders/honda-civic-fk8-2018-320.webp",
+    "mount": [
+      [
+        0.139002,
+        0.611337
+      ],
+      [
+        0.204873,
+        0.630871
+      ],
+      [
+        0.205716,
+        0.691121
+      ],
+      [
+        0.139985,
+        0.668815
+      ]
+    ],
+    "version": "8537d22800",
+    "revision": "296abae60afa8e12"
+  },
+  "honda-civic-fk8-2019-320": {
+    "image": "/studio/renders/honda-civic-fk8-2018-320.webp",
+    "mount": [
+      [
+        0.139002,
+        0.611337
+      ],
+      [
+        0.204873,
+        0.630871
+      ],
+      [
+        0.205716,
+        0.691121
+      ],
+      [
+        0.139985,
+        0.668815
+      ]
+    ],
+    "version": "8537d22800",
+    "revision": "296abae60afa8e12"
+  },
+  "hongqi-e-qm5-2023": {
+    "image": "/studio/renders/hongqi-e-qm5-2023.webp",
+    "mount": [
+      [
+        0.139914,
+        0.644772
+      ],
+      [
+        0.200396,
+        0.663593
+      ],
+      [
+        0.201154,
+        0.718407
+      ],
+      [
+        0.140786,
+        0.697295
+      ]
+    ],
+    "version": "b11e9b0273",
+    "revision": "93e02c7d039c2b50"
+  },
+  "hyundai-elantra-ad-2017": {
+    "image": "/studio/renders/hyundai-elantra-ad-2017.webp",
+    "mount": [
+      [
+        0.139836,
+        0.648324
+      ],
+      [
+        0.20031,
+        0.667302
+      ],
+      [
+        0.201068,
+        0.722102
+      ],
+      [
+        0.140708,
+        0.700833
+      ]
+    ],
+    "version": "cf16c8f5df",
+    "revision": "861e9c239a95ed03"
+  },
+  "hyundai-sonata-lf-2015": {
+    "image": "/studio/renders/hyundai-sonata-lf-2015.webp",
+    "mount": [
+      [
+        0.139776,
+        0.639576
+      ],
+      [
+        0.200269,
+        0.65817
+      ],
+      [
+        0.201028,
+        0.713014
+      ],
+      [
+        0.140649,
+        0.692125
+      ]
+    ],
+    "version": "e1b5519e26",
+    "revision": "b3aee8b5d0ce7609"
+  },
+  "kia-k5-dl3-2021": {
+    "image": "/studio/renders/kia-k5-dl3-2021.webp",
+    "mount": [
+      [
+        0.139943,
+        0.648611
+      ],
+      [
+        0.200417,
+        0.6676
+      ],
+      [
+        0.201175,
+        0.722395
+      ],
+      [
+        0.140815,
+        0.701116
+      ]
+    ],
+    "version": "033fc7182d",
+    "revision": "8f7c838a0eaeed0d"
+  },
+  "kia-optima-jf-2016": {
+    "image": "/studio/renders/kia-optima-jf-2016.webp",
+    "mount": [
+      [
+        0.140001,
+        0.65315
+      ],
+      [
+        0.200465,
+        0.672338
+      ],
+      [
+        0.201223,
+        0.727109
+      ],
+      [
+        0.140873,
+        0.705633
+      ]
+    ],
+    "version": "795f5de352",
+    "revision": "209c382853180d3d"
+  },
+  "lamborghini-aventador-2012-lp700-4": {
+    "image": "/studio/renders/lamborghini-aventador-2012-lp700-4.webp",
+    "mount": [
+      [
+        0.134064,
+        0.620921
+      ],
+      [
+        0.196799,
+        0.640046
+      ],
+      [
+        0.197627,
+        0.697623
+      ],
+      [
+        0.135018,
+        0.675962
+      ]
+    ],
+    "version": "5e4c24b343",
+    "revision": "cc1a60e8578f863f"
+  },
+  "lamborghini-huracan-2015-lp610-4": {
+    "image": "/studio/renders/lamborghini-huracan-2015-lp610-4.webp",
+    "mount": [
+      [
+        0.136491,
+        0.625722
+      ],
+      [
+        0.200912,
+        0.645557
+      ],
+      [
+        0.201749,
+        0.704555
+      ],
+      [
+        0.137462,
+        0.682059
+      ]
+    ],
+    "version": "1f6aac5fc5",
+    "revision": "ba4ac614ce2f038e"
+  },
+  "lexus-lc-500-2018": {
+    "image": "/studio/renders/lexus-lc-500-2018.webp",
+    "mount": [
+      [
+        0.153302,
+        0.585184
+      ],
+      [
+        0.208885,
+        0.600415
+      ],
+      [
+        0.211335,
+        0.650221
+      ],
+      [
+        0.15584,
+        0.633077
+      ]
+    ],
+    "version": "7b77bfd19c",
+    "revision": "aee68dcdaac716c1"
+  },
+  "lexus-rx-350-2010": {
+    "image": "/studio/renders/lexus-rx-350-2010.webp",
+    "mount": [
+      [
+        0.140374,
+        0.677631
+      ],
+      [
+        0.200784,
+        0.697888
+      ],
+      [
+        0.20154,
+        0.752532
+      ],
+      [
+        0.141244,
+        0.729997
+      ]
+    ],
+    "version": "65c10fea33",
+    "revision": "bcd31971d81045ad"
+  },
+  "li-auto-l7-pro-2023": {
+    "image": "/studio/renders/li-auto-l7-pro-2023.webp",
+    "mount": [
+      [
+        0.142103,
+        0.671704
+      ],
+      [
+        0.202538,
+        0.69168
+      ],
+      [
+        0.203289,
+        0.746292
+      ],
+      [
+        0.142968,
+        0.724041
+      ]
+    ],
+    "version": "d6c9622778",
+    "revision": "004686727ed3bfa3"
+  },
+  "mercedes-amg-gt-c190-2016": {
+    "image": "/studio/renders/mercedes-amg-gt-c190-2016.webp",
+    "mount": [
+      [
+        0.138288,
+        0.638131
+      ],
+      [
+        0.201301,
+        0.658092
+      ],
+      [
+        0.202696,
+        0.715505
+      ],
+      [
+        0.139806,
+        0.693021
+      ]
+    ],
+    "version": "5a4ac06060",
+    "revision": "fdaacc69eb12364f"
+  },
+  "mercedes-c-class-w203-2004-c200": {
+    "image": "/studio/renders/mercedes-c-class-w203-2004-c200.webp",
+    "mount": [
+      [
+        0.140815,
+        0.654748
+      ],
+      [
+        0.20128,
+        0.673996
+      ],
+      [
+        0.202036,
+        0.728733
+      ],
+      [
+        0.141684,
+        0.707199
+      ]
+    ],
+    "version": "4c07f7a3f1",
+    "revision": "fd1fb24d0ee5bf5d"
+  },
+  "mercedes-e-class-w124-1994-e320": {
+    "image": "/studio/renders/mercedes-e-class-w124-1994-e320.webp",
+    "mount": [
+      [
+        0.137498,
+        0.635275
+      ],
+      [
+        0.200512,
+        0.655114
+      ],
+      [
+        0.201332,
+        0.712757
+      ],
+      [
+        0.138446,
+        0.690376
+      ]
+    ],
+    "version": "b0d0bc8634",
+    "revision": "73db6636b4a79958"
+  },
+  "mercedes-e-class-w210-2000-e320": {
+    "image": "/studio/renders/mercedes-e-class-w210-2000-e320.webp",
+    "mount": [
+      [
+        0.14115,
+        0.6492
+      ],
+      [
+        0.201631,
+        0.668201
+      ],
+      [
+        0.202385,
+        0.722951
+      ],
+      [
+        0.142019,
+        0.701664
+      ]
+    ],
+    "version": "f2cca2e650",
+    "revision": "d1afe77df2bcb66f"
+  },
+  "mercedes-e-class-w211-2005-e320": {
+    "image": "/studio/renders/mercedes-e-class-w211-2005-e320.webp",
+    "mount": [
+      [
+        0.140816,
+        0.651706
+      ],
+      [
+        0.201288,
+        0.670821
+      ],
+      [
+        0.202043,
+        0.725572
+      ],
+      [
+        0.141685,
+        0.70417
+      ]
+    ],
+    "version": "04e352a07d",
+    "revision": "b2a3696819a568f7"
+  },
+  "mercedes-e-class-w212-2014-e350": {
+    "image": "/studio/renders/mercedes-e-class-w212-2014-e350.webp",
+    "mount": [
+      [
+        0.137977,
+        0.622283
+      ],
+      [
+        0.202418,
+        0.641937
+      ],
+      [
+        0.20325,
+        0.700898
+      ],
+      [
+        0.138942,
+        0.678587
+      ]
+    ],
+    "version": "cfa91901b4",
+    "revision": "d9f1d08137219101"
+  },
+  "nissan-gt-r-r35-2008": {
+    "image": "/studio/renders/nissan-gt-r-r35-2008.webp",
+    "mount": [
+      [
+        0.138681,
+        0.596932
+      ],
+      [
+        0.196923,
+        0.613579
+      ],
+      [
+        0.197689,
+        0.666926
+      ],
+      [
+        0.139556,
+        0.648094
+      ]
+    ],
+    "version": "f51d87015a",
+    "revision": "7ae835830d1d826d"
+  },
+  "nissan-skyline-gt-r-r34-2000": {
+    "image": "/studio/renders/nissan-skyline-gt-r-r34-2000.webp",
+    "mount": [
+      [
+        0.136914,
+        0.602168
+      ],
+      [
+        0.198612,
+        0.620068
+      ],
+      [
+        0.199419,
+        0.676629
+      ],
+      [
+        0.137844,
+        0.656279
+      ]
+    ],
+    "version": "a45a8667b7",
+    "revision": "b9962d0ff1eeed84"
+  },
+  "opel-astra-g-2000": {
+    "image": "/studio/renders/opel-astra-g-2000.webp",
+    "mount": [
+      [
+        0.141537,
+        0.666405
+      ],
+      [
+        0.201981,
+        0.686155
+      ],
+      [
+        0.202734,
+        0.740812
+      ],
+      [
+        0.142404,
+        0.718783
+      ]
+    ],
+    "version": "12150015a2",
+    "revision": "ee981f6c6f411e83"
+  },
+  "opel-vectra-b-2000": {
+    "image": "/studio/renders/opel-vectra-b-2000.webp",
+    "mount": [
+      [
+        0.139922,
+        0.655586
+      ],
+      [
+        0.20038,
+        0.674882
+      ],
+      [
+        0.201138,
+        0.729645
+      ],
+      [
+        0.140794,
+        0.708062
+      ]
+    ],
+    "version": "8873fe9f24",
+    "revision": "5c8630d3b8d637a0"
+  },
+  "tesla-model-3-2021": {
+    "image": "/studio/renders/tesla-model-3-2021.webp",
+    "mount": [
+      [
+        0.142026,
+        0.640869
+      ],
+      [
+        0.20562,
+        0.660226
+      ],
+      [
+        0.206399,
+        0.717309
+      ],
+      [
+        0.142932,
+        0.695487
+      ]
+    ],
+    "version": "0509beab71",
+    "revision": "f9f2699f11216d31"
+  },
+  "toyota-camry-xv50-2013": {
+    "image": "/studio/renders/toyota-camry-xv50-2013.webp",
+    "mount": [
+      [
+        0.140083,
+        0.654993
+      ],
+      [
+        0.200544,
+        0.674261
+      ],
+      [
+        0.201301,
+        0.729021
+      ],
+      [
+        0.140955,
+        0.707466
+      ]
+    ],
+    "version": "b60dc186dd",
+    "revision": "539301bdb0012a9e"
+  },
+  "toyota-camry-xv70-2018": {
+    "image": "/studio/renders/toyota-camry-xv70-2018.webp",
+    "mount": [
+      [
+        0.140074,
+        0.636895
+      ],
+      [
+        0.200575,
+        0.655368
+      ],
+      [
+        0.201333,
+        0.710214
+      ],
+      [
+        0.140946,
+        0.689447
+      ]
+    ],
+    "version": "2b21de873e",
+    "revision": "78b458ef36bcb82c"
+  },
+  "toyota-gr-supra-a90-2019": {
+    "image": "/studio/renders/toyota-gr-supra-a90-2019.webp",
+    "mount": [
+      [
+        0.143325,
+        0.612326
+      ],
+      [
+        0.201566,
+        0.629584
+      ],
+      [
+        0.196988,
+        0.683159
+      ],
+      [
+        0.138896,
+        0.663654
+      ]
+    ],
+    "version": "a5ff536819",
+    "revision": "ed2055001447f056"
+  },
+  "toyota-prius-xw30-2011": {
+    "image": "/studio/renders/toyota-prius-xw30-2011.webp",
+    "mount": [
+      [
+        0.140125,
+        0.667794
+      ],
+      [
+        0.200556,
+        0.687623
+      ],
+      [
+        0.201313,
+        0.742322
+      ],
+      [
+        0.140996,
+        0.720211
+      ]
+    ],
+    "version": "3dd017762c",
+    "revision": "fe7eebab12c3a8f4"
+  },
+  "toyota-supra-a80-1995": {
+    "image": "/studio/renders/toyota-supra-a80-1995.webp",
+    "mount": [
+      [
+        0.144431,
+        0.595904
+      ],
+      [
+        0.203414,
+        0.612645
+      ],
+      [
+        0.207384,
+        0.66517
+      ],
+      [
+        0.148488,
+        0.646296
+      ]
+    ],
+    "version": "45002881a4",
+    "revision": "166e6f4fa75aa2ec"
+  },
+  "volkswagen-golf-iv-2001": {
+    "image": "/studio/renders/volkswagen-golf-iv-2001.webp",
+    "mount": [
+      [
+        0.140008,
+        0.667985
+      ],
+      [
+        0.200439,
+        0.687824
+      ],
+      [
+        0.201196,
+        0.742526
+      ],
+      [
+        0.14088,
+        0.720405
+      ]
+    ],
+    "version": "04769b229e",
+    "revision": "68b7a787c03ca495"
+  }
+}

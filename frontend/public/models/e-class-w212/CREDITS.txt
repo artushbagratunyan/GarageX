@@ -1,0 +1,9 @@
+Mercedes E Class W212 by Peter_D (https://sketchfab.com/better_peter)
+https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-132/119c5e10733142b197aa53b86f6aeb04.glb
+Acquired 2026-12-24 as GLB. Facelift W212 exterior.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 8ed00a65ea18726c512ab2b24c9149fb497bc8ff176f418a341c1d7f1b2fad0e
+Studio SHA-256 cfa91901b486d2b929aff30108886b2dea3ad4a46c680b3ced7cbc36b514ee5b

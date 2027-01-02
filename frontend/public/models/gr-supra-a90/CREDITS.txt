@@ -1,0 +1,9 @@
+Toyota GR Supra by 3dmodels.cars (formerly Daewoo123) (https://sketchfab.com/3dcarsmodels)
+https://sketchfab.com/3d-models/86f609515557438e93bd3c6145ef99ca
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-060/86f609515557438e93bd3c6145ef99ca.glb
+Acquired 2026-12-23 as GLB. GR Supra exterior reference.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 66d783670fd31ff8ac98d650327a503637ec2e6ee58bc7ec81203eade5e7e6ac
+Studio SHA-256 a5ff536819dd0e231d5ca15a6c2294b078a2e4da1d08eae738bea2773b1badd9

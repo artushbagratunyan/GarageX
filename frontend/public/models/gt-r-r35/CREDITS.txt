@@ -1,0 +1,9 @@
+Nissan GT-R 2008 red by TGRRRR (https://sketchfab.com/Tgrrrr)
+https://sketchfab.com/3d-models/c8cd27c3c8cf4e2d86da031f1e98f8c8
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Via Objaverse (Deitke et al., ODC-By 1.0) • https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-010/c8cd27c3c8cf4e2d86da031f1e98f8c8.glb
+Acquired 2026-12-23 as GLB. 2008 artist model.
+Static GLB, component names, tread leveling, material and lens tuning, simplified geometry, Meshopt and texture optimization where applicable. Optional custom paint and plates.
+Keep author, title, source, license and changes with redistributed versions.
+Source SHA-256 30b44d970d500b665ae638ca93122df6edb763c76281c754b6fab43565d9e721
+Studio SHA-256 f51d87015ab64deb116daa3e3e75ca1b63b498747ca88b47dce20efa9796df50
